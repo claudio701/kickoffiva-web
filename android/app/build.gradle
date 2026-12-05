@@ -1,0 +1,77 @@
+plugins {
+    id "com.android.application"
+}
+
+android {
+    namespace "cl.kickoff.iva"
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "cl.kickoff.iva"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0.0"
+    }
+
+    // Firma de release: lee las credenciales del keystore desde gradle.properties
+    // local (NO commiteado) o desde variables de entorno del CI:
+    //   KICKOFF_KEYSTORE        ruta absoluta al .keystore de producción
+    //   KICKOFF_STORE_PASSWORD  contraseña del almacén
+    //   KICKOFF_KEY_ALIAS       alias de la llave (p. ej. "kickoff")
+    //   KICKOFF_KEY_PASSWORD    contraseña de la llave
+    def prop = { String nombre ->
+        return project.findProperty(nombre) ?: System.getenv(nombre)
+    }
+    def keystorePath = prop("KICKOFF_KEYSTORE")
+    def storePass    = prop("KICKOFF_STORE_PASSWORD")
+    def keyAlias     = prop("KICKOFF_KEY_ALIAS")
+    def keyPass      = prop("KICKOFF_KEY_PASSWORD")
+    def firmaCompleta = keystorePath && storePass && keyAlias && keyPass
+
+    signingConfigs {
+        release {
+            if (firmaCompleta) {
+                storeFile file(keystorePath)
+                storePassword storePass
+                keyAlias keyAlias
+                keyPassword keyPass
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            // Firma solo si las cuatro propiedades existen; si faltan, el build
+            // queda sin firmar pero NO se rompe (útil para compiles locales/CI).
+            if (firmaCompleta) {
+                signingConfig signingConfigs.release
+            } else {
+                logger.warn("ADVERTENCIA: faltan propiedades de firma (KICKOFF_KEYSTORE, " +
+                        "KICKOFF_STORE_PASSWORD, KICKOFF_KEY_ALIAS, KICKOFF_KEY_PASSWORD); " +
+                        "el AAB/APK de release quedará SIN FIRMAR.")
+            }
+            // minifyEnabled false a propósito: la app es un WebView que ejecuta el
+            // JS del sitio; R8/proguard no aporta seguridad real aquí y puede romper
+            // interfaces JavaScript o reflexión de AndroidX sin beneficio.
+            minifyEnabled false
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+configurations.all {
+    resolutionStrategy {
+        force "org.jetbrains.kotlin:kotlin-stdlib:1.8.22"
+        force "org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22"
+        force "org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.22"
+    }
+}
+
+dependencies {
+    implementation "androidx.browser:browser:1.8.0"
+    implementation "androidx.appcompat:appcompat:1.7.0"
+}

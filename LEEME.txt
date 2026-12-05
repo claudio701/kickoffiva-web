@@ -1,0 +1,37 @@
+# RESPALDO KickoffIVA — 17 septiembre 2026
+Respaldo completo del proyecto. Todo lo necesario para reconstruir la app.
+
+## Contenido
+
+### app-web/ — Aplicación web completa (la que está en línea)
+- `src/` + `api/` + `db/` + `contracts/`: código fuente (React + tRPC + Hono + Drizzle)
+- `dist/`: build de producción listo para correr (lo mismo que sirve la web)
+- `.env`: configuración y secretos (APP_SECRET, DATABASE_URL). **ARCHIVO CONFIDENCIAL — no compartir ni subir a repos públicos.**
+- Versiones guardadas: última publicada `bc3e773` (login que nunca muere)
+
+### android/ — App Android
+- Proyecto Gradle completo (WebView nativo, cl.kickoff.iva)
+- `KickoffIVA-debug.apk`: APK compilado listo para instalar
+- `KickoffIVA-Android.zip`: entrega original
+- PENDIENTE: recompilar con dominio final kickoffiva.cl
+
+### documentos/
+- Contrato Plan a Todo Evento (.docx)
+- Plan de plataforma (.md)
+- Propuesta web original (.html)
+
+## Reconstruir la app web desde cero
+```bash
+cd app-web
+npm install
+npm run build
+NODE_ENV=production node dist/boot.js   # con las variables de .env
+```
+
+## Estado del proyecto al respaldar
+- EN LÍNEA: https://ge3vdzevze6eq.kimi.pro
+- Dominio kickoffiva.cl comprado (nic.cl) — pendiente configurar Cloudflare
+- Base de datos: TiDB Cloud (migrada, catálogo con 5 gestiones)
+- Pagos: Webpay Plus integrado (ambiente de pruebas Transbank)
+- Notificaciones: WhatsApp + correo con respaldo cruzado (pendiente credenciales)
+- Features: calculadora del dolor, semáforo de riesgo, garantía anti-multa

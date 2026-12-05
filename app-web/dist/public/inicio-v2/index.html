@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>KickoffIVA — Tu IVA el día 28, no el día 5 del SII</title>
+<meta name="description" content="Sabe cuánto IVA vas a pagar el día 28 de cada mes, una semana antes de la propuesta del SII. Multas, anotaciones y convenios resueltos a precio cerrado, con IVA incluido.">
+<link rel="canonical" href="https://kickoffiva.cl/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CL">
+<meta property="og:title" content="KickoffIVA — Tu IVA el día 28, no el día 5 del SII">
+<meta property="og:description" content="Tu IVA del mes antes que el SII. Y si ya te llegó una multa o anotación, la resolvemos a precio cerrado.">
+<meta property="og:url" content="https://kickoffiva.cl/">
+<meta property="og:image" content="https://kickoffiva.cl/icons/icon-512.png">
+<meta name="theme-color" content="#0C0C0A">
+<link rel="icon" type="image/png" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"ProfessionalService","name":"KickoffIVA","url":"https://kickoffiva.cl/","areaServed":"CL","description":"Cálculo anticipado del IVA mensual y gestiones ante el SII y Tesorería a precio cerrado para pymes chilenas.","parentOrganization":{"@type":"Organization","name":"Kickoff","url":"https://www.kickoff.cl"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"¿Cómo pueden saber mi IVA antes que el SII?","acceptedAnswer":{"@type":"Answer","text":"Cerramos tu mes el día 28 con tus ventas y compras registradas. La propuesta oficial del SII llega alrededor del día 5 del mes siguiente; tú ya sabes el número una semana antes y tienes hasta el día 20 para pagar."}},
+{"@type":"Question","name":"¿Tengo que entregar mi clave del SII?","acceptedAnswer":{"@type":"Answer","text":"No es obligatorio. Puedes usar la calculadora y pedir un diagnóstico sin entregarla. Si decides conectarla, se guarda cifrada con AES-256-GCM y nunca se muestra completa."}},
+{"@type":"Question","name":"¿Cuánto es la multa por presentar el F29 atrasado?","acceptedAnswer":{"@type":"Answer","text":"Por regla general, 10% del impuesto adeudado, más 2% por cada mes o fracción de atraso, con tope de 30% (art. 97 N°11 del Código Tributario), más reajuste e interés de 1,5% mensual. Si el SII lo detecta en una fiscalización, la multa puede ser mayor."}},
+{"@type":"Question","name":"¿Los precios incluyen IVA?","acceptedAnswer":{"@type":"Answer","text":"Sí. Todos los precios publicados incluyen IVA. En el levantamiento de anotaciones el precio parte en $500.000 y te cotizamos el monto exacto antes de empezar."}}
+]}]}
+</script>
+
+<style>
+:root{
+  --ink:#0C0C0A;
+  --panel:#151512;
+  --panel-2:#1C1C18;
+  --line:rgba(244,241,232,.16);
+  --line-strong:rgba(244,241,232,.32);
+  --paper:#F4F1E8;
+  --paper-2:rgba(244,241,232,.78);
+  --mute:rgba(244,241,232,.64);   /* ≥ 4.5:1 sobre --ink */
+  --acid:#D2FD78;
+  --red:#FF4A3D;
+  --wa:#25D366;
+  --display:"Archivo Black","Archivo",system-ui,sans-serif;
+  --sans:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --pad:clamp(16px,5vw,56px);
+  --max:1240px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--paper);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+::selection{background:var(--acid);color:var(--ink)}
+:focus-visible{outline:3px solid var(--acid);outline-offset:3px}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--acid);color:var(--ink);padding:8px 14px;font-weight:700;z-index:100}
+.skip:focus{left:8px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.mono{font-family:var(--mono)}
+.eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--acid);margin-bottom:14px;display:block}
+h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:-.02em;line-height:1}
+h2{font-size:clamp(2rem,5vw,3.4rem);text-transform:uppercase;max-width:18ch}
+.lead{font-size:clamp(1.05rem,1.6vw,1.2rem);color:var(--paper-2);max-width:40rem;margin-top:18px}
+section{padding:clamp(64px,10vw,112px) 0;border-top:1px solid var(--line);scroll-margin-top:64px}
+
+/* ---------- botones ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--display);text-transform:uppercase;font-size:1rem;letter-spacing:-.01em;padding:16px 26px;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .15s,color .15s,border-color .15s;min-height:52px}
+.btn-acid{background:var(--acid);color:var(--ink)}
+.btn-acid:hover{background:var(--paper)}
+.btn-ghost{border-color:var(--paper);color:var(--paper);background:transparent}
+.btn-ghost:hover{border-color:var(--acid);color:var(--acid)}
+.btn-wa{background:var(--wa);color:#08140c}
+.btn-wa:hover{background:#4be37f}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* ---------- header ---------- */
+.site-head{position:sticky;top:0;z-index:50;background:rgba(12,12,10,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.logo{font-family:var(--display);font-size:1.3rem;text-decoration:none;letter-spacing:-.02em}
+.logo span{color:var(--acid)}
+.nav{display:flex;align-items:center;gap:28px}
+.nav a{font-family:var(--mono);font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--mute)}
+.nav a:hover{color:var(--paper)}
+.nav .enter{color:var(--ink);background:var(--acid);padding:9px 14px}
+.nav .enter:hover{background:var(--paper);color:var(--ink)}
+@media(max-width:860px){.nav a:not(.enter){display:none}}
+
+/* ---------- hero ---------- */
+.hero{padding:clamp(48px,8vw,96px) 0 clamp(56px,8vw,96px);border-top:none}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,6vw,80px);align-items:center}
+.hero h1{font-size:clamp(2.6rem,7.4vw,5.6rem);text-transform:uppercase}
+.hero h1 .a{color:var(--acid)}
+.hero h1 .s{display:block;font-size:.5em;color:var(--mute);margin-top:.35em;letter-spacing:-.01em}
+.hero .lead strong{color:var(--paper)}
+.ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.trust{list-style:none;display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:28px}
+.trust li{font-family:var(--mono);font-size:.78rem;color:var(--mute);display:flex;align-items:center;gap:8px}
+.trust li::before{content:"";width:8px;height:8px;background:var(--acid);flex:none}
+
+/* tarjeta ejemplo */
+.phone{background:var(--panel);border:1.5px solid var(--line-strong);padding:24px;box-shadow:8px 8px 0 var(--acid);position:relative;max-width:420px;justify-self:end;width:100%}
+.phone .demo{position:absolute;top:-12px;right:16px;background:var(--ink);border:1px solid var(--line-strong);font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;padding:3px 8px;color:var(--mute)}
+.phone .lbl{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.phone .num{font-family:var(--display);font-size:clamp(2.6rem,6vw,3.4rem);letter-spacing:-.03em;line-height:1;margin:8px 0 4px}
+.phone .due{font-size:.95rem;color:var(--paper-2)}
+.phone .due b{color:var(--acid);font-weight:600}
+.bar{height:8px;background:var(--panel-2);margin:20px 0 8px;position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;width:88%;background:var(--acid)}
+.bar-legend{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.68rem;color:var(--mute)}
+.phone dl{margin-top:20px;border-top:1px solid var(--line)}
+.phone dl div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:.92rem}
+.phone dt{color:var(--mute)}
+.phone dd{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.phone .state{display:inline-block;margin-top:16px;font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;border:1.5px solid var(--acid);color:var(--acid);padding:4px 10px;transform:rotate(-2deg)}
+
+/* ---------- fechas ---------- */
+.dates{border-top:2px solid var(--acid);border-bottom:2px solid var(--acid);padding:0}
+.dates .wrap{display:grid;grid-template-columns:repeat(3,1fr);padding:0}
+.date{padding:32px var(--pad);border-right:2px solid var(--acid)}
+.date:last-child{border-right:none}
+.date b{font-family:var(--display);font-size:clamp(3rem,7vw,5rem);line-height:1;color:var(--acid);display:block;letter-spacing:-.03em}
+.date.sii b{color:var(--mute)}
+.date h3{font-size:1rem;text-transform:uppercase;margin-top:12px;letter-spacing:0}
+.date p{font-size:.92rem;color:var(--mute);margin-top:4px}
+
+/* ---------- pasos ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:48px;border:1.5px solid var(--line-strong)}
+.step{padding:28px 26px;border-right:1.5px solid var(--line-strong)}
+.step:last-child{border-right:none}
+.step .n{font-family:var(--mono);font-size:.8rem;color:var(--red);font-weight:600}
+.step h3{font-size:1.4rem;text-transform:uppercase;margin:14px 0 10px;line-height:1.05}
+.step p{color:var(--paper-2);font-size:.97rem}
+.step .t{display:inline-block;margin-top:14px;font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);border:1px solid var(--line);padding:3px 8px}
+
+/* ---------- calculadora ---------- */
+.calc{background:var(--acid);color:var(--ink);border-top:none}
+.calc .eyebrow{color:#9a1c12}
+.calc .lead{color:rgba(12,12,10,.78)}
+.calc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:36px;max-width:760px}
+.field label{display:block;font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;font-weight:600}
+.field input,.field select{width:100%;background:transparent;border:2px solid var(--ink);color:var(--ink);font-family:var(--mono);font-size:1.05rem;padding:14px;border-radius:0;appearance:none;-webkit-appearance:none}
+.field select{background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:40px}
+.field input:focus,.field select:focus{outline:3px solid var(--ink);outline-offset:2px}
+.field .help{font-size:.82rem;margin-top:6px;color:rgba(12,12,10,.72)}
+.field .help button{background:none;border:none;font:inherit;text-decoration:underline;cursor:pointer;color:var(--ink);padding:0}
+.result{margin-top:36px;background:var(--ink);color:var(--paper);padding:clamp(22px,4vw,40px);box-shadow:8px 8px 0 var(--red);max-width:900px}
+.result[hidden]{display:none}
+.result .big{font-family:var(--display);font-size:clamp(2.6rem,9vw,5rem);color:var(--red);line-height:1;letter-spacing:-.03em;margin-top:6px;overflow-wrap:anywhere}
+.result dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.result dt{font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.result dd{font-family:var(--display);font-size:1.25rem;margin-top:4px}
+.result .note{font-size:.88rem;color:var(--mute);margin-top:20px;max-width:46rem}
+.result .ctas{margin-top:24px}
+.hint{margin-top:22px;font-family:var(--mono);font-size:.82rem;color:rgba(12,12,10,.72)}
+
+/* ---------- precios ---------- */
+.price-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);margin-top:48px;align-items:start}
+.ledger{border-top:2px solid var(--paper)}
+.ledger li{list-style:none;display:grid;grid-template-columns:1fr auto;gap:6px 20px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line-strong)}
+.ledger h3{font-size:1.15rem;text-transform:uppercase;letter-spacing:-.01em;line-height:1.15}
+.ledger .p{font-family:var(--mono);font-weight:600;font-size:1.05rem;color:var(--acid);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ledger p{grid-column:1/-1;color:var(--mute);font-size:.92rem}
+.ledger-foot{margin-top:14px;font-family:var(--mono);font-size:.76rem;color:var(--mute)}
+.plan{border:2px solid var(--acid);padding:clamp(22px,3vw,32px);background:var(--panel)}
+.plan .tag{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.plan h3{font-size:clamp(1.8rem,3.2vw,2.4rem);text-transform:uppercase;margin-top:10px}
+.plan h3 span{color:var(--acid)}
+.plan .price{font-family:var(--display);font-size:2.4rem;margin-top:14px;letter-spacing:-.02em}
+.plan .price small{font-family:var(--sans);font-size:1rem;color:var(--mute);letter-spacing:0}
+.plan .for{color:var(--paper-2);font-size:.95rem;margin-top:6px}
+.plan ul{list-style:none;margin:20px 0 24px}
+.plan li{padding:9px 0 9px 26px;border-bottom:1px solid var(--line);position:relative;font-size:.95rem;color:var(--paper-2)}
+.plan li::before{content:"✓";position:absolute;left:0;color:var(--acid);font-weight:700}
+.plan .fine{font-size:.8rem;color:var(--mute);margin-top:14px}
+
+/* ---------- garantía ---------- */
+.guarantee .wrap{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,5vw,64px);align-items:center}
+.seal{width:clamp(150px,20vw,220px);aspect-ratio:1;border:3px solid var(--acid);border-radius:50%;display:grid;place-items:center;text-align:center;transform:rotate(-8deg);padding:18px}
+.seal b{font-family:var(--display);font-size:clamp(2.6rem,5vw,3.6rem);color:var(--acid);line-height:.9;display:block}
+.seal span{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--paper-2);display:block;margin-top:6px}
+.guarantee p.lead strong{color:var(--paper)}
+
+/* ---------- seguridad ---------- */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.card{background:var(--panel);border:1px solid var(--line);padding:24px}
+.card svg{width:28px;height:28px;color:var(--acid);margin-bottom:14px}
+.card h3{font-size:1.1rem;text-transform:uppercase;letter-spacing:-.01em;line-height:1.15}
+.card p{color:var(--mute);font-size:.94rem;margin-top:8px}
+
+/* ---------- FAQ ---------- */
+.faq{margin-top:40px;border-top:2px solid var(--paper);max-width:900px}
+.faq details{border-bottom:1px solid var(--line-strong)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font-weight:600;font-size:1.08rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--mono);font-size:1.4rem;line-height:1;color:var(--acid);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 22px;color:var(--paper-2);max-width:46rem}
+
+/* ---------- cierre ---------- */
+.final{text-align:left}
+.final h2{max-width:16ch}
+.final h2 span{color:var(--acid)}
+
+/* ---------- footer ---------- */
+.site-foot{border-top:1px solid var(--line);padding:32px 0 calc(32px + env(safe-area-inset-bottom))}
+.site-foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px;font-family:var(--mono);font-size:.76rem;color:var(--mute)}
+.site-foot a{color:var(--paper-2);text-decoration:none;border-bottom:1px solid var(--line-strong)}
+.site-foot a:hover{color:var(--acid)}
+.site-foot nav{display:flex;flex-wrap:wrap;gap:10px 22px}
+.disc{max-width:var(--max);margin:0 auto;padding:0 var(--pad) 24px;font-size:.78rem;color:var(--mute)}
+
+/* ---------- barra móvil ---------- */
+.mbar{display:none}
+@media(max-width:720px){
+  .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(12,12,10,.96);border-top:1px solid var(--line-strong);padding:10px 12px calc(10px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .25s}
+  .mbar.on{transform:none}
+  .mbar .btn{padding:12px 10px;font-size:.85rem;min-height:48px}
+  body{padding-bottom:0}
+  .site-foot{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+}
+
+/* ---------- responsive ---------- */
+@media(max-width:960px){
+  .hero .wrap,.price-grid{grid-template-columns:1fr}
+  .phone{justify-self:start}
+  .cards{grid-template-columns:1fr 1fr}
+}
+@media(max-width:720px){
+  body{font-size:16px}
+  .dates .wrap,.steps{grid-template-columns:1fr}
+  .date{border-right:none;border-bottom:2px solid var(--acid);padding:24px var(--pad)}
+  .date:last-child{border-bottom:none}
+  .step{border-right:none;border-bottom:1.5px solid var(--line-strong)}
+  .step:last-child{border-bottom:none}
+  .calc-grid,.cards{grid-template-columns:1fr}
+  .result dl{grid-template-columns:1fr}
+  .guarantee .wrap{grid-template-columns:1fr}
+  .ctas .btn{flex:1 1 100%}
+  .phone{box-shadow:6px 6px 0 var(--acid)}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="KickoffIVA, inicio">KICKOFF<span>IVA</span></a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#calculadora">Calcula tu multa</a>
+      <a href="#precios">Precios</a>
+      <a href="#preguntas">Preguntas</a>
+      <a class="enter" href="/app">Entrar</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Para pymes chilenas · IVA y SII</span>
+      <h1>Tu IVA el <span class="a">día 28</span>.<span class="s">No el día 5 del SII.</span></h1>
+      <p class="lead">Cerramos tu mes y te decimos <strong>cuánto IVA vas a pagar una semana antes de la propuesta del SII</strong>, con tiempo para juntar la plata. Y si ya te llegó una multa, una anotación o un giro, lo resolvemos <strong>a precio cerrado</strong>.</p>
+      <div class="ctas">
+        <a class="btn btn-acid" href="/app">Ver mi IVA del mes →</a>
+        <a class="btn btn-ghost js-wa" href="https://wa.me/56999200084" data-msg="Hola KickoffIVA, quiero saber cómo funciona el cierre del día 28." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.6-.2Z"/></svg>
+          Hablar con un asesor
+        </a>
+      </div>
+      <ul class="trust" aria-label="Garantías">
+        <li>Clave SII opcional y cifrada</li>
+        <li>Precios publicados con IVA incluido</li>
+        <li>Garantía escrita en tu contrato</li>
+      </ul>
+    </div>
+
+    <aside class="phone" aria-label="Ejemplo de lo que ves en KickoffIVA">
+      <span class="demo">Ejemplo</span>
+      <p class="lbl">IVA a pagar · octubre</p>
+      <p class="num">$842.310</p>
+      <p class="due">Pagas hasta el <b>20 de noviembre</b> · faltan 22 días</p>
+      <div class="bar" role="img" aria-label="Mes cerrado al 88%"><i></i></div>
+      <div class="bar-legend"><span>1 oct</span><span>Cierre 28</span></div>
+      <dl>
+        <div><dt>IVA de tus ventas</dt><dd>$1.596.000</dd></div>
+        <div><dt>IVA que recuperas de compras</dt><dd>−$753.690</dd></div>
+        <div><dt>Propuesta SII</dt><dd>llega ~5 nov</dd></div>
+      </dl>
+      <span class="state">Al día ✓</span>
+    </aside>
+  </div>
+</section>
+
+<!-- ================= FECHAS ================= -->
+<section class="dates" aria-label="Calendario del IVA">
+  <div class="wrap">
+    <div class="date">
+      <b>28</b>
+      <h3>Cierre KickoffIVA</h3>
+      <p>Te llega tu IVA del mes. Ya sabes cuánto.</p>
+    </div>
+    <div class="date sii">
+      <b>~5</b>
+      <h3>Propuesta del SII</h3>
+      <p>Sólo para comparar. No hay sorpresa.</p>
+    </div>
+    <div class="date">
+      <b>20</b>
+      <h3>Declaras y pagas</h3>
+      <p>Con la caja lista. Te avisamos antes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CÓMO FUNCIONA ================= -->
+<section id="como-funciona">
+  <div class="wrap">
+    <span class="eyebrow">Cómo funciona</span>
+    <h2>Tres pasos. Ninguno es un formulario del SII.</h2>
+    <div class="steps">
+      <div class="step">
+        <span class="n">01</span>
+        <h3>Entras con tu RUT</h3>
+        <p>Creas tu cuenta y nos dices qué te preocupa: el IVA del mes, una multa o una anotación. La clave del SII es opcional.</p>
+        <span class="t">2 minutos</span>
+      </div>
+      <div class="step">
+        <span class="n">02</span>
+        <h3>El 28 ves tu número</h3>
+        <p>Cerramos tus ventas y compras del mes y te mostramos el IVA a pagar en grande, con el desglose en español de pyme.</p>
+        <span class="t">Aviso por WhatsApp y correo</span>
+      </div>
+      <div class="step">
+        <span class="n">03</span>
+        <h3>Si algo sale mal, lo resolvemos</h3>
+        <p>Multas, anotaciones, F29 atrasados o deudas con Tesorería: eliges la gestión, ves el precio y sigues el avance desde tu cuenta.</p>
+        <span class="t">Precio antes de pedir</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CALCULADORA ================= -->
+<section class="calc" id="calculadora">
+  <div class="wrap">
+    <span class="eyebrow">Calculadora · 30 segundos · sin registro</span>
+    <h2>¿Cuánto te está costando atrasarte con el F29?</h2>
+    <p class="lead">Ingresa tu IVA de un mes normal y cuántos F29 tienes atrasados. Calculamos la multa legal y los intereses que ya corrieron.</p>
+
+    <form class="calc-grid" id="calcForm" novalidate>
+      <div class="field">
+        <label for="iva">IVA que pagas en un mes normal ($)</label>
+        <input id="iva" name="iva" inputmode="numeric" autocomplete="off" placeholder="Ej: 850.000" aria-describedby="ivaHelp">
+        <p class="help" id="ivaHelp">¿No lo sabes? <button type="button" id="fromSales">Estímalo desde tus ventas</button></p>
+      </div>
+      <div class="field">
+        <label for="meses">F29 atrasados (meses seguidos)</label>
+        <select id="meses" name="meses">
+          <option value="1">1 mes</option>
+          <option value="2">2 meses</option>
+          <option value="3" selected>3 meses</option>
+          <option value="4">4 meses</option>
+          <option value="5">5 meses</option>
+          <option value="6">6 meses</option>
+          <option value="9">9 meses</option>
+          <option value="12">12 meses</option>
+        </select>
+        <p class="help">Contamos desde el mes más antiguo hasta hoy.</p>
+      </div>
+    </form>
+    <p class="hint" id="calcHint">← Escribe tu IVA mensual y aparece tu número.</p>
+
+    <div class="result" id="result" hidden aria-live="polite">
+      <p class="eyebrow" style="color:var(--mute)">Lo que ya debes en multas e intereses</p>
+      <p class="big" id="total">$0</p>
+      <dl>
+        <div><dt>Multas por atraso</dt><dd id="rMulta">$0</dd></div>
+        <div><dt>Intereses (1,5% mensual)</dt><dd id="rInt">$0</dd></div>
+        <div><dt>Y suma cada mes</dt><dd id="rMes">$0</dd></div>
+      </dl>
+      <p class="note">Estimación con la multa general del art. 97 N°11 del Código Tributario (10% + 2% por mes de atraso, tope 30%) e interés penal del art. 53, sin reajuste IPC. Si el SII lo detecta en fiscalización, la multa puede ser mayor. Prevalece siempre el giro oficial del SII. En muchos casos parte de esto se puede condonar si actúas a tiempo.</p>
+      <div class="ctas">
+        <a class="btn btn-wa js-wa" id="calcWa" href="https://wa.me/56999200084" target="_blank" rel="noopener">Quiero bajar este monto →</a>
+        <button class="btn btn-ghost" type="button" id="shareBtn">Compartir</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRECIOS ================= -->
+<section id="precios">
+  <div class="wrap">
+    <span class="eyebrow">Precios publicados</span>
+    <h2>Sabes cuánto cuesta antes de pedir nada.</h2>
+    <p class="lead">Sin horas cobradas y sin “te cotizamos y te llamamos”. Todos los precios incluyen IVA.</p>
+
+    <div class="price-grid">
+      <div>
+        <ul class="ledger">
+          <li>
+            <h3>Regularización de F29 atrasados</h3><span class="p">$129.000</span>
+            <p>Presentamos tus declaraciones pendientes y pedimos la condonación que corresponda.</p>
+          </li>
+          <li>
+            <h3>Rebaja de multa injusta</h3><span class="p">$189.000</span>
+            <p>Cuando la multa es desproporcionada o no corresponde, la discutimos ante el SII.</p>
+          </li>
+          <li>
+            <h3>Convenio de pago con Tesorería</h3><span class="p">$249.000</span>
+            <p>Ordenamos tu deuda en cuotas para detener la cobranza y los embargos.</p>
+          </li>
+          <li>
+            <h3>Levantamiento de anotación</h3><span class="p">desde $500.000</span>
+            <p>Desbloqueamos tu situación ante el SII. Te damos el precio exacto antes de partir.</p>
+          </li>
+        </ul>
+        <p class="ledger-foot">La condonación simple es gratuita en sii.cl. Cobramos por los casos que ese canal no resuelve.</p>
+      </div>
+
+      <aside class="plan" aria-labelledby="planTitle">
+        <span class="tag">Para no volver a preocuparte</span>
+        <h3 id="planTitle">Plan a <span>Todo Evento</span></h3>
+        <p class="price">$500.000 <small>/ mes, IVA incluido</small></p>
+        <p class="for">Para empresas con ventas de hasta 1.000 UF al mes y hasta 5 trabajadores.</p>
+        <ul>
+          <li>Contabilidad mensual completa y F29 declarado en fecha</li>
+          <li>Remuneraciones y cotizaciones de hasta 5 trabajadores</li>
+          <li>Defensa ante multas, anotaciones y fiscalizaciones del SII</li>
+          <li>Reclamos ante el SII y Tribunales Tributarios y Aduaneros</li>
+          <li>Respuesta en 24 horas hábiles, con un responsable con nombre</li>
+        </ul>
+        <a class="btn btn-acid" href="/app" style="width:100%">Quiero el plan →</a>
+        <p class="fine">Coberturas y exclusiones según el contrato del plan.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GARANTÍA ================= -->
+<section class="guarantee" aria-labelledby="gTitle">
+  <div class="wrap">
+    <div class="seal" aria-hidden="true"><div><b>10</b><span>días hábiles</span></div></div>
+    <div>
+      <span class="eyebrow">Garantía anti-multa</span>
+      <h2 id="gTitle">Levantamos tu anotación en 10 días hábiles o te devolvemos el 50%.</h2>
+      <p class="lead">No es un eslogan: <strong>está escrito en tu contrato</strong>. El plazo corre desde que tenemos tus antecedentes completos. Si no cumplimos, te devolvemos la mitad de lo que pagaste por esa gestión.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SEGURIDAD ================= -->
+<section aria-labelledby="sTitle">
+  <div class="wrap">
+    <span class="eyebrow">Tus datos</span>
+    <h2 id="sTitle">Tu carpeta es tuya. Nosotros sólo la ordenamos.</h2>
+    <div class="cards">
+      <div class="card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        <h3>Clave SII opcional</h3>
+        <p>Puedes calcular y pedir un diagnóstico sin entregarla. Si la conectas, se guarda cifrada con AES-256-GCM y nunca se muestra completa.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+        <h3>Cifras honestas</h3>
+        <p>Toda cifra calculada dice de dónde sale. Ante cualquier diferencia, prevalece la constancia oficial del SII.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h10l6 6v10H4z"/><path d="M14 4v6h6M8 14h8M8 18h5"/></svg>
+        <h3>Datos exportables</h3>
+        <p>Tu historial de cierres y gestiones es tuyo. Lo descargas cuando quieras. Tratamiento según la Ley 19.628 y la Ley 21.719.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="preguntas">
+  <div class="wrap">
+    <span class="eyebrow">Preguntas frecuentes</span>
+    <h2>Lo que todos preguntan.</h2>
+    <div class="faq">
+      <details>
+        <summary>¿Cómo saben mi IVA antes que el SII?</summary>
+        <p>Cerramos tu mes el día 28 con tus ventas y compras registradas. La propuesta oficial del SII llega alrededor del día 5 del mes siguiente: tú ya sabes el número una semana antes y tienes hasta el día 20 para pagar si declaras por internet.</p>
+      </details>
+      <details>
+        <summary>¿Tengo que entregar mi clave del SII?</summary>
+        <p>No. Puedes usar la calculadora y pedir un diagnóstico sin entregarla. Si decides conectarla para que el cierre del 28 sea automático, se guarda cifrada y la usamos sólo para leer tu información tributaria.</p>
+      </details>
+      <details>
+        <summary>¿Cuánto es la multa por presentar el F29 atrasado?</summary>
+        <p>Por regla general, 10% del impuesto adeudado más 2% por cada mes o fracción de atraso, con tope de 30%, más reajuste e interés de 1,5% mensual. Si el F29 era sin movimiento, la multa es fija, de 1 UTM a 1 UTA por período.</p>
+      </details>
+      <details>
+        <summary>¿Qué pasa si ya me llegó un giro o una anotación?</summary>
+        <p>Actúa pronto: las rebajas más grandes suelen aplicar si pagas o convienes dentro de los plazos del giro. Escríbenos por WhatsApp y te decimos qué gestión corresponde y cuánto cuesta, antes de que pagues nada.</p>
+      </details>
+      <details>
+        <summary>¿Qué diferencia hay entre una gestión y el Plan a Todo Evento?</summary>
+        <p>Una gestión resuelve un problema puntual a precio fijo. El Plan a Todo Evento es mensual: llevamos tu contabilidad y tu F29, y la defensa ante el SII queda incluida, así el problema no vuelve.</p>
+      </details>
+      <details>
+        <summary>¿Quién está detrás de KickoffIVA?</summary>
+        <p>Kickoff, consultora contable, tributaria y legal para pymes en Chile. Tu caso lo ven contadores, tributaristas y abogados reales, no un software que te deja solo.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CIERRE ================= -->
+<section class="final">
+  <div class="wrap">
+    <span class="eyebrow">Empieza este mes</span>
+    <h2>El próximo 28 <span>ya sabes cuánto pagas.</span></h2>
+    <p class="lead">Crea tu cuenta en dos minutos o escríbenos y un asesor revisa tu caso sin costo.</p>
+    <div class="ctas">
+      <a class="btn btn-acid" href="/app">Ver mi IVA del mes →</a>
+      <a class="btn btn-wa js-wa" href="https://wa.me/56999200084" data-msg="Hola KickoffIVA, quiero que revisen mi caso." target="_blank" rel="noopener">Hablar por WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<p class="disc">Las cifras de esta página son estimaciones referenciales y no constituyen asesoría tributaria. Prevalece siempre la constancia, liquidación y propuesta oficial del Servicio de Impuestos Internos. KickoffIVA es un servicio privado de Kickoff y no tiene relación con el SII ni con la Tesorería General de la República.</p>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Kickoff · Consultora integral para pymes, Chile</span>
+    <nav aria-label="Legal">
+      <a href="/terminos">Términos y condiciones</a>
+      <a href="/privacidad">Política de privacidad</a>
+      <a href="/multa-f29/">Calculadora de multa F29</a>
+      <a href="https://www.kickoff.cl" rel="noopener">kickoff.cl</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar" aria-hidden="true">
+  <a class="btn btn-acid" href="/app" tabindex="-1">Ver mi IVA</a>
+  <a class="btn btn-wa js-wa" href="https://wa.me/56999200084" data-msg="Hola KickoffIVA, necesito ayuda con mi IVA." target="_blank" rel="noopener" tabindex="-1">WhatsApp</a>
+</div>
+
+<script>
+(function(){
+  var WA = "56999200084";
+  var fmt = function(n){ return "$" + Math.round(n).toLocaleString("es-CL"); };
+  var digits = function(v){ return String(v).replace(/\D/g, ""); };
+  var waLink = function(msg){ return "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg); };
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // WhatsApp con mensaje prellenado
+  document.querySelectorAll(".js-wa[data-msg]").forEach(function(a){ a.href = waLink(a.dataset.msg); });
+
+  // ---------- Calculadora ----------
+  var iva = document.getElementById("iva");
+  var meses = document.getElementById("meses");
+  var result = document.getElementById("result");
+  var hint = document.getElementById("calcHint");
+  var last = null;
+
+  function tasaMulta(m){ return Math.min(0.10 + 0.02 * Math.max(m - 1, 0), 0.30); }
+
+  function calcular(){
+    var monto = parseInt(digits(iva.value) || "0", 10);
+    var n = parseInt(meses.value, 10);
+    if (!monto) { result.hidden = true; hint.hidden = false; last = null; return; }
+    // Cada F29 atrasado: el más antiguo lleva n meses, el más nuevo 1 mes.
+    var multa = 0, interes = 0;
+    for (var m = 1; m <= n; m++) {
+      multa += monto * tasaMulta(m);
+      interes += monto * 0.015 * m;
+    }
+    // Lo que se suma si esperas un mes más
+    var multa2 = 0, int2 = 0;
+    for (var k = 1; k <= n; k++) { multa2 += monto * tasaMulta(k + 1); int2 += monto * 0.015 * (k + 1); }
+    var extra = (multa2 + int2) - (multa + interes);
+    var total = multa + interes;
+    document.getElementById("total").textContent = fmt(total);
+    document.getElementById("rMulta").textContent = fmt(multa);
+    document.getElementById("rInt").textContent = fmt(interes);
+    document.getElementById("rMes").textContent = "+" + fmt(extra);
+    document.getElementById("calcWa").href = waLink("Hola KickoffIVA, la calculadora me dice que llevo cerca de " + fmt(total) + " en multas e intereses por " + n + " F29 atrasado(s). Quiero saber cuánto puedo bajar.");
+    result.hidden = false; hint.hidden = true;
+    last = total;
+  }
+
+  iva.addEventListener("input", function(){
+    var d = digits(iva.value);
+    iva.value = d ? parseInt(d, 10).toLocaleString("es-CL") : "";
+    calcular();
+  });
+  meses.addEventListener("change", calcular);
+  document.getElementById("calcForm").addEventListener("submit", function(e){ e.preventDefault(); calcular(); });
+
+  document.getElementById("fromSales").addEventListener("click", function(){
+    var v = window.prompt("¿Cuánto vendes al mes, aproximadamente? (en pesos, con IVA)");
+    if (v === null) return;
+    var ventas = parseInt(digits(v) || "0", 10);
+    if (!ventas) return;
+    // IVA neto aprox.: 19% sobre el margen típico de una pyme (~30% de las ventas netas)
+    var est = Math.round((ventas / 1.19) * 0.30 * 0.19 / 1000) * 1000;
+    iva.value = est.toLocaleString("es-CL");
+    calcular();
+    iva.focus();
+  });
+
+  document.getElementById("shareBtn").addEventListener("click", function(){
+    if (last == null) return;
+    var url = location.origin + location.pathname + "#calculadora";
+    var text = "Atrasarse con el F29 sale caro: la multa más intereses puede llegar a " + fmt(last) + ". Calcula la tuya:";
+    if (navigator.share) { navigator.share({ title: "¿Cuánto te cuesta atrasarte con el F29?", text: text, url: url }).catch(function(){}); return; }
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(text + " " + url).then(function(){
+        var b = document.getElementById("shareBtn"); var t = b.textContent;
+        b.textContent = "¡Enlace copiado!"; setTimeout(function(){ b.textContent = t; }, 2000);
+      });
+    }
+  });
+
+  // ---------- Barra fija en móvil (aparece al pasar el hero) ----------
+  var bar = document.getElementById("mbar");
+  var hero = document.querySelector(".hero");
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function(es){
+      var on = !es[0].isIntersecting;
+      bar.classList.toggle("on", on);
+      bar.setAttribute("aria-hidden", on ? "false" : "true");
+      bar.querySelectorAll("a").forEach(function(a){ a.tabIndex = on ? 0 : -1; });
+    }).observe(hero);
+  }
+})();
+</script>
+</body>
+</html>

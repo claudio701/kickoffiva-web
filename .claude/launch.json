@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "version-hallmark",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["C:\\Users\\claud\\AppData\\Local\\Temp\\claude\\a16abf6d4a126b41\\127b353c-c02b-477b-808e-167e54d18ce6\\scratchpad\\serve.mjs", "C:\\Users\\claud\\Downloads\\KickoffIVA_listo_para_subir\\version-hallmark", "5179"],
+      "port": 5179
+    },
+    {
+      "name": "version-hallmark-2",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["C:\\Users\\claud\\Downloads\\KickoffIVA_listo_para_subir\\version-hallmark-2\\ver-local.mjs", "5180"],
+      "port": 5180
+    }
+  ]
+}

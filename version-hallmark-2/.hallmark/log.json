@@ -1,0 +1,37 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "page",
+  "shape": "Workbench",
+  "theme": "brand",
+  "axes": "dark/display-heavy/chromatic-lime",
+  "hero": "Settled",
+  "nav": "edge-aligned",
+  "footer": "letter close",
+  "imagery": "none: type-led, the page's two working tools, a calendar built from the page's own dates",
+  "photos": [],
+  "entry": "redesign",
+  "fingerprint": "workbench/settled/edge-aligned/letter-close/brand-dark-lime/calendar",
+  "sections": [
+   "hero+calendar",
+   "ticker",
+   "index of ways in",
+   "campaign on the lime field",
+   "diagnosis tool",
+   "calculator tool",
+   "steps",
+   "statement",
+   "roster",
+   "price rows",
+   "questions",
+   "close"
+  ],
+  "signature": "the month as a calendar: a lime 28 three days wide, the SII's 5 and the 12 and 20 outlined",
+  "waived": [
+   "8"
+  ],
+  "prompt": "KickoffIVA home, redesign on the published brand",
+  "date": "2026-11-25"
+ }
+]

@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kickoff — Tu carpeta pasa por tres pares de ojos</title>
+<meta name="description" content="Contabilidad, impuestos y legal para pymes chilenas. Tu carpeta la revisan un contador, un tributarista y un abogado. Diagnóstico escrito en 30 minutos, sin costo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#b0c6b3;
+  --paper-hi:#c3d4c5;
+  --paper-lo:#9db6a1;
+  --ink:#101410;
+  --ink-soft:#33402f;
+  --ink-mute:#5a6852;
+  --crimson:#db3356;
+  --line:rgba(16,20,16,.28);
+  --line-soft:rgba(16,20,16,.14);
+  --serif:"Fraunces",Georgia,serif;
+  --sans:"Inter",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans);
+  background:var(--paper);
+  color:var(--ink);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--crimson);color:#fff}
+
+/* ---------- binder sketchbook frame ---------- */
+.gridlines{
+  position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    linear-gradient(to right, var(--line-soft) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line-soft) 1px, transparent 1px);
+  background-size:196px 196px;
+  opacity:.5;
+}
+.holes{
+  position:fixed;top:0;left:26px;bottom:0;width:14px;z-index:1;pointer-events:none;
+  background-image:radial-gradient(circle 7px at 7px 50px, var(--ink) 98%, transparent);
+  background-size:14px 180px;background-repeat:repeat-y;
+  opacity:.9;
+}
+main,header.site,footer.site{position:relative;z-index:2}
+
+/* ---------- header ---------- */
+header.site{
+  display:flex;justify-content:space-between;align-items:baseline;
+  padding:1.4rem clamp(1.5rem,5vw,4rem) 1.1rem;
+  border-bottom:1.5px solid var(--line);
+}
+.logo{font-family:var(--serif);font-weight:700;font-size:1.5rem;letter-spacing:-.01em;text-decoration:none;color:var(--ink)}
+.logo em{font-style:normal;color:var(--crimson)}
+nav.top{display:flex;gap:1.6rem;align-items:center;flex-wrap:wrap}
+nav.top a{
+  font-family:var(--mono);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--ink-soft);text-decoration:none;border-bottom:1px solid transparent;
+}
+nav.top a:hover{color:var(--ink);border-bottom-color:var(--ink)}
+.cta-pill{
+  font-family:var(--mono);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;
+  background:var(--ink);color:var(--paper);padding:.55rem 1.1rem;text-decoration:none;
+}
+.cta-pill:hover{background:var(--crimson);color:#fff}
+
+/* ---------- hero ---------- */
+.hero{
+  padding:clamp(3rem,8vh,6rem) clamp(1.5rem,5vw,4rem) clamp(3rem,7vh,5rem);
+  border-bottom:1.5px solid var(--line);
+  display:grid;grid-template-columns:minmax(0,7fr) minmax(280px,5fr);gap:clamp(2rem,5vw,5rem);
+  align-items:start;max-width:1500px;
+}
+.kicker{
+  font-family:var(--mono);font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--ink-mute);display:flex;align-items:center;gap:.7rem;margin-bottom:1.6rem;
+}
+.kicker::before{content:"";width:34px;height:1.5px;background:var(--crimson)}
+h1{
+  font-family:var(--serif);font-weight:600;letter-spacing:-.02em;
+  font-size:clamp(2.6rem,5.4vw,4.6rem);line-height:1.02;
+}
+h1 .u{position:relative;white-space:nowrap}
+h1 .u svg{
+  position:absolute;left:-2%;bottom:-.12em;width:104%;height:.34em;overflow:visible;
+}
+h1 .u path{stroke:var(--crimson);stroke-width:5;fill:none;stroke-linecap:round}
+.hero-sub{margin-top:1.8rem;max-width:34rem;font-size:1.06rem;color:var(--ink-soft)}
+.hero-sub strong{color:var(--ink)}
+.hero-ctas{margin-top:2.2rem;display:flex;gap:1.2rem;flex-wrap:wrap;align-items:center}
+.btn-ink{
+  background:var(--ink);color:var(--paper);font-weight:600;font-size:.95rem;
+  padding:.85rem 1.6rem;text-decoration:none;transition:background .2s;
+}
+.btn-ink:hover{background:var(--crimson)}
+.link-line{
+  font-weight:600;font-size:.95rem;color:var(--ink);text-decoration:none;
+  border-bottom:2px solid var(--crimson);padding-bottom:1px;
+}
+.link-line:hover{color:var(--crimson)}
+
+/* dossier card */
+.dossier{
+  border:1.5px solid var(--ink);background:var(--paper-hi);
+  box-shadow:6px 6px 0 rgba(16,20,16,.85);
+  padding:1.4rem 1.5rem 1.2rem;max-width:430px;justify-self:end;width:100%;
+}
+.dossier-head{
+  display:flex;justify-content:space-between;align-items:baseline;
+  border-bottom:1.5px solid var(--ink);padding-bottom:.7rem;margin-bottom:1rem;
+}
+.dossier-head h2{font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500}
+.stamp{
+  font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;color:var(--crimson);
+  border:1.5px solid var(--crimson);padding:.2rem .5rem;transform:rotate(-3deg);white-space:nowrap;
+}
+.dossier dl{display:grid;gap:.65rem}
+.dossier .row{display:grid;grid-template-columns:8.5rem 1fr;gap:.8rem;font-size:.88rem;border-bottom:1px dashed var(--line);padding-bottom:.55rem}
+.dossier dt{font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-mute);padding-top:.15rem}
+.dossier dd{font-weight:500}
+.dossier .ok{color:var(--ink)}
+.dossier .ok::before{content:"✓ ";color:var(--crimson);font-weight:700}
+
+/* ---------- ticker ---------- */
+.ticker{border-bottom:1.5px solid var(--line);overflow:hidden;background:var(--ink);color:var(--paper)}
+.ticker-track{display:flex;width:max-content;animation:tick 34s linear infinite;padding:.65rem 0}
+.ticker span{
+  font-family:var(--mono);font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;
+  padding:0 1.6rem;white-space:nowrap;
+}
+.ticker b{color:var(--crimson);font-weight:500}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ---------- section shell ---------- */
+section.block{padding:clamp(3.5rem,8vh,6rem) clamp(1.5rem,5vw,4rem);border-bottom:1.5px solid var(--line);max-width:1500px}
+.sec-label{
+  font-family:var(--mono);font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--ink-mute);margin-bottom:1.1rem;display:flex;gap:.7rem;align-items:center;
+}
+.sec-label::before{content:attr(data-n);color:var(--crimson)}
+h2.big{
+  font-family:var(--serif);font-weight:600;letter-spacing:-.015em;
+  font-size:clamp(1.9rem,3.4vw,3rem);line-height:1.08;max-width:22ch;
+}
+
+/* ---------- method: three pairs of eyes ---------- */
+.pipeline{margin-top:3rem;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1.5px solid var(--ink)}
+.stage{padding:1.8rem 1.6rem 1.6rem;border-right:1.5px solid var(--ink);position:relative;background:var(--paper)}
+.stage:last-child{border-right:none}
+.stage .num{
+  font-family:var(--serif);font-size:3.4rem;font-weight:400;line-height:1;color:transparent;
+  -webkit-text-stroke:1.5px var(--ink);
+}
+.stage h3{font-family:var(--serif);font-size:1.35rem;font-weight:600;margin:.9rem 0 .5rem}
+.stage p{font-size:.9rem;color:var(--ink-soft)}
+.stage .arrow{
+  position:absolute;right:-14px;top:2.6rem;z-index:3;width:26px;height:26px;background:var(--paper);
+  display:grid;place-items:center;border:1.5px solid var(--ink);border-radius:50%;
+  font-family:var(--mono);font-size:.8rem;
+}
+.stage .tag{
+  display:inline-block;margin-top:1rem;font-family:var(--mono);font-size:.66rem;
+  letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--line);padding:.25rem .55rem;color:var(--ink-mute);
+}
+.method-note{
+  margin-top:2.4rem;display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:end;
+}
+.method-note p{max-width:38rem;color:var(--ink-soft)}
+.method-note .vs{
+  justify-self:end;font-family:var(--mono);font-size:.8rem;line-height:2;
+  border-left:2px solid var(--crimson);padding-left:1.2rem;color:var(--ink-soft);
+}
+.method-note .vs b{color:var(--ink);font-weight:500}
+.method-note .vs s{color:var(--ink-mute);text-decoration-color:var(--crimson)}
+
+/* ---------- services ledger ---------- */
+.ledger{margin-top:2.8rem;border-top:1.5px solid var(--ink)}
+.ledger details{border-bottom:1.5px solid var(--ink)}
+.ledger summary{
+  cursor:pointer;list-style:none;display:grid;grid-template-columns:3.5rem 1fr auto auto;
+  gap:1.4rem;align-items:baseline;padding:1.4rem .4rem;
+}
+.ledger summary::-webkit-details-marker{display:none}
+.ledger summary:hover{background:rgba(16,20,16,.05)}
+.ledger .idx{font-family:var(--mono);font-size:.8rem;color:var(--crimson)}
+.ledger h3{font-family:var(--serif);font-size:clamp(1.25rem,2.2vw,1.8rem);font-weight:600;letter-spacing:-.01em}
+.ledger .meta{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-mute);white-space:nowrap}
+.ledger .plus{font-family:var(--mono);font-size:1.1rem;transition:transform .25s}
+.ledger details[open] .plus{transform:rotate(45deg)}
+.ledger .body{padding:0 .4rem 1.8rem 4.9rem;max-width:44rem;color:var(--ink-soft);font-size:.95rem}
+.ledger .body a{color:var(--ink);font-weight:600;border-bottom:2px solid var(--crimson);text-decoration:none}
+
+/* ---------- story ---------- */
+.story{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(2rem,5vw,5rem);margin-top:2.8rem;align-items:start}
+.story .portrait{
+  border:1.5px solid var(--ink);background:var(--paper-hi);padding:1.2rem;box-shadow:6px 6px 0 rgba(16,20,16,.85);
+}
+.story .portrait svg{width:100%;height:auto;display:block}
+.story .caption{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mute);margin-top:.9rem}
+.story blockquote{
+  font-family:var(--serif);font-size:clamp(1.4rem,2.6vw,2.1rem);line-height:1.25;font-weight:400;letter-spacing:-.01em;
+}
+.story blockquote::before{content:"“";color:var(--crimson);font-size:1.4em;line-height:0;vertical-align:-.25em;margin-right:.05em}
+.story .who{margin-top:1.4rem;font-family:var(--mono);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+.story .facts{margin-top:2rem;display:grid;grid-template-columns:repeat(3,auto);gap:2rem;justify-content:start}
+.story .facts div{border-top:2px solid var(--ink);padding-top:.5rem}
+.story .facts b{font-family:var(--serif);font-size:1.7rem;font-weight:600;display:block;line-height:1.1}
+.story .facts span{font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-mute)}
+
+/* ---------- numbers strip ---------- */
+.strip{display:grid;grid-template-columns:repeat(4,1fr);border:1.5px solid var(--ink);margin-top:3rem}
+.strip div{padding:1.6rem 1.5rem;border-right:1.5px solid var(--ink)}
+.strip div:last-child{border-right:none}
+.strip b{font-family:var(--serif);font-size:clamp(1.8rem,3vw,2.6rem);font-weight:600;display:block;line-height:1}
+.strip b i{font-style:normal;color:var(--crimson)}
+.strip span{font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-mute);display:block;margin-top:.6rem}
+
+/* ---------- closing ---------- */
+.closing{background:var(--ink);color:var(--paper);border-bottom:none;max-width:none}
+.closing-inner{max-width:1500px;margin:0 auto;display:grid;grid-template-columns:minmax(0,7fr) minmax(280px,5fr);gap:clamp(2rem,5vw,5rem);align-items:start}
+.closing .sec-label{color:#8fa48d}
+.closing h2.big{color:var(--paper)}
+.closing p.lead{margin-top:1.6rem;max-width:32rem;color:#c9d6c8;font-size:1.02rem}
+.closing .btn-ink{background:var(--crimson);color:#fff}
+.closing .btn-ink:hover{background:#fff;color:var(--ink)}
+.closing .link-line{color:var(--paper)}
+.closing .link-line:hover{color:var(--crimson)}
+.hours{border:1.5px solid rgba(176,198,179,.4);padding:1.4rem 1.5rem;justify-self:end;width:100%;max-width:400px}
+.hours h3{font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500;border-bottom:1px solid rgba(176,198,179,.4);padding-bottom:.7rem;margin-bottom:1rem}
+.hours .row{display:flex;justify-content:space-between;font-size:.88rem;padding:.45rem 0;border-bottom:1px dashed rgba(176,198,179,.25)}
+.hours .row:last-child{border-bottom:none}
+.hours .row span:first-child{color:#8fa48d;font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
+
+/* ---------- footer ---------- */
+footer.site{
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;
+  padding:1.6rem clamp(1.5rem,5vw,4rem);
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;color:var(--ink-mute);
+}
+footer.site a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid var(--line)}
+footer.site a:hover{color:var(--crimson)}
+
+/* ---------- responsive ---------- */
+@media(max-width:1000px){
+  .hero,.closing-inner,.story,.method-note{grid-template-columns:1fr}
+  .dossier,.hours,.method-note .vs{justify-self:start}
+  .pipeline{grid-template-columns:1fr}
+  .stage{border-right:none;border-bottom:1.5px solid var(--ink)}
+  .stage:last-child{border-bottom:none}
+  .stage .arrow{display:none}
+  .strip{grid-template-columns:1fr 1fr}
+  .strip div:nth-child(2n){border-right:none}
+  .strip div:nth-child(-n+2){border-bottom:1.5px solid var(--ink)}
+  .ledger summary{grid-template-columns:2.5rem 1fr auto}
+  .ledger .meta{display:none}
+  .ledger .body{padding-left:.4rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .ticker-track{animation:none}
+}
+</style>
+</head>
+<body>
+
+<div class="gridlines" aria-hidden="true"></div>
+<div class="holes" aria-hidden="true"></div>
+
+<header class="site">
+  <a class="logo" href="#">Kickoff<em>.</em></a>
+  <nav class="top">
+    <a href="#metodo">El método</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#historia">Historias</a>
+    <a class="cta-pill" href="#agenda">Diagnóstico sin costo</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <p class="kicker">Contable · Tributario · Legal · RR.HH. — Chile</p>
+    <h1>Tu carpeta pasa por <span class="u">tres pares<svg viewBox="0 0 220 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 15 C 40 6, 90 18, 130 10 S 200 8, 217 12"/></svg></span> de ojos.</h1>
+    <p class="hero-sub">Un contador la ordena, un tributarista la revisa contra el SII y un abogado firma que está en regla. Eso es Kickoff: <strong>el área de administración y finanzas que tu pyme todavía no puede contratar completa</strong> — sin software que te deje solo ni derivaciones entre oficinas.</p>
+    <div class="hero-ctas">
+      <a class="btn-ink" href="#agenda">Agenda tu diagnóstico de 30 minutos</a>
+      <a class="link-line" href="#metodo">Cómo trabajamos →</a>
+    </div>
+  </div>
+
+  <aside class="dossier" aria-label="Estado de una carpeta Kickoff">
+    <div class="dossier-head">
+      <h2>Carpeta Nº 5.000+</h2>
+      <span class="stamp">AL DÍA</span>
+    </div>
+    <dl>
+      <div class="row"><dt>F29</dt><dd class="ok">Presentado a tiempo</dd></div>
+      <div class="row"><dt>Operación Renta</dt><dd class="ok">Sin observaciones</dd></div>
+      <div class="row"><dt>Contratos y actas</dt><dd class="ok">En orden societario</dd></div>
+      <div class="row"><dt>Remuneraciones</dt><dd class="ok">Cotizaciones sin multas</dd></div>
+      <div class="row"><dt>Responsable</dt><dd>Con nombre y apellido</dd></div>
+    </dl>
+  </aside>
+</section>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>+8 años acompañando pymes <b>✦</b></span>
+    <span>+5.000 empresas asesoradas <b>✦</b></span>
+    <span>Garantía de 60 días: sin permanencia <b>✦</b></span>
+    <span>Partners en 6 países de Latinoamérica <b>✦</b></span>
+    <span>Mencionados en Diario Financiero y El Mercurio <b>✦</b></span>
+    <span>+8 años acompañando pymes <b>✦</b></span>
+    <span>+5.000 empresas asesoradas <b>✦</b></span>
+    <span>Garantía de 60 días: sin permanencia <b>✦</b></span>
+    <span>Partners en 6 países de Latinoamérica <b>✦</b></span>
+    <span>Mencionados en Diario Financiero y El Mercurio <b>✦</b></span>
+  </div>
+</div>
+
+<!-- MÉTODO -->
+<section class="block" id="metodo">
+  <p class="sec-label" data-n="01">El método</p>
+  <h2 class="big">No es un software. Es una línea de revisión con tres especialistas reales.</h2>
+
+  <div class="pipeline">
+    <div class="stage">
+      <span class="num">1</span>
+      <h3>El contador ordena</h3>
+      <p>Libros al día, F29, balances y estados financieros que entiendes — y que un banco puede leer sin pedirte explicaciones.</p>
+      <span class="tag">Qué revisa: números y registros</span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </div>
+    <div class="stage">
+      <span class="num">2</span>
+      <h3>El tributarista contrasta</h3>
+      <p>Cada declaración se contrasta con la normativa vigente del SII. Pagas lo justo, dentro de la ley, sin sustos en la Operación Renta.</p>
+      <span class="tag">Qué revisa: impuestos y plazos</span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </div>
+    <div class="stage">
+      <span class="num">3</span>
+      <h3>El abogado firma</h3>
+      <p>Contratos, sociedades, modificaciones y respaldo cuando un cliente o proveedor no cumple. La carpeta queda jurídicamente cerrada.</p>
+      <span class="tag">Qué revisa: riesgo legal</span>
+    </div>
+  </div>
+
+  <div class="method-note">
+    <p>Un solo interlocutor coordina a los tres. Tú no repites tu historia cuatro veces ni persigues correos: recibes reportes claros, plazos cumplidos y monitoreo de los cambios normativos que te afectan.</p>
+    <div class="vs">
+      <b>Con Kickoff:</b> contador → tributarista → abogado<br>
+      <s>Con un software:</s> tú → tú → tú
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section class="block" id="servicios">
+  <p class="sec-label" data-n="02">Servicios</p>
+  <h2 class="big">Cuatro frentes, un responsable. Sin letra chica ni contratos de amarre.</h2>
+
+  <div class="ledger">
+    <details open>
+      <summary>
+        <span class="idx">S/01</span>
+        <h3>Contabilidad mensual</h3>
+        <span class="meta">Plan mensual</span>
+        <span class="plus">+</span>
+      </summary>
+      <div class="body">Libros al día, F29, balances y estados financieros listos para mostrar a un banco o a un inversionista. Entras por el plan que resuelve tu urgencia y escalar es tan simple como avisar. <a href="#agenda">Cotizar →</a></div>
+    </details>
+    <details>
+      <summary>
+        <span class="idx">S/02</span>
+        <h3>Asesoría tributaria</h3>
+        <span class="meta">Cumplimiento + planificación</span>
+        <span class="plus">+</span>
+      </summary>
+      <div class="body">Planificación y cumplimiento frente al SII: pagar lo justo, dentro de la ley. Monitoreamos las normas que cambian para que ninguna circular te pille desprevenido. <a href="#agenda">Cotizar →</a></div>
+    </details>
+    <details>
+      <summary>
+        <span class="idx">S/03</span>
+        <h3>Asesoría legal</h3>
+        <span class="meta">Societario y contratos</span>
+        <span class="plus">+</span>
+      </summary>
+      <div class="body">Contratos, constitución y modificación de sociedades, y respaldo cuando la contraparte no cumple. Tu carpeta societaria queda en orden y defendible. <a href="#agenda">Cotizar →</a></div>
+    </details>
+    <details>
+      <summary>
+        <span class="idx">S/04</span>
+        <h3>Formación de empresas y oficina virtual</h3>
+        <span class="meta">SpA en días</span>
+        <span class="plus">+</span>
+      </summary>
+      <div class="body">Constituye tu SpA con dirección tributaria incluida y empieza a facturar en días, no en meses. Nosotros hacemos el trámite completo. <a href="#agenda">Cotizar →</a></div>
+    </details>
+  </div>
+</section>
+
+<!-- HISTORIA -->
+<section class="block" id="historia">
+  <p class="sec-label" data-n="03">Un retrato de los 2 millones</p>
+  <h2 class="big">Hay dos millones de chilenos que trabajan sin existir para el sistema.</h2>
+
+  <div class="story">
+    <figure class="portrait">
+      <svg viewBox="0 0 200 230" role="img" aria-label="Retrato ilustrado de José, técnico mecánico de Curicó">
+        <rect width="200" height="230" fill="#b0c6b3"/>
+        <g stroke="#101410" stroke-width="2.5" fill="none" stroke-linecap="round">
+          <circle cx="100" cy="70" r="34"/>
+          <path d="M66 62 Q100 28 134 62"/>
+          <path d="M100 104 L100 150"/>
+          <path d="M100 118 L60 140"/>
+          <path d="M100 118 L142 132"/>
+          <path d="M142 132 L158 118"/>
+          <path d="M100 150 L78 205"/>
+          <path d="M100 150 L124 205"/>
+          <circle cx="89" cy="66" r="2.5" fill="#101410"/>
+          <circle cx="111" cy="66" r="2.5" fill="#101410"/>
+          <path d="M92 84 Q100 90 108 84"/>
+        </g>
+        <g stroke="#db3356" stroke-width="2" fill="none" stroke-linecap="round">
+          <path d="M148 108 q14 -14 22 -2 q8 12 -6 20 q-14 8 -16 -18 z"/>
+          <path d="M150 96 q6 -10 16 -8"/>
+        </g>
+        <line x1="20" y1="216" x2="180" y2="216" stroke="#101410" stroke-width="2"/>
+      </svg>
+      <figcaption class="caption">José, 31 años · Técnico mecánico · Curicó</figcaption>
+    </figure>
+
+    <div>
+      <blockquote>Yo trabajaba igual que siempre, pero no existía para nadie. Con Kickoff saqué mis papeles, ordené mis números y por primera vez un banco me abrió la puerta. Eso no se paga.</blockquote>
+      <p class="who">— José, 31 años · Curicó. Mecánica de vehículos y, en temporada, frutas y un invernadero de cerezos levantado con sus propias manos.</p>
+      <div class="facts">
+        <div><b>0</b><span>Contratos que tenía</span></div>
+        <div><b>0</b><span>Historial crediticio</span></div>
+        <div><b>1</b><span>Puerta bancaria abierta</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="strip">
+    <div><b><i>+</i>8</b><span>Años acompañando pymes</span></div>
+    <div><b><i>+</i>5.000</b><span>Empresas asesoradas</span></div>
+    <div><b>60</b><span>Días de garantía — sin permanencia</span></div>
+    <div><b>6<i>+</i></b><span>Países con partners en la región</span></div>
+  </div>
+</section>
+
+<!-- CIERRE / AGENDA -->
+<section class="block closing" id="agenda">
+  <div class="closing-inner">
+    <div>
+      <p class="sec-label" data-n="04">Diagnóstico</p>
+      <h2 class="big">Agenda 30 minutos. Te llevas el diagnóstico por escrito.</h2>
+      <p class="lead">Eliges tú el día y la hora. Revisamos tu situación legal, tributaria, laboral y de datos personales, y te entregamos el diagnóstico por escrito. Sin costo y sin compromiso — y si a los 60 días no ves orden en tu empresa, te vas sin permanencia.</p>
+      <div class="hero-ctas">
+        <a class="btn-ink" href="https://www.kickoff.cl" rel="noopener">Agendar mi diagnóstico</a>
+        <a class="link-line" href="mailto:contacto@kickoff.cl">contacto@kickoff.cl</a>
+      </div>
+    </div>
+    <aside class="hours">
+      <h3>Qué revisamos en la sesión</h3>
+      <div class="row"><span>Legal</span><span>Sociedad, contratos, actas</span></div>
+      <div class="row"><span>Tributario</span><span>SII, F29, Operación Renta</span></div>
+      <div class="row"><span>Laboral</span><span>Contratos y cotizaciones</span></div>
+      <div class="row"><span>Datos</span><span>Ley 19.628 y nueva Ley 21.719</span></div>
+    </aside>
+  </div>
+</section>
+
+</main>
+
+<footer class="site">
+  <span>© Kickoff — Consultora integral para pymes, Chile.</span>
+  <span>
+    <a href="https://www.kickoff.cl" rel="noopener">kickoff.cl</a> ·
+    <a href="mailto:contacto@kickoff.cl">contacto@kickoff.cl</a>
+  </span>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,159 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 240 5.9% 10%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 240 5.9% 10%;
+    --radius: 0.625rem;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 240 10% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 10% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 240 5.9% 10%;
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+    --accent: 240 3.7% 15.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 240 4.9% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  :root {
+    color-scheme: dark;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    background-color: #0c0c0a; /* overscroll / pull-to-refresh sin banda blanca */
+    overflow-x: clip;
+  }
+  body {
+    background-color: #0c0c0a;
+    color: #f4f1e8;
+    font-family: Archivo, Inter, system-ui, sans-serif;
+    /* iPhone: respeta las zonas seguras (notch / home indicator) */
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+    padding-bottom: env(safe-area-inset-bottom);
+    overscroll-behavior-y: none;
+    overflow-x: clip;
+  }
+  /* Elimina el delay táctil de 300ms en iOS y mejora la respuesta al toque */
+  button,
+  a,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+  /* iOS Safari: altura real del viewport con barra dinámica */
+  .min-h-screen {
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+  /* iOS Safari: inputs con fuente < 16px provocan zoom automático al enfocar.
+     Cubre portrait (hasta 430px) y landscape de iPhone (hasta 932px). */
+  @media (pointer: coarse) and (max-width: 1024px) {
+    input,
+    select,
+    textarea {
+      /* !important: debe ganarle a text-sm de Tailwind, o iOS hace zoom igual */
+      font-size: 16px !important;
+    }
+  }
+}
+
+@layer utilities {
+  /* Cuadrícula de croquera de fondo */
+  .gridlines-bg {
+    background-image:
+      linear-gradient(to right, rgba(16, 20, 16, 0.14) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(16, 20, 16, 0.14) 1px, transparent 1px);
+    background-size: 196px 196px;
+  }
+  /* Perforaciones de carpeta al borde izquierdo */
+  .binder-holes {
+    background-image: radial-gradient(
+      circle 7px at 7px 50px,
+      #101410 98%,
+      transparent
+    );
+    background-size: 14px 180px;
+    background-repeat: repeat-y;
+  }
+  /* Sombra tipo ficha de expediente */
+  .dossier-shadow {
+    box-shadow: 6px 6px 0 rgba(16, 20, 16, 0.85);
+  }
+  /* Timbre de estado (PAGADO / PENDIENTE / VENCIDO) */
+  .stamp {
+    @apply inline-block border-[1.5px] px-2 py-0.5 font-mono text-[0.66rem] uppercase tracking-[0.14em] -rotate-3 whitespace-nowrap;
+  }
+
+  /* Propuesta B (irreverente): cinta del terror en loop */
+  .propuesta-b .marquee {
+    animation: marquee-scroll 28s linear infinite;
+  }
+  @keyframes marquee-scroll {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .propuesta-b .marquee {
+      animation: none;
+    }
+  }
+}

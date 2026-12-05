@@ -1,0 +1,53 @@
+{
+  "name": "KickoffIVA — Tu IVA al cierre del mes",
+  "short_name": "KickoffIVA",
+  "description": "Resultado de tu IVA el día 28 de cada mes, antes de la propuesta del SII. Orden tributario y levantamiento de anotaciones a precio justo.",
+  "lang": "es-CL",
+  "start_url": "/app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0C0C0A",
+  "theme_color": "#0C0C0A",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Mi cierre del mes",
+      "url": "/app",
+      "description": "Resultado IVA y orden tributario"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/icons/screenshot-mobile.png",
+      "sizes": "780x1688",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Tu IVA al cierre del mes"
+    }
+  ],
+  "categories": [
+    "finance",
+    "business",
+    "productivity"
+  ]
+}

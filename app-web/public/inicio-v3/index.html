@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>KickoffIVA — Nunca más solo frente al SII</title>
+<meta name="description" content="Juntemos 50.000 firmas de pymes chilenas que no quieren enfrentar solas al SII. Tu IVA el día 28, multas y anotaciones resueltas a precio fijo.">
+<link rel="canonical" href="https://kickoffiva.cl/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CL">
+<meta property="og:title" content="Nunca más solo frente al SII — firma tú también">
+<meta property="og:description" content="Juntemos 50.000 firmas de pymes chilenas. Tu IVA el día 28, una semana antes que el SII.">
+<meta property="og:image" content="https://kickoffiva.cl/icons/icon-512.png">
+<meta name="theme-color" content="#0C0C0A">
+<link rel="icon" type="image/png" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500;600&family=Permanent+Marker&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"¿Qué significa firmar?","acceptedAnswer":{"@type":"Answer","text":"Firmar es sumarte al compromiso de las pymes chilenas que no quieren enfrentar solas al SII. Es gratis, no te obliga a contratar nada y no pedimos tu clave del SII."}},
+{"@type":"Question","name":"¿Cómo saben mi IVA antes que el SII?","acceptedAnswer":{"@type":"Answer","text":"Cerramos tu mes el día 28 con tus ventas y compras. La propuesta del SII llega cerca del día 5 del mes siguiente: tú ya sabes el número una semana antes."}},
+{"@type":"Question","name":"¿Cuánto es la multa por atrasarse con el F29?","acceptedAnswer":{"@type":"Answer","text":"Por regla general 10% del impuesto, más 2% por cada mes de atraso con tope de 30%, más reajuste e interés de 1,5% mensual."}}
+]}
+</script>
+
+<style>
+:root{
+  --ink:#0C0C0A;--panel:#161613;--paper:#F4F1E8;--acid:#D2FD78;--red:#FF3B2F;--wa:#25D366;
+  --p2:rgba(244,241,232,.82);--mute:rgba(244,241,232,.64);--line:rgba(244,241,232,.22);
+  --display:"Archivo Black","Archivo",system-ui,sans-serif;
+  --sans:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --hand:"Permanent Marker","Comic Sans MS",cursive;
+  --pad:clamp(18px,5vw,56px);--max:1240px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--paper);font-family:var(--sans);font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+svg{display:block}
+::selection{background:var(--red);color:var(--paper)}
+:focus-visible{outline:3px solid var(--acid);outline-offset:3px}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--acid);color:var(--ink);padding:8px 14px;font-weight:700;z-index:100}
+.skip:focus{left:8px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:-.02em;line-height:.95}
+h2{font-size:clamp(2.1rem,6vw,4.2rem);max-width:16ch}
+.hand{font-family:var(--hand);text-transform:none;letter-spacing:0}
+.tag{display:inline-block;font-family:var(--mono);font-weight:600;font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;background:var(--red);color:var(--ink);padding:6px 12px;margin-bottom:22px;transform:rotate(-1.5deg)}
+.tag.acid{background:var(--acid)}
+.tag.ink{background:var(--ink);color:var(--acid)}
+.lead{font-size:clamp(1.1rem,1.8vw,1.3rem);color:var(--p2);max-width:38rem;margin-top:20px}
+.lead strong{color:var(--paper)}
+section{padding:clamp(64px,10vw,120px) 0;scroll-margin-top:60px;position:relative}
+
+/* botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--display);text-transform:uppercase;font-size:1.05rem;padding:18px 28px;text-decoration:none;border:2.5px solid var(--ink);cursor:pointer;min-height:56px;transition:transform .12s,box-shadow .12s;box-shadow:5px 5px 0 var(--ink)}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.btn-acid{background:var(--acid);color:var(--ink)}
+.btn-red{background:var(--red);color:var(--ink)}
+.btn-wa{background:var(--wa);color:#07140b}
+.btn-line{background:transparent;color:var(--paper);border-color:var(--paper);box-shadow:5px 5px 0 var(--acid)}
+.btn-line:hover{box-shadow:7px 7px 0 var(--acid)}
+.on-dark .btn,.btn.on-dark{border-color:var(--paper);box-shadow:5px 5px 0 var(--paper)}
+.on-dark .btn:hover,.btn.on-dark:hover{box-shadow:7px 7px 0 var(--paper)}
+.on-dark .btn-line{box-shadow:5px 5px 0 var(--acid)}
+.ctas{display:flex;flex-wrap:wrap;gap:18px;margin-top:36px}
+
+/* cinta */
+.tape{background:var(--red);color:var(--ink);overflow:hidden;border-bottom:2.5px solid var(--ink)}
+.tape.acid{background:var(--acid)}
+.tape-track{display:flex;width:max-content;animation:tape 38s linear infinite;padding:9px 0}
+.tape span{font-family:var(--display);font-size:.82rem;text-transform:uppercase;padding:0 22px;white-space:nowrap}
+.tape i{font-style:normal;color:var(--paper);margin-left:22px}
+.tape.acid i{color:var(--red)}
+@keyframes tape{to{transform:translateX(-50%)}}
+
+/* header */
+.head{position:sticky;top:0;z-index:50;background:rgba(12,12,10,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.head .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:14px}
+.logo{font-family:var(--display);font-size:1.3rem;text-decoration:none;letter-spacing:-.02em}
+.logo span{color:var(--acid)}
+.head nav{display:flex;align-items:center;gap:22px}
+.head nav a{font-family:var(--mono);font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:var(--mute)}
+.head nav a:hover{color:var(--paper)}
+.head nav .sign{background:var(--acid);color:var(--ink);padding:9px 14px;font-weight:600}
+@media(max-width:820px){.head nav a:not(.sign):not(.in){display:none}}
+
+/* hero */
+.hero{padding:clamp(44px,7vw,88px) 0 clamp(64px,9vw,110px);overflow:hidden}
+.hero .wrap{position:relative}
+.hero h1{font-size:clamp(3.3rem,12.5vw,7.4rem);line-height:.86;letter-spacing:-.04em}
+.hero h1 .solo{color:var(--acid);position:relative;display:inline-block}
+.hero h1 .solo svg{position:absolute;left:-3%;bottom:-.16em;width:106%;height:.3em;overflow:visible}
+.hero h1 .solo path{fill:none;stroke:var(--red);stroke-width:9;stroke-linecap:round;stroke-dasharray:700;stroke-dashoffset:700;animation:draw 1s .5s ease-out forwards}
+.hero h1 .sii{color:var(--red)}
+@keyframes draw{to{stroke-dashoffset:0}}
+.hero-row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,5vw,72px);align-items:end;margin-top:clamp(28px,4vw,48px)}
+.hero .lead{margin-top:0}
+.scribble{font-family:var(--hand);color:var(--acid);font-size:clamp(1.3rem,2.6vw,1.9rem);line-height:1.15;transform:rotate(-4deg);max-width:15ch;justify-self:end;text-align:left;position:relative;padding-left:44px}
+.scribble svg{position:absolute;left:0;top:.2em;width:36px;height:36px}
+.sticker{position:absolute;right:var(--pad);top:-10px;width:clamp(104px,13vw,160px);aspect-ratio:1;border-radius:50%;background:var(--acid);color:var(--ink);display:grid;place-items:center;text-align:center;transform:rotate(12deg);border:2.5px solid var(--ink);box-shadow:0 0 0 3px var(--acid);font-family:var(--display);text-transform:uppercase;line-height:.95;font-size:clamp(.7rem,1.15vw,.95rem);padding:10px}
+.sticker b{display:block;font-size:2.1em;letter-spacing:-.03em}
+@media(max-width:820px){.sticker{position:static;margin:0 0 18px auto;transform:rotate(8deg)}}
+
+/* acta de firmas */
+.firma{background:var(--acid);color:var(--ink);border-top:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink)}
+.firma .grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,6vw,80px);align-items:center}
+.firma h2{font-size:clamp(2.4rem,6.4vw,4.8rem)}
+.firma h2 em{font-style:normal;color:var(--red);-webkit-text-stroke:0}
+.firma .lead{color:rgba(12,12,10,.8)}
+.firma .lead strong{color:var(--ink)}
+.meta{margin-top:30px;max-width:26rem}
+.meta-bar{height:18px;border:2.5px solid var(--ink);background:repeating-linear-gradient(135deg,transparent 0 8px,rgba(12,12,10,.14) 8px 10px);position:relative}
+.meta-bar i{position:absolute;inset:0 auto 0 0;background:var(--ink);width:0;transition:width 1.2s ease-out}
+.meta-row{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-top:8px}
+.acta{background:var(--paper);color:var(--ink);border:2.5px solid var(--ink);box-shadow:10px 10px 0 var(--ink);padding:clamp(22px,3.4vw,40px);transform:rotate(1.2deg);position:relative;background-image:linear-gradient(to bottom,transparent 0,transparent calc(100% - 1px),rgba(12,12,10,.09) 100%);background-size:100% 34px}
+.acta::before{content:"";position:absolute;top:-16px;left:50%;width:110px;height:30px;background:rgba(255,59,47,.85);transform:translateX(-50%) rotate(-3deg)}
+.acta-head{display:flex;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;border-bottom:2.5px solid var(--ink);padding-bottom:10px;margin-bottom:20px;font-weight:600}
+.acta p.txt{font-size:clamp(1.1rem,1.9vw,1.4rem);line-height:1.9;font-weight:500}
+.acta input,.acta select{font:inherit;font-family:var(--hand);font-size:1.05em;color:#1b2bd6;background:transparent;border:none;border-bottom:2.5px dashed var(--ink);border-radius:0;padding:0 6px;min-width:0;width:min(100%,13ch);appearance:none;-webkit-appearance:none}
+.acta select{width:auto;max-width:100%;cursor:pointer;padding-right:22px;background:linear-gradient(45deg,transparent 50%,var(--ink) 50%) calc(100% - 10px) 60%/6px 6px no-repeat,linear-gradient(135deg,var(--ink) 50%,transparent 50%) calc(100% - 4px) 60%/6px 6px no-repeat}
+.acta input::placeholder{color:rgba(12,12,10,.38);font-family:var(--sans);font-size:.8em}
+.acta input:focus,.acta select:focus{outline:none;border-bottom-style:solid;background-color:rgba(210,253,120,.5)}
+.sig{margin-top:22px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:end}
+.sig-line{border-bottom:2.5px solid var(--ink);min-height:64px;display:flex;align-items:flex-end;padding:0 4px 2px;font-family:var(--hand);font-size:clamp(1.7rem,3.6vw,2.6rem);color:#1b2bd6;line-height:1;overflow:hidden;white-space:nowrap}
+.sig-line span{display:inline-block;transform:rotate(-3deg);transform-origin:left bottom}
+.sig-cap{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;margin-top:6px}
+.stamp{font-family:var(--display);text-transform:uppercase;font-size:.78rem;line-height:1;color:var(--red);border:3px solid var(--red);padding:8px 10px;transform:rotate(-9deg) scale(1.6);opacity:0;transition:transform .25s cubic-bezier(.2,1.6,.4,1),opacity .15s;text-align:center}
+.stamp.on{opacity:.92;transform:rotate(-9deg) scale(1)}
+.acta .btn{width:100%;margin-top:24px}
+.acta .fine{font-size:.82rem;line-height:1.45;margin-top:14px;color:rgba(12,12,10,.72)}
+.acta .err{font-family:var(--mono);font-size:.8rem;color:#b3160c;font-weight:600;margin-top:10px}
+
+/* verdades */
+.truth{display:grid;grid-template-columns:5rem minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,48px);align-items:baseline;padding:clamp(28px,4vw,48px) 0;border-top:1px solid var(--line)}
+.truth:first-of-type{margin-top:44px}
+.truth .n{font-family:var(--mono);font-weight:600;color:var(--red)}
+.truth h3{font-size:clamp(1.6rem,3.6vw,2.8rem)}
+.truth p{color:var(--p2);max-width:34rem}
+.truth p b{color:var(--acid);font-weight:600}
+
+/* rubros */
+.rubros{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.rubros span{font-family:var(--display);text-transform:uppercase;font-size:clamp(.95rem,1.8vw,1.3rem);border:2px solid var(--paper);padding:10px 16px}
+.rubros span:nth-child(3n+1){background:var(--acid);color:var(--ink);border-color:var(--acid);transform:rotate(-1.5deg)}
+.rubros span:nth-child(5n+3){background:var(--red);color:var(--ink);border-color:var(--red);transform:rotate(1.5deg)}
+
+/* historias reales (videos y fotos) */
+.reales{background:var(--panel);border-top:1px solid var(--line)}
+.reales[hidden]{display:none}
+.reales h2 span{color:var(--acid)}
+.strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin:40px calc(var(--pad) * -1) 0;padding:6px var(--pad) 22px;scrollbar-width:thin;scrollbar-color:var(--acid) transparent}
+.story{flex:0 0 clamp(220px,62vw,280px);scroll-snap-align:start;position:relative;aspect-ratio:9/16;background:var(--ink) center/cover no-repeat;border:2.5px solid var(--paper);box-shadow:6px 6px 0 var(--acid);overflow:hidden;text-decoration:none;color:var(--paper);display:block;cursor:pointer;padding:0;font:inherit;text-align:left}
+.story:nth-child(even){transform:rotate(1deg);box-shadow:6px 6px 0 var(--red)}
+.story:nth-child(odd){transform:rotate(-1deg)}
+.story::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(12,12,10,.92))}
+.story .city{position:absolute;top:12px;left:12px;z-index:2;background:var(--acid);color:var(--ink);font-family:var(--display);text-transform:uppercase;font-size:.78rem;padding:5px 9px;transform:rotate(-3deg)}
+.story .play{position:absolute;top:50%;left:50%;z-index:2;width:64px;height:64px;margin:-32px;border-radius:50%;background:var(--red);display:grid;place-items:center;border:2.5px solid var(--ink)}
+.story .play::before{content:"";border-left:20px solid var(--ink);border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
+.story .who{position:absolute;left:14px;right:14px;bottom:14px;z-index:2}
+.story .who b{display:block;font-family:var(--display);text-transform:uppercase;font-size:1.15rem;line-height:1}
+.story .who span{font-family:var(--mono);font-size:.74rem;color:var(--p2)}
+.story iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:3}
+.story.ph{background:repeating-linear-gradient(135deg,#1c1c18 0 14px,#161613 14px 28px);border-style:dashed}
+.redes{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.redes a{font-family:var(--display);text-transform:uppercase;font-size:.95rem;text-decoration:none;border:2px solid var(--paper);padding:10px 16px}
+.redes a:hover{background:var(--acid);color:var(--ink);border-color:var(--acid)}
+
+/* fechas */
+.dates{padding:0;border-top:2.5px solid var(--acid);border-bottom:2.5px solid var(--acid)}
+.dates .wrap{display:grid;grid-template-columns:repeat(3,1fr);padding:0}
+.date{padding:34px var(--pad);border-right:2.5px solid var(--acid)}
+.date:last-child{border-right:none}
+.date b{font-family:var(--display);font-size:clamp(3.6rem,9vw,7rem);line-height:.9;color:var(--acid);display:block;letter-spacing:-.04em}
+.date.sii b{color:transparent;-webkit-text-stroke:2px var(--mute)}
+.date h3{font-size:1.05rem;margin-top:14px;letter-spacing:0}
+.date p{font-size:.98rem;color:var(--mute);margin-top:4px}
+
+/* calculadora */
+.calc{background:var(--paper);color:var(--ink)}
+.calc .lead{color:rgba(12,12,10,.78)}
+.calc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:36px;max-width:780px}
+.field label{display:block;font-family:var(--mono);font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;font-weight:600}
+.field input,.field select{width:100%;background:#fff;border:2.5px solid var(--ink);color:var(--ink);font-family:var(--mono);font-size:1.15rem;font-weight:600;padding:15px;border-radius:0;appearance:none;-webkit-appearance:none;box-shadow:4px 4px 0 var(--ink)}
+.field select{background:#fff linear-gradient(45deg,transparent 50%,var(--ink) 50%) calc(100% - 22px) 50%/7px 7px no-repeat;padding-right:44px}
+.field input:focus,.field select:focus{outline:none;box-shadow:4px 4px 0 var(--red)}
+.field .help{font-size:.86rem;margin-top:10px;color:rgba(12,12,10,.72)}
+.field .help button{background:none;border:none;font:inherit;text-decoration:underline;cursor:pointer;color:var(--ink);padding:0;font-weight:600}
+.hint{margin-top:24px;font-family:var(--hand);font-size:1.3rem;color:var(--red);transform:rotate(-1.5deg);display:inline-block}
+.result{margin-top:38px;background:var(--ink);color:var(--paper);padding:clamp(22px,4vw,44px);box-shadow:10px 10px 0 var(--red);max-width:920px}
+.result[hidden],.hint[hidden]{display:none}
+.result .cap{font-family:var(--mono);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.result .big{font-family:var(--display);font-size:clamp(2.8rem,11vw,6rem);color:var(--red);line-height:.95;letter-spacing:-.04em;margin-top:8px;overflow-wrap:anywhere}
+.result dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.result dt{font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.result dd{font-family:var(--display);font-size:1.35rem;margin-top:4px}
+.result dd.up{color:var(--acid)}
+.result .note{font-size:.86rem;color:var(--mute);margin-top:22px;max-width:46rem}
+
+/* precios */
+.ledger{border-top:2.5px solid var(--paper);margin-top:44px;list-style:none}
+.ledger li{display:grid;grid-template-columns:1fr auto;gap:6px 24px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line)}
+.ledger h3{font-size:clamp(1.2rem,2.6vw,1.9rem);line-height:1.05}
+.ledger .p{font-family:var(--mono);font-weight:600;font-size:clamp(1.05rem,2vw,1.4rem);color:var(--acid);white-space:nowrap}
+.ledger p{grid-column:1/-1;color:var(--mute);font-size:.98rem;max-width:40rem}
+.foot-note{margin-top:16px;font-family:var(--mono);font-size:.78rem;color:var(--mute)}
+.plan{margin-top:56px;border:2.5px solid var(--acid);box-shadow:10px 10px 0 var(--acid);padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);background:var(--panel);transform:rotate(-.5deg)}
+.plan h3{font-size:clamp(2.2rem,5vw,3.8rem)}
+.plan h3 span{color:var(--acid)}
+.plan .price{font-family:var(--display);font-size:clamp(2.2rem,4.4vw,3.2rem);color:var(--red);margin-top:16px;letter-spacing:-.03em}
+.plan .price small{font-family:var(--sans);font-size:1rem;color:var(--mute);letter-spacing:0}
+.plan .for{color:var(--p2);margin-top:8px;font-size:1rem}
+.plan ul{list-style:none}
+.plan li{padding:11px 0 11px 30px;border-bottom:1px solid var(--line);position:relative;color:var(--p2);font-size:1rem}
+.plan li::before{content:"▸";position:absolute;left:0;color:var(--acid)}
+.plan .fine{font-size:.8rem;color:var(--mute);margin-top:14px}
+
+/* garantía */
+.guar{background:var(--acid);color:var(--ink);border-top:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink)}
+.guar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(20px,5vw,64px)}
+.guar .ten{font-family:var(--display);font-size:clamp(7rem,22vw,15rem);line-height:.8;letter-spacing:-.06em}
+.guar .ten small{display:block;font-size:.12em;letter-spacing:.02em;margin-top:.9em}
+.guar h2{font-size:clamp(1.8rem,4.4vw,3.2rem);max-width:17ch}
+.guar p{max-width:34rem;margin-top:16px;color:rgba(12,12,10,.82)}
+.guar .hand{font-size:1.5rem;color:#b3160c;display:inline-block;transform:rotate(-2deg);margin-top:14px}
+
+/* faq */
+.faq{margin-top:40px;border-top:2.5px solid var(--paper);max-width:920px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:24px 0;font-family:var(--display);text-transform:uppercase;font-size:clamp(1.05rem,2.2vw,1.4rem);line-height:1.1}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--mono);font-size:1.6rem;line-height:.8;color:var(--acid);transition:transform .2s;flex:none}
+.faq details[open] summary::after{transform:rotate(45deg);color:var(--red)}
+.faq details p{padding:0 0 24px;color:var(--p2);max-width:44rem}
+
+/* final */
+.final{text-align:center;overflow:hidden}
+.final h2{max-width:none;font-size:clamp(2.8rem,11vw,8.5rem);line-height:.86;letter-spacing:-.04em}
+.final h2 span{color:var(--acid)}
+.final .hand{font-size:clamp(1.4rem,3vw,2.2rem);color:var(--red);display:inline-block;transform:rotate(-3deg);margin-top:18px}
+.final .ctas{justify-content:center}
+
+/* footer */
+.disc{max-width:var(--max);margin:0 auto;padding:28px var(--pad) 0;font-size:.8rem;color:var(--mute);border-top:1px solid var(--line)}
+.foot{padding:22px 0 calc(28px + env(safe-area-inset-bottom))}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 32px;font-family:var(--mono);font-size:.76rem;color:var(--mute)}
+.foot a{color:var(--p2);text-decoration:none;border-bottom:1px solid var(--line)}
+.foot a:hover{color:var(--acid)}
+.foot nav{display:flex;flex-wrap:wrap;gap:10px 22px}
+
+/* barra móvil */
+.mbar{display:none}
+@media(max-width:720px){
+  .mbar{display:grid;grid-template-columns:1.3fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--ink);border-top:2.5px solid var(--acid);padding:10px 12px calc(10px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .25s}
+  .mbar.on{transform:none}
+  .mbar .btn{padding:12px 8px;font-size:.9rem;min-height:48px;box-shadow:none;border-color:transparent}
+  .foot{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+}
+
+/* responsive */
+@media(max-width:900px){
+  .firma .grid,.plan,.hero-row{grid-template-columns:1fr}
+  .scribble{justify-self:start;margin-top:10px}
+  .truth{grid-template-columns:1fr;gap:10px}
+}
+@media(max-width:720px){
+  body{font-size:17px}
+  .dates .wrap{grid-template-columns:1fr}
+  .date{border-right:none;border-bottom:2.5px solid var(--acid);padding:24px var(--pad);display:grid;grid-template-columns:auto 1fr;column-gap:18px;align-items:center}
+  .date b{grid-row:1/3;min-width:2.2ch}
+  .date h3{margin-top:0;align-self:end}
+  .date p{align-self:start}
+  .date:last-child{border-bottom:none}
+  .calc-grid{grid-template-columns:1fr}
+  .result dl{grid-template-columns:1fr}
+  .ctas .btn{flex:1 1 100%}
+  .acta{transform:none;box-shadow:7px 7px 0 var(--ink)}
+  .plan{transform:none;box-shadow:7px 7px 0 var(--acid)}
+  .sig{grid-template-columns:1fr}
+  .stamp{justify-self:start}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .tape-track{animation:none}
+  .hero h1 .solo path{animation:none;stroke-dashoffset:0}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<div class="tape" aria-hidden="true">
+  <div class="tape-track">
+    <span>multas automáticas <i>✕</i></span><span>anotaciones fantasma <i>✕</i></span><span>plazos que nadie entiende <i>✕</i></span><span>intereses que corren solos <i>✕</i></span><span>certificados bloqueados <i>✕</i></span><span>formularios imposibles <i>✕</i></span><span>devoluciones congeladas <i>✕</i></span>
+    <span>multas automáticas <i>✕</i></span><span>anotaciones fantasma <i>✕</i></span><span>plazos que nadie entiende <i>✕</i></span><span>intereses que corren solos <i>✕</i></span><span>certificados bloqueados <i>✕</i></span><span>formularios imposibles <i>✕</i></span><span>devoluciones congeladas <i>✕</i></span>
+  </div>
+</div>
+
+<header class="head">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="KickoffIVA, inicio">KICKOFF<span>IVA</span></a>
+    <nav aria-label="Principal">
+      <a href="#calculadora">Calcula tu multa</a>
+      <a href="#precios">Precios</a>
+      <a href="#preguntas">Preguntas</a>
+      <a class="in" href="/app">Entrar</a>
+      <a class="sign" href="#firma">Yo firmo</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap">
+    <div class="sticker" aria-hidden="true"><div>Meta<b>50.000</b>firmas</div></div>
+    <span class="tag">El movimiento de las pymes chilenas</span>
+    <h1>Nunca más <span class="solo">solo<svg viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path d="M6 20 C 60 6, 110 26, 160 14 S 250 8, 294 18"/></svg></span> frente al <span class="sii">SII.</span></h1>
+    <div class="hero-row">
+      <div>
+        <p class="lead">Tú levantas la cortina todos los días. <strong>Nosotros te cuidamos la espalda:</strong> el día 28 te decimos cuánto IVA vas a pagar —una semana antes que el SII— y si te llega una multa, <strong>la peleamos contigo.</strong></p>
+        <div class="ctas on-dark">
+          <a class="btn btn-acid" href="#firma">Yo firmo ✍</a>
+          <a class="btn btn-line" href="#calculadora">¿Cuánto me van a cobrar?</a>
+        </div>
+      </div>
+      <p class="scribble" aria-hidden="true">
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M36 6 C 22 6, 10 14, 6 32"/><path d="M4 20 L6 32 L17 27"/></svg>
+        juntemos 50.000 firmas. La tuya cuenta.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ACTA DE FIRMAS ============ -->
+<section class="firma" id="firma">
+  <div class="wrap grid">
+    <div>
+      <span class="tag ink">Firma aquí · gratis · 20 segundos</span>
+      <h2>Juntemos <em>50.000</em> firmas.</h2>
+      <p class="lead">El almacén, el taller, la peluquería, el flete, la feria. <strong>Solos, el SII nos pasa por encima. Juntos, nos tienen que escuchar.</strong> Firma el compromiso y un asesor revisa tu caso sin costo.</p>
+      <div class="meta" id="meta">
+        <div class="meta-bar" role="img" aria-label="Avance hacia la meta de 50.000 firmas"><i id="metaFill"></i></div>
+        <div class="meta-row"><span id="metaNow">Sé de las primeras firmas</span><span>Meta: 50.000</span></div>
+      </div>
+    </div>
+
+    <form class="acta" id="actaForm" novalidate>
+      <div class="acta-head"><span>Acta de compromiso</span><span>Pymes de Chile</span></div>
+      <p class="txt">
+        Yo, <label><span class="skip">Tu nombre</span><input id="fNombre" name="nombre" autocomplete="given-name" placeholder="tu nombre" maxlength="40"></label>,
+        que me gano la vida con mi
+        <label><span class="skip">Tu rubro</span>
+        <select id="fRubro" name="rubro">
+          <option>almacén</option><option>taller</option><option>peluquería</option><option>local de comida</option><option>puesto de feria</option><option>flete</option><option>panadería</option><option>tienda online</option><option>servicio profesional</option><option>negocio</option>
+        </select></label>,
+        firmo para que <strong>ninguna pyme chilena enfrente sola al SII nunca más.</strong>
+      </p>
+      <div class="sig">
+        <div>
+          <div class="sig-line" aria-hidden="true"><span id="sigText"></span></div>
+          <p class="sig-cap">Firma</p>
+        </div>
+        <div class="stamp" id="stamp" aria-hidden="true">Nunca<br>más solo</div>
+      </div>
+      <p class="err" id="fErr" role="alert" hidden>Escribe tu nombre para firmar.</p>
+      <button class="btn btn-wa" type="submit">Firmar por WhatsApp →</button>
+      <p class="fine">Tu firma se envía por WhatsApp a KickoffIVA. No pedimos RUT ni clave del SII. Firmar es gratis y no te obliga a contratar nada.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ============ VERDADES ============ -->
+<section>
+  <div class="wrap">
+    <span class="tag">Lo que nadie te dice</span>
+    <h2>Tres verdades del SII.</h2>
+
+    <div class="truth">
+      <span class="n">01</span>
+      <h3>El SII te avisa cuando ya es tarde.</h3>
+      <p>Su propuesta llega el día 5 del mes siguiente. Nosotros te decimos tu IVA <b>el día 28 del mismo mes.</b> Una semana de ventaja para juntar la plata tranquilo.</p>
+    </div>
+    <div class="truth">
+      <span class="n">02</span>
+      <h3>La multa llega sola. La defensa no.</h3>
+      <p>Un día de atraso son <b>10% de multa</b>, más intereses que corren todos los meses. A ti nadie te avisa. A nosotros nos pagan por avisarte.</p>
+    </div>
+    <div class="truth">
+      <span class="n">03</span>
+      <h3>Las anotaciones se levantan. Punto.</h3>
+      <p>En <b>10 días hábiles o te devolvemos la mitad.</b> No lo decimos nosotros: queda escrito en tu contrato.</p>
+    </div>
+
+    <div class="rubros" aria-label="Rubros que atendemos">
+      <span>Almacenes</span><span>Talleres</span><span>Peluquerías</span><span>Fletes</span><span>Ferias</span><span>Panaderías</span><span>Carritos de comida</span><span>Costura</span><span>Gasfíteres</span><span>Tiendas online</span><span>Y tu negocio también</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HISTORIAS REALES ============
+     Se llena desde la lista HISTORIAS del script (abajo). Si está vacía, la sección no se muestra. -->
+<section class="reales" id="reales" hidden>
+  <div class="wrap">
+    <span class="tag acid">Gente de verdad</span>
+    <h2>De Curicó a Los Ángeles. <span>Pymes reales.</span></h2>
+    <p class="lead">Nada de fotos de banco de imágenes. Estos son negocios chilenos que ya no enfrentan solos al SII.</p>
+    <div class="strip" id="strip" tabindex="0" aria-label="Historias de pymes"></div>
+    <div class="redes" id="redes"></div>
+  </div>
+</section>
+
+<!-- ============ FECHAS ============ -->
+<section class="dates" aria-label="Calendario del IVA">
+  <div class="wrap">
+    <div class="date"><b>28</b><h3>Te avisamos nosotros</h3><p>Tu IVA del mes, clarito.</p></div>
+    <div class="date sii"><b>~5</b><h3>Recién aparece el SII</h3><p>Tarde. Tú ya sabías.</p></div>
+    <div class="date"><b>20</b><h3>Pagas tranquilo</h3><p>Con la plata lista. Cero sustos.</p></div>
+  </div>
+</section>
+
+<!-- ============ CALCULADORA ============ -->
+<section class="calc" id="calculadora">
+  <div class="wrap">
+    <span class="tag">Haz la prueba · sin registro</span>
+    <h2>¿Cuánto te está cobrando el SII por atrasarte?</h2>
+    <p class="lead">Dos datos y aparece tu número. Es la multa de la ley más los intereses que ya corrieron.</p>
+
+    <form class="calc-grid" id="calcForm" novalidate>
+      <div class="field">
+        <label for="iva">IVA que pagas en un mes normal ($)</label>
+        <input id="iva" inputmode="numeric" autocomplete="off" placeholder="Ej: 850.000" aria-describedby="ivaHelp">
+        <p class="help" id="ivaHelp">¿No lo sabes? <button type="button" id="fromSales">Sácalo desde tus ventas</button></p>
+      </div>
+      <div class="field">
+        <label for="meses">Meses que llevas atrasado</label>
+        <select id="meses">
+          <option value="1">1 mes</option><option value="2">2 meses</option><option value="3" selected>3 meses</option><option value="4">4 meses</option><option value="5">5 meses</option><option value="6">6 meses</option><option value="9">9 meses</option><option value="12">12 meses</option>
+        </select>
+        <p class="help">Contamos todos los meses seguidos hasta hoy.</p>
+      </div>
+    </form>
+    <p class="hint" id="calcHint">↑ escribe tu IVA y mira</p>
+
+    <div class="result" id="result" hidden aria-live="polite">
+      <p class="cap">Lo que ya le debes al SII en multas e intereses</p>
+      <p class="big" id="total">$0</p>
+      <dl>
+        <div><dt>Multas por atraso</dt><dd id="rMulta">$0</dd></div>
+        <div><dt>Intereses (1,5% al mes)</dt><dd id="rInt">$0</dd></div>
+        <div><dt>Si esperas un mes más</dt><dd class="up" id="rMes">$0</dd></div>
+      </dl>
+      <p class="note">Estimación con la multa general del art. 97 N°11 del Código Tributario (10% + 2% por mes de atraso, tope 30%) e interés del art. 53, sin reajuste. Si el SII lo detecta en una fiscalización puede ser más. Prevalece siempre el giro oficial del SII. Muchas veces una parte se puede rebajar si actúas a tiempo.</p>
+      <div class="ctas on-dark">
+        <a class="btn btn-wa" id="calcWa" href="https://wa.me/56999200084" target="_blank" rel="noopener">Ayúdenme a bajarlo →</a>
+        <button class="btn btn-line" type="button" id="shareBtn">Mándaselo a un amigo</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRECIOS ============ -->
+<section id="precios">
+  <div class="wrap">
+    <span class="tag acid">Precios a la vista</span>
+    <h2>¿Te pegaron igual? Se arregla. Y cuesta esto.</h2>
+    <p class="lead">Nada de “depende” ni de cobrar por hora. <strong>El precio lo sabes antes de pedir</strong>, con IVA incluido.</p>
+
+    <ul class="ledger">
+      <li><h3>Ponerte al día con los F29 atrasados</h3><span class="p">$129.000</span><p>Presentamos lo que debes y pedimos la rebaja que te corresponde.</p></li>
+      <li><h3>Bajar una multa injusta</h3><span class="p">$189.000</span><p>Si la multa es exagerada o no corresponde, la discutimos ante el SII.</p></li>
+      <li><h3>Convenio de pago con Tesorería</h3><span class="p">$249.000</span><p>Tu deuda en cuotas, para frenar la cobranza y los embargos.</p></li>
+      <li><h3>Levantar una anotación del SII</h3><span class="p">desde $500.000</span><p>Te desbloqueamos. El precio exacto te lo decimos antes de partir.</p></li>
+    </ul>
+    <p class="foot-note">La condonación simple es gratis en sii.cl. Cobramos por lo que ese trámite no resuelve.</p>
+
+    <div class="plan">
+      <div>
+        <span class="tag">Para dormir tranquilo</span>
+        <h3>Plan a <span>Todo Evento</span></h3>
+        <p class="price">$500.000 <small>al mes, IVA incluido</small></p>
+        <p class="for">Para negocios que venden hasta 1.000 UF al mes y tienen hasta 5 trabajadores.</p>
+        <div class="ctas on-dark"><a class="btn btn-red" href="/app">Quiero el plan →</a></div>
+      </div>
+      <div>
+        <ul>
+          <li>Tu contabilidad completa y el F29 declarado a tiempo</li>
+          <li>Sueldos y cotizaciones de hasta 5 trabajadores</li>
+          <li>Defensa si el SII te multa, te anota o te fiscaliza</li>
+          <li>Reclamos ante el SII y los tribunales tributarios</li>
+          <li>Te respondemos en 24 horas hábiles, una persona con nombre</li>
+          <li>Un solo precio. Sin sorpresas.</li>
+        </ul>
+        <p class="fine">Coberturas y exclusiones según el contrato del plan.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GARANTÍA ============ -->
+<section class="guar">
+  <div class="wrap">
+    <p class="ten" aria-hidden="true">10<small>días hábiles</small></p>
+    <div>
+      <h2>Levantamos tu anotación en 10 días hábiles o te devolvemos la mitad.</h2>
+      <p>El plazo corre desde que nos entregas tus papeles completos. Si no cumplimos, te devolvemos el 50% de lo que pagaste por esa gestión.</p>
+      <span class="hand">firmado en tu contrato ✓</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="preguntas">
+  <div class="wrap">
+    <span class="tag">Sin letra chica</span>
+    <h2>Lo que todos preguntan.</h2>
+    <div class="faq">
+      <details><summary>¿Qué significa firmar?</summary><p>Que te sumas a las pymes que no quieren enfrentar solas al SII. Es gratis, no te obliga a contratar nada y no pedimos tu clave. Al firmar, un asesor te escribe y revisa tu caso sin costo.</p></details>
+      <details><summary>¿Cómo saben mi IVA antes que el SII?</summary><p>El día 28 cerramos tu mes con tus ventas y tus compras. La propuesta del SII llega cerca del día 5 del mes siguiente. Tú ya sabes el número una semana antes y tienes hasta el 20 para pagar por internet.</p></details>
+      <details><summary>¿Tengo que entregar mi clave del SII?</summary><p>No. Puedes firmar, usar la calculadora y pedir que revisen tu caso sin entregarla. Si después quieres conectarla para que todo sea automático, se guarda cifrada y nunca se muestra completa.</p></details>
+      <details><summary>¿Cuánto es la multa por atrasarse con el F29?</summary><p>Por regla general, 10% del impuesto, más 2% por cada mes de atraso con tope de 30%, más reajuste e interés de 1,5% al mes. Si tu F29 era sin movimiento, la multa es fija: de 1 UTM a 1 UTA por período.</p></details>
+      <details><summary>¿Y si ya me llegó la multa?</summary><p>Muévete rápido: las rebajas más grandes suelen aplicar si pagas o haces convenio dentro del plazo del giro. Escríbenos por WhatsApp y te decimos qué hacer y cuánto cuesta antes de que pagues nada.</p></details>
+      <details><summary>¿Quiénes son ustedes?</summary><p>Kickoff, una consultora contable, tributaria y legal para pymes en Chile. Tu caso lo ven contadores y abogados de verdad. KickoffIVA es un servicio privado: no somos el SII ni trabajamos para él.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL ============ -->
+<section class="final">
+  <div class="wrap">
+    <h2>Solo, <span>nunca más.</span></h2>
+    <p class="hand">falta tu firma →</p>
+    <div class="ctas on-dark">
+      <a class="btn btn-acid" href="#firma">Yo firmo ✍</a>
+      <a class="btn btn-wa js-wa" href="https://wa.me/56999200084" data-msg="Hola KickoffIVA, necesito ayuda con el SII." target="_blank" rel="noopener">Hablar por WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<p class="disc">Las cifras de esta página son estimaciones referenciales y no constituyen asesoría tributaria. Prevalece siempre la constancia, liquidación y propuesta oficial del Servicio de Impuestos Internos. KickoffIVA es un servicio privado de Kickoff, sin relación con el SII ni con la Tesorería General de la República. La firma es una adhesión voluntaria a esta campaña y no constituye una petición ante ningún organismo público.</p>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Kickoff · Consultora integral para pymes, Chile</span>
+    <nav aria-label="Legal">
+      <a href="/terminos">Términos y condiciones</a>
+      <a href="/privacidad">Política de privacidad</a>
+      <a href="/multa-f29/">Calculadora de multa F29</a>
+      <a href="https://www.kickoff.cl" rel="noopener">kickoff.cl</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar" aria-hidden="true">
+  <a class="btn btn-acid" href="#firma" tabindex="-1">Yo firmo ✍</a>
+  <a class="btn btn-wa js-wa" href="https://wa.me/56999200084" data-msg="Hola KickoffIVA, necesito ayuda con el SII." target="_blank" rel="noopener" tabindex="-1">WhatsApp</a>
+</div>
+
+<script>
+(function(){
+  var WA = "56999200084";
+  /* Firmas reunidas hasta hoy. Actualizar a mano (o conectar al servidor).
+     Con 0 no se muestra ningún número: nunca se publica una cifra inventada. */
+  var FIRMAS = 0, META = 50000;
+
+  var $ = function(id){ return document.getElementById(id); };
+  var fmt = function(n){ return "$" + Math.round(n).toLocaleString("es-CL"); };
+  var digits = function(v){ return String(v).replace(/\D/g, ""); };
+  var wa = function(msg){ return "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg); };
+
+  $("year").textContent = new Date().getFullYear();
+  document.querySelectorAll(".js-wa[data-msg]").forEach(function(a){ a.href = wa(a.dataset.msg); });
+
+  // ---------- Meta de firmas ----------
+  if (FIRMAS > 0) {
+    $("metaNow").textContent = "Van " + FIRMAS.toLocaleString("es-CL") + " firmas";
+    setTimeout(function(){ $("metaFill").style.width = Math.min(100, FIRMAS / META * 100) + "%"; }, 300);
+  }
+
+  // ---------- Historias reales ----------
+  /* Agrega aquí cada video o foto. Tipos:
+       { tipo:"youtube", id:"ID_DEL_VIDEO", nombre:"José", rubro:"Taller mecánico", ciudad:"Curicó" }
+       { tipo:"link", href:"https://www.tiktok.com/@.../video/...", foto:"/historias/jose.jpg", nombre:..., rubro:..., ciudad:... }
+       { tipo:"foto", foto:"/historias/panaderia.jpg", nombre:..., rubro:..., ciudad:... }
+     Sólo personas reales y con su permiso por escrito. */
+  var HISTORIAS = [];
+  var REDES = { TikTok: "", YouTube: "", Instagram: "" };   // pega aquí los enlaces de tus canales
+
+  var demo = /[?&]demo=1/.test(location.search) || location.hash === "#demo";
+  if (demo) HISTORIAS = [
+    { tipo:"ph", nombre:"Aquí va tu video", rubro:"Taller mecánico", ciudad:"Curicó" },
+    { tipo:"ph", nombre:"Aquí va tu video", rubro:"Panadería", ciudad:"Los Ángeles" },
+    { tipo:"ph", nombre:"Aquí va una foto", rubro:"Almacén", ciudad:"Talca" },
+    { tipo:"ph", nombre:"Aquí va tu video", rubro:"Peluquería", ciudad:"Temuco" },
+    { tipo:"ph", nombre:"Aquí va una foto", rubro:"Flete", ciudad:"Antofagasta" }
+  ];
+  if (HISTORIAS.length) {
+    var strip = $("strip");
+    HISTORIAS.forEach(function(h){
+      var el = document.createElement(h.tipo === "link" ? "a" : h.tipo === "youtube" ? "button" : "div");
+      el.className = "story" + (h.tipo === "ph" ? " ph" : "");
+      if (h.tipo === "link") { el.href = h.href; el.target = "_blank"; el.rel = "noopener"; }
+      if (h.tipo === "youtube") { el.type = "button"; el.setAttribute("aria-label", "Ver el video de " + h.nombre + ", " + h.ciudad); }
+      var foto = h.foto || (h.tipo === "youtube" ? "https://i.ytimg.com/vi/" + h.id + "/hqdefault.jpg" : "");
+      if (foto) el.style.backgroundImage = "url('" + foto + "')";
+      var city = document.createElement("span"); city.className = "city"; city.textContent = h.ciudad; el.appendChild(city);
+      if (h.tipo !== "foto") { var p = document.createElement("span"); p.className = "play"; p.setAttribute("aria-hidden", "true"); el.appendChild(p); }
+      var who = document.createElement("span"); who.className = "who";
+      var b = document.createElement("b"); b.textContent = h.nombre; who.appendChild(b);
+      var r = document.createElement("span"); r.textContent = h.rubro; who.appendChild(r);
+      el.appendChild(who);
+      if (h.tipo === "youtube") el.addEventListener("click", function(){
+        var f = document.createElement("iframe");
+        f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(h.id) + "?autoplay=1&playsinline=1";
+        f.allow = "autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true; f.title = "Video de " + h.nombre;
+        el.appendChild(f);
+      }, { once: true });
+      strip.appendChild(el);
+    });
+    var redes = $("redes");
+    Object.keys(REDES).forEach(function(k){
+      if (!REDES[k] && !demo) return;
+      var a = document.createElement("a"); a.textContent = "Síguenos en " + k; a.href = REDES[k] || "#reales";
+      if (REDES[k]) { a.target = "_blank"; a.rel = "noopener"; }
+      redes.appendChild(a);
+    });
+    $("reales").hidden = false;
+  }
+
+  // ---------- Acta ----------
+  var fNombre = $("fNombre"), sig = $("sigText"), stamp = $("stamp");
+  fNombre.addEventListener("input", function(){
+    var v = fNombre.value.trim();
+    sig.textContent = v;
+    stamp.classList.toggle("on", v.length > 1);
+    $("fErr").hidden = true;
+  });
+  $("actaForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var nombre = fNombre.value.trim();
+    if (nombre.length < 2) { $("fErr").hidden = false; fNombre.focus(); return; }
+    var rubro = $("fRubro").value;
+    window.open(wa("✍ Yo, " + nombre + ", que me gano la vida con mi " + rubro + ", FIRMO: nunca más solo frente al SII. Quiero que revisen mi caso."), "_blank", "noopener");
+  });
+
+  // ---------- Calculadora ----------
+  var iva = $("iva"), meses = $("meses"), result = $("result"), hint = $("calcHint"), last = null;
+  function tasa(m){ return Math.min(0.10 + 0.02 * Math.max(m - 1, 0), 0.30); }
+  function suma(monto, n, corr){
+    var t = 0;
+    for (var m = 1; m <= n; m++) t += monto * tasa(m + corr) + monto * 0.015 * (m + corr);
+    return t;
+  }
+  function calcular(){
+    var monto = parseInt(digits(iva.value) || "0", 10), n = parseInt(meses.value, 10);
+    if (!monto) { result.hidden = true; hint.hidden = false; last = null; return; }
+    var multa = 0, interes = 0;
+    for (var m = 1; m <= n; m++) { multa += monto * tasa(m); interes += monto * 0.015 * m; }
+    var total = multa + interes;
+    $("total").textContent = fmt(total);
+    $("rMulta").textContent = fmt(multa);
+    $("rInt").textContent = fmt(interes);
+    $("rMes").textContent = "+" + fmt(suma(monto, n, 1) - total);
+    $("calcWa").href = wa("Hola KickoffIVA, la calculadora me dice que llevo cerca de " + fmt(total) + " en multas e intereses por " + n + " mes(es) de F29 atrasado. Ayúdenme a bajarlo.");
+    result.hidden = false; hint.hidden = true; last = total;
+  }
+  iva.addEventListener("input", function(){
+    var d = digits(iva.value);
+    iva.value = d ? parseInt(d, 10).toLocaleString("es-CL") : "";
+    calcular();
+  });
+  meses.addEventListener("change", calcular);
+  $("calcForm").addEventListener("submit", function(e){ e.preventDefault(); calcular(); });
+  $("fromSales").addEventListener("click", function(){
+    var v = window.prompt("¿Cuánto vendes al mes, más o menos? (en pesos, con IVA)");
+    if (v === null) return;
+    var ventas = parseInt(digits(v) || "0", 10);
+    if (!ventas) return;
+    // IVA aprox.: 19% sobre el margen típico de una pyme (~30% de la venta neta)
+    iva.value = (Math.round((ventas / 1.19) * 0.30 * 0.19 / 1000) * 1000).toLocaleString("es-CL");
+    calcular(); iva.focus();
+  });
+  $("shareBtn").addEventListener("click", function(){
+    if (last == null) return;
+    var url = location.origin + location.pathname + "#calculadora";
+    var text = "Atrasarse con el F29 sale caro: entre multa e intereses puede llegar a " + fmt(last) + ". Calcula la tuya y firma:";
+    if (navigator.share) { navigator.share({ title: "Nunca más solo frente al SII", text: text, url: url }).catch(function(){}); return; }
+    if (navigator.clipboard) navigator.clipboard.writeText(text + " " + url).then(function(){
+      var b = $("shareBtn"), t = b.textContent; b.textContent = "¡Copiado!"; setTimeout(function(){ b.textContent = t; }, 2000);
+    });
+  });
+
+  // ---------- Barra fija en móvil ----------
+  var bar = $("mbar");
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function(es){
+      var on = !es[0].isIntersecting;
+      bar.classList.toggle("on", on);
+      bar.setAttribute("aria-hidden", on ? "false" : "true");
+      bar.querySelectorAll("a").forEach(function(a){ a.tabIndex = on ? 0 : -1; });
+    }).observe(document.querySelector(".hero"));
+  }
+})();
+</script>
+</body>
+</html>

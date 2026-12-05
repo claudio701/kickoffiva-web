@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antes y después | Portada de KickoffIVA</title>
+<meta name="description" content="Comparación de la portada publicada de KickoffIVA con la versión nueva, en escritorio y en celular.">
+<link rel="stylesheet" href="static/css/tokens.css">
+<link rel="stylesheet" href="static/css/base.css">
+<style>
+  body { padding-block: var(--space-xl) var(--space-3xl); }
+  h1 { font-size: var(--text-2xl); text-transform: uppercase; }
+  h2 { font-size: var(--text-xl); text-transform: uppercase; margin-block: var(--space-2xl) var(--space-md); }
+  .nota { color: var(--color-ink-2); margin-top: var(--space-sm); max-width: 70ch; }
+  .par { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg); align-items: start; }
+  .par--celular { max-width: 52rem; }
+  figure { margin: 0; }
+  figcaption { margin-bottom: var(--space-xs); font-weight: 700; color: var(--color-ink); }
+  img { width: 100%; border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-inner); }
+  a { color: var(--color-accent); }
+  @media (max-width: 50rem) { .par { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="container">
+  <h1>Portada de KickoffIVA: antes y después</h1>
+  <p class="nota">A la izquierda, la página publicada hoy en www.kickoffiva.cl. A la derecha, la versión nueva de esta carpeta. Las capturas son del 25 de noviembre de 2026. Para ver la versión nueva completa y funcionando, abre <a href="index.html">la vista previa</a>.</p>
+
+  <h2>Primera pantalla, en computador</h2>
+  <div class="par">
+    <figure><figcaption>Antes</figcaption><img src="capturas/antes-escritorio.png" alt="Primera pantalla de la portada publicada, en computador" width="1440" height="900"></figure>
+    <figure><figcaption>Después</figcaption><img src="capturas/despues-escritorio.png" alt="Primera pantalla de la versión nueva, en computador" width="1440" height="900"></figure>
+  </div>
+
+  <h2>Primera pantalla, en celular</h2>
+  <div class="par par--celular">
+    <figure><figcaption>Antes</figcaption><img src="capturas/antes-celular.png" alt="Primera pantalla de la portada publicada, en celular" width="750" height="1624"></figure>
+    <figure><figcaption>Después</figcaption><img src="capturas/despues-celular.png" alt="Primera pantalla de la versión nueva, en celular" width="750" height="1624"></figure>
+  </div>
+
+  <h2>Los precios, en computador</h2>
+  <div class="par">
+    <figure><figcaption>Antes</figcaption><img src="capturas/antes-precios.png" alt="Sección de precios de la portada publicada" width="1440" height="900"></figure>
+    <figure><figcaption>Después</figcaption><img src="capturas/despues-precios.png" alt="Sección de precios de la versión nueva" width="1440" height="900"></figure>
+  </div>
+</main>
+</body>
+</html>

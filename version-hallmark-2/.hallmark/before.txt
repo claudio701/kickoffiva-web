@@ -1,0 +1,48 @@
+FAIL 19 live\index.html:6 dash "—" in copy | fix: A comma, a colon, a full stop or parentheses; never a dash
+FAIL 26a live\index.html:1 no :focus-visible styling anywhere | fix: A focus ring at 3:1 or better, instant
+FAIL 30a live\index.html:54 emoji in <a> "📲 Instalar la app en mi teléfo…" | fix: One icon library, a custom SVG, or the word alone
+FAIL 30a live\index.html:75 emoji icon "⬆️" in <span class=""> | fix: One icon library or custom SVG
+FAIL 30a live\index.html:109 emoji in <a> "🧾 Saber mi IVA Crea tu cuenta …" | fix: One icon library, a custom SVG, or the word alone
+FAIL 30a live\index.html:109 emoji icon "🧾" in <span class="ico"> | fix: One icon library or custom SVG
+FAIL 30a live\index.html:110 emoji in <a> "🚨 Me llegó una multa Revisa tu…" | fix: One icon library, a custom SVG, or the word alone
+FAIL 30a live\index.html:110 emoji icon "🚨" in <span class="ico"> | fix: One icon library or custom SVG
+FAIL 30a live\index.html:111 emoji in <a> "⏳ ¿Tu deuda ya prescribió? Reví…" | fix: One icon library, a custom SVG, or the word alone
+FAIL 30a live\index.html:111 emoji icon "⏳" in <span class="ico"> | fix: One icon library or custom SVG
+FAIL 30a live\index.html:112 emoji in <a> "✍️ Firmar la petición No más ab…" | fix: One icon library, a custom SVG, or the word alone
+FAIL 30a live\index.html:112 emoji icon "✍️" in <span class="ico"> | fix: One icon library or custom SVG
+FAIL 30a live\index.html:113 emoji in <a> "🎒 Curso para niños Kidzalito e…" | fix: One icon library, a custom SVG, or the word alone
+FAIL 30a live\index.html:113 emoji icon "🎒" in <span class="ico"> | fix: One icon library or custom SVG
+FAIL 34 live\index.html:1 no overflow-x: clip on html and body | fix: overflow-x: clip on both html and body
+FAIL 38i live\index.html:89 <em>/<i> inside <h1> | fix: Roman headers; emphasis via weight or accent
+FAIL 38i live\index.html:149 <em>/<i> inside <h2> | fix: Roman headers; emphasis via weight or accent
+FAIL 48 live\index.html:90 inline-style colour literal #F4F4F0 | fix: Lift the value into the token block
+FAIL 48 live\index.html:137 inline-style colour literal #CFCFC8 | fix: Lift the value into the token block
+FAIL 48 live\index.html:337 inline-style colour literal #fff | fix: Lift the value into the token block
+FAIL 54 live\index.html:125 eyebrow "Petición ciudadana «No más abus…" before <h2> | fix: Cut it; the heading already says this (craft.md § 7 has twelve other openings)
+FAIL 54 live\index.html:148 eyebrow "Conoce a Kidzalito" before <h2> | fix: Cut it; the heading already says this (craft.md § 7 has twelve other openings)
+FAIL 54 live\index.html:166 eyebrow "Diagnóstico gratis · 2 minutos" before <h2> | fix: Cut it; the heading already says this (craft.md § 7 has twelve other openings)
+FAIL 54 live\index.html:189 eyebrow "Calculadora con la ley en la ma…" before <h2> | fix: Cut it; the heading already says this (craft.md § 7 has twelve other openings)
+FAIL 54 live\index.html:234 eyebrow "Cómo funciona" before <h2> | fix: Cut it; the heading already says this (craft.md § 7 has twelve other openings)
+FAIL 54 live\index.html:251 eyebrow "Precios justos, publicados" before <h2> | fix: Cut it; the heading already says this (craft.md § 7 has twelve other openings)
+FAIL 54 live\index.html:255 eyebrow "Todo incluido" before <h3> | fix: Cut it; the heading already says this (craft.md § 7 has twelve other openings)
+FAIL 54 live\index.html:263 eyebrow "Solo cuando lo necesitas" before <h3> | fix: Cut it; the heading already says this (craft.md § 7 has twelve other openings)
+FAIL 54 live\index.html:282 eyebrow "Garantía por contrato" before <h3> | fix: Cut it; the heading already says this (craft.md § 7 has twelve other openings)
+FAIL 54 live\index.html:287 eyebrow "Tu clave del SII" before <h3> | fix: Cut it; the heading already says this (craft.md § 7 has twelve other openings)
+FAIL 54 live\index.html:300 eyebrow "Quiénes están detrás" before <h2> | fix: Cut it; the heading already says this (craft.md § 7 has twelve other openings)
+FAIL 54 live\index.html:309 eyebrow "Preguntas frecuentes" before <h2> | fix: Cut it; the heading already says this (craft.md § 7 has twelve other openings)
+FAIL 63 live\index.html:92 arrow glued to the label "Regístrate →" | fix: A verb as the label; the link already says it goes somewhere
+FAIL 63 live\index.html:130 arrow glued to the label "Firmar la petición →" | fix: A verb as the label; the link already says it goes somewhere
+FAIL 63 live\index.html:157 arrow glued to the label "Ver el curso de Kidzalito →" | fix: A verb as the label; the link already says it goes somewhere
+FAIL 63 live\index.html:224 arrow glued to the label "Quiero rebajar este número →" | fix: A verb as the label; the link already says it goes somewhere
+FAIL 63 live\index.html:337 middle-dot meta string "KickoffIVA · un producto de Consultora Kickoff Co…" | fix: Line breaks, columns or hairlines; one dot in a byline at most
+FAIL 63 live\index.html:338 middle-dot meta string "Levantamiento de anotaciones · Rebaja de multas ·…" | fix: Line breaks, columns or hairlines; one dot in a byline at most
+FAIL 63 live\index.html:343 arrow glued to the label "Petición «No más abusos»" | fix: A verb as the label; the link already says it goes somewhere
+REFLEX 26b live\index.html:1 no :active styling anywhere | fix: All eight states; guard: not a form control, no aria-disabled anywhere
+REFLEX 26b live\index.html:1 no :disabled styling anywhere | fix: All eight states; guard: not a form control, no aria-disabled anywhere
+WARN 49 live\index.html:93 long clickable label "Revisa tu caso en 2 minutos" without nowrap | fix: Shorten the label or set nowrap
+WARN 49 live\index.html:157 long clickable label "Ver el curso de Kidzalito →" without nowrap | fix: Shorten the label or set nowrap
+WARN 49 live\index.html:224 long clickable label "Quiero rebajar este número →" without nowrap | fix: Shorten the label or set nowrap
+WARN 49 live\index.html:272 long clickable label "¿Cuál necesito? Haz el diagnóstico" without nowrap | fix: Shorten the label or set nowrap
+WARN 58 live\index.html:1 1382 visible words on the page (450 at most) | fix: Cut copy: one idea per screen, sections become objects
+WARN 58 live\index.html:89 h1 runs 12 words ("Que el SII no te vuelva a pillar con lo…") | fix: Seven words or fewer, 50 characters or fewer
+WARN 58 live\index.html:90 hero paragraph runs 47 words | fix: One sentence, twelve words or fewer

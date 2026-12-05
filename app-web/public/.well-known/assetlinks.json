@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "cl.kickoff.iva",
+      "sha256_cert_fingerprints": [
+        "E3:1B:44:08:1A:BE:DD:3C:8F:79:34:B4:BE:68:45:ED:B6:8E:78:88:55:C0:5F:59:91:42:CC:53:C8:CD:7E:DD"
+      ]
+    }
+  }
+]

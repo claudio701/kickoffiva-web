@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Identidad KickoffIVA: negro carbón + ácido -->
+    <color name="brand_background">#0C0C0A</color>
+    <color name="brand_accent">#D2FD78</color>
+    <color name="brand_signal">#FF3B2F</color>
+</resources>

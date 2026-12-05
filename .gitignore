@@ -1,0 +1,65 @@
+# ============================================================
+# Repo PÚBLICO (claudio701/kickoffiva-web) — nada de secretos.
+# ============================================================
+
+# --- Excluidos tras revisión del 2026-12-05 ---
+# Respaldo de sesión: contiene configuración de infraestructura de producción
+# (rutas de llaves KMS, instancia Cloud SQL, IDs de proyecto GCP, nombres de
+# secretos de Secret Manager) y tokens de verificación DNS de Railway.
+respaldo-sesion-noche-2026-11-21.zip
+# Datos personales de clientes (nombres + comuna) sin autorización firmada
+# para publicar.
+casos-de-exito/KickoffIVA-casos-de-exito.xlsx
+
+# --- Dependencias (se reinstalan con `npm install`) ---
+node_modules/
+
+# --- Variables de entorno / secretos (preventivo) ---
+.env
+.env.*
+!.env.example
+*.env
+.dev.vars
+env-produccion.yaml
+env-mantencion.yaml
+env-migrador.yaml
+env-cifrar.yaml
+variables.ps1
+*secret*.json
+*secrets*.json
+credentials*.json
+service-account*.json
+CREDENCIALES*
+*credenciales*
+
+# --- Llaves, certificados y firma Android (preventivo) ---
+*.keystore
+*.jks
+*.pem
+*.key
+*.p12
+*.pfx
+*.cer
+*.crt
+local.properties
+keystore.properties
+
+# --- Dumps / respaldos de base de datos (preventivo) ---
+*.dump
+*.sql.gz
+*.bak
+dump*.sql
+*backup*.sql
+*respaldo*.sql
+*.sqlite
+*.sqlite3
+*.db
+
+# --- Configuración local de Claude Code ---
+.claude/settings.local.json
+
+# --- Sistema ---
+Thumbs.db
+desktop.ini
+.DS_Store
+*.log
