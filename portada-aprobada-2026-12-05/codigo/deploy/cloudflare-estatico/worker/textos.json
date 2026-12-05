@@ -1,0 +1,34 @@
+{
+ "adhesion_peticion": {
+  "version": "2026-11",
+  "hash": "019b2e6ca2afd1c327aa5133a1af6cdb89aee6ec92b4f80c8b52da52741a89bb"
+ },
+ "privacidad": {
+  "version": "2026-11",
+  "hash": "9b1ef65b5b939e925222f5995fb23d2af6bb0066d1fbc60ddbb5355ff930ed42"
+ },
+ "revisar_caso": {
+  "version": "2026-11",
+  "hash": "838065217c00ca2f8fefbf368fe6bd168aeb0a1b6e47c41c2158b7e646a5b715"
+ },
+ "revision_gratis": {
+  "version": "2026-11-21",
+  "hash": "9709c9f67335ee4693cf93fc98356ea9eb59c62a4da34415c030fe1b30eade14"
+ },
+ "noticias": {
+  "version": "2026-11",
+  "hash": "b6569a677cbc505c02c823ef19dd53168a4ffd2f12540584acf46a97a5a2c8e7"
+ },
+ "recordatorios_whatsapp": {
+  "version": "2026-11",
+  "hash": "b1b04855a54043e91db209bbd94a8b1c65e2d3c0d9dbfd72ca0a764199219273"
+ },
+ "terminos_miva": {
+  "version": "2026-11-21",
+  "hash": "35ac00a3ac564f0e50771cc72ca8e20e9076bd438aca82f0ec87982084c33a17"
+ },
+ "whatsapp_miva": {
+  "version": "2026-11-08",
+  "hash": "1eeaaa2ac1f71e69cfaca6bad9e67f6e74643d3e299df08582be7542c042c787"
+ }
+}

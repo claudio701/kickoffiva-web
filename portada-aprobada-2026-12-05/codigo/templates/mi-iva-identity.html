@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Confirma tu celular | KickoffIVA</title>
+  <link rel="icon" type="image/svg+xml" href="/static/icons/logo.svg">
+  <link rel="stylesheet" href="/static/css/landing.css?v={{ version }}">
+</head>
+<body>
+  <main class="miva">
+    <div class="wrap">
+      <section class="panel sii-opcion" aria-labelledby="titulo-verificacion" style="max-width:34rem;margin:0 auto"
+               id="verificacion" data-firebase='{{ config_publica | tojson }}'>
+        <p class="eyebrow">Mi IVA</p>
+        <h1 class="miva-t" id="titulo-verificacion">Confirma tu celular</h1>
+        <p class="sms-dato">Te enviaremos un código de 6 números por mensaje de texto.</p>
+        <p class="sms-nota" id="aviso-google">Al pedir el código, Google recibe tu número para verificarlo y lo almacena para prevenir abusos en sus servicios.</p>
+        <form class="sms-paso" id="f-envio" method="post" autocomplete="off">
+          {% if not tiene_celular %}
+          <div class="f">
+            <label for="telefono">Tu celular</label>
+            <input id="telefono" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required>
+            <small class="fine">Al confirmarlo, quedará guardado como el celular de tu cuenta.</small>
+          </div>
+          {% endif %}
+          <button class="btn btn-primary btn-grande" id="pedir" type="submit" aria-describedby="aviso-google" disabled>Enviarme el código</button>
+        </form>
+        <form class="sms-paso" id="f-confirmar" method="post" autocomplete="off" hidden>
+          <div class="f" id="campo-codigo">
+            <label for="codigo">Código de 6 números</label>
+            <input id="codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="6">
+          </div>
+          <button class="btn btn-primary btn-grande" id="confirmar" type="submit">Confirmar</button>
+          <button class="link" id="reenviar" type="button">Pedir otro código</button>
+        </form>
+        <div id="recaptcha"></div>
+        <p class="ok-msg" id="estado" role="status"></p>
+        <p class="err sms-err" id="error" role="alert"></p>
+        <noscript><p class="err">Activa JavaScript en tu navegador para confirmar tu celular.</p></noscript>
+        <a class="link" href="/mi-iva">Volver a Mi IVA</a>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="/static/js/mi-iva-identity.js?v={{ version }}"></script>
+</body>
+</html>

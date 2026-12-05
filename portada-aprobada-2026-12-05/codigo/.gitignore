@@ -1,0 +1,49 @@
+.venv/
+.env
+.env.*
+!.env.example
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.bak
+*.dump
+*.sql.gz
+respaldos/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+
+# Llaves y credenciales: nunca al repositorio
+*.pem
+*.key
+*.p12
+*.pfx
+*credenciales*.json
+*service-account*.json
+
+# Cloudflare (en cualquier carpeta)
+**/.dev.vars
+**/.wrangler/
+
+# Salida generada (se rearma con armar.py y armar_previa.py)
+deploy/cloudflare-estatico/dist/
+
+# Exportes, registros y capturas
+/*.csv
+*.log
+*.zip
+capturas/
+screenshots/
+
+# Editor y sistema
+.vscode/
+.idea/
+desktop.ini

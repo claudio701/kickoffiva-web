@@ -1,0 +1,3 @@
+Nro;Tipo Doc;Tipo Venta;Rut cliente;Razon Social;Folio;Fecha Docto;Fecha Recepcion;Fecha Acuse Recibo;Fecha Reclamo;Monto Exento;Monto Neto;Monto IVA;Monto total
+1;33;Del Giro;43885121-6;ZQXBETACLIENTE Uno Ltda;34015253457;05/05/2019;05/05/2019;;;0;1442092217;273997521;1716089738
+2;33;Del Giro;43010119-6;ZQXBETACOMPRADOR Dos SpA;12718363949;17/05/2019;17/05/2019;;;0;3142001321;596980251;3738981572

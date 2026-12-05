@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{# Aviso genérico de página retirada. Hoy ninguna ruta lo usa (la petición es voluntaria desde el 24-11-2026). Se
+   conserva porque lo publicado el 22-11 lo traía y publicar-codigo-unido.ps1 se detiene si falta un archivo de
+   templates/ de esa lista. No recibe ni muestra nada de la dirección con que se llegó. #}
+{% block titulo %}Esta página ya no existe | KickoffIVA{% endblock %}
+{% block descripcion %}Esta página ya no existe.{% endblock %}
+{% block og_titulo %}KickoffIVA: tu IVA el día 28 y acompañamiento ante el SII{% endblock %}
+{% block head_extra %}<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="refresh" content="0; url=/">{% endblock %}
+{% block contenido %}
+<section class="confirmar">
+  <h1>Esta página ya no existe</h1>
+  <p>Te estamos llevando al inicio de KickoffIVA.</p>
+  <a class="btn btn-primary" href="/">Ir al inicio</a>
+</section>
+{% endblock %}

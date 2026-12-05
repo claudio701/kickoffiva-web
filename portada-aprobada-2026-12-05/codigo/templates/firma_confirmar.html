@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{# El enlace del correo trae el token en la dirección (?t=…). Por eso esta página nunca carga la analítica: aquí la
+   plantilla base recibe el identificador de Google Analytics vacío (sin data-ga4 no se carga el guion de medición ni
+   se muestra el aviso de cookies), aunque GA4_ID esté puesto y la persona haya aceptado las cookies en otra página.
+   Una asignación fuera de los bloques, en la plantilla hija, vale también para la plantilla base. #}
+{% set ga4_id = "" %}
+{% block titulo %}Confirma tu firma | KickoffIVA{% endblock %}
+{% block descripcion %}Confirma tu firma de la petición «No más abusos».{% endblock %}
+{% block canonica %}{{ sitio }}/firma{% endblock %}
+{# Si la persona sale de aquí por un enlace del menú o del pie (sin apretar el botón), la página siguiente sí puede
+   cargar la analítica, que envía la página de procedencia. Esta etiqueta y la cabecera que pone la aplicación
+   (app/rutas/paginas.py, firma_confirmar) dicen las dos «strict-origin»: como procedencia va solo
+   https://www.kickoffiva.cl/, sin ruta ni token. En la aplicación, la cabecera sirve de respaldo si la etiqueta
+   faltara. En la copia estática de Cloudflare no hay respaldo: su cabecera (deploy/cloudflare-estatico/armar.py,
+   _headers) es «strict-origin-when-cross-origin», que dentro del sitio manda la dirección completa con el token,
+   así que ahí lo protege solo esta etiqueta. No la quites. No es «no-referrer» porque con esa el navegador envía
+   «Origin: null» al confirmar y el control contra CSRF rechaza el botón. #}
+{% block head_extra %}<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin">{% endblock %}
+{% block contenido %}
+<section class="confirmar">
+  <p class="eyebrow">Petición «No más abusos»</p>
+  <h1 style="margin-top:14px">Un clic y tu firma cuenta.</h1>
+  <p>Confirma que fuiste tú quien firmó. Si no fuiste tú, cierra esta página y la firma no quedará registrada.</p>
+  <form method="post" action="/api/firmas/confirmar">
+    <input type="hidden" name="t" value="{{ token }}">
+    <button class="btn btn-primary" type="submit" style="font-size:1.1rem">Confirmar mi firma</button>
+  </form>
+</section>
+{% endblock %}

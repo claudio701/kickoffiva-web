@@ -1,0 +1,13 @@
+{# Datos de la empresa. Se usa en «Crear cuenta» (p = "ae") y en «+ Otra empresa» (p = "e"). #}
+<div class="f"><label for="{{ p }}-nombre-emp">Nombre o razón social de la empresa</label><input id="{{ p }}-nombre-emp" autocomplete="organization" maxlength="150" placeholder="Ej: Panadería Los Aromos SpA"></div>
+<div class="f"><label for="{{ p }}-rut">RUT de la empresa</label><input id="{{ p }}-rut" inputmode="text" autocapitalize="characters" placeholder="76.123.456-0" maxlength="12"><small class="fine">Si boleteas o facturas como persona, pon tu propio RUT.</small></div>
+<div class="f"><label for="{{ p }}-giro">¿A qué se dedica? (giro)</label><input id="{{ p }}-giro" maxlength="150" placeholder="Ej: venta de pan y pasteles"></div>
+<div class="f"><label for="{{ p }}-regimen">Régimen tributario</label>
+  <select id="{{ p }}-regimen">
+    <option value="no_se">No sé</option>
+    <option value="propyme_general">Pro Pyme General (art. 14 D N° 3)</option>
+    <option value="propyme_transparente">Pro Pyme Transparente (art. 14 D N° 8)</option>
+    <option value="semi_integrado">Régimen General o Semi Integrado (art. 14 A)</option>
+    <option value="renta_presunta">Renta presunta</option>
+  </select></div>
+<div class="f"><label for="{{ p }}-comuna">Comuna</label><input id="{{ p }}-comuna" autocomplete="address-level2" maxlength="60" placeholder="Ej: Providencia"></div>

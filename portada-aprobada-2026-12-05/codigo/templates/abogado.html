@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block titulo %}Bandeja del abogado | KickoffIVA{% endblock %}
+{% block descripcion %}Bandeja interna de causas de prescripción de Consultora Kickoff.{% endblock %}
+{% block canonica %}{{ sitio }}/abogado{% endblock %}
+{% block head_extra %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block contenido %}
+<section class="miva abog">
+  <div class="wrap">
+    <p class="eyebrow">Consultora Kickoff · uso interno</p>
+    <h1 class="miva-t">Bandeja del <em>abogado</em></h1>
+
+    <div id="ab-sin-acceso" class="presc-cuenta" hidden>
+      <p id="ab-sin-acceso-t">Entra con tu cuenta de abogado de Kickoff.</p>
+      <a class="btn btn-primary btn-grande" href="/mi-iva">Ingresar en Mi IVA →</a>
+    </div>
+
+    <!-- bandeja -->
+    <div id="ab-bandeja" hidden>
+      <p class="presc-lead" id="ab-hola"></p>
+      <div class="ab-contadores" id="ab-contadores" aria-live="polite"></div>
+      <div class="seg ab-filtros" role="group" aria-label="Filtro">
+        <button type="button" data-filtro="abiertas" aria-pressed="true">Abiertas</button>
+        <button type="button" data-filtro="por_revisar" aria-pressed="false">Por revisar</button>
+        <button type="button" data-filtro="aprobada" aria-pressed="false">Aprobadas</button>
+        <button type="button" data-filtro="presentada" aria-pressed="false">Presentadas</button>
+        <button type="button" data-filtro="todas" aria-pressed="false">Todas</button>
+      </div>
+      <div id="ab-lista" class="ab-lista"></div>
+    </div>
+
+    <!-- ficha de una causa -->
+    <div id="ab-ficha" hidden>
+      <button class="btn btn-ghost btn-grande" type="button" id="ab-volver">← Volver a la bandeja</button>
+      <article class="presc-tarjeta ab-cabeza">
+        <p class="presc-estado" id="ab-estado"></p>
+        <h2 class="presc-nombre ab-titulo" id="ab-titulo"></h2>
+        <p class="presc-sub" id="ab-cliente"></p>
+        <p class="presc-sub" id="ab-plazo"></p>
+        <div class="presc-descargas">
+          <button class="btn btn-primary btn-grande" type="button" data-ab-bajar="pdf">Escrito en PDF</button>
+          <button class="btn btn-ghost btn-grande" type="button" data-ab-bajar="docx">Escrito en Word</button>
+        </div>
+      </article>
+
+      <div class="presc-paso">
+        <h3><span class="presc-n">1</span> Pauta: revisa cada punto</h3>
+        <div id="ab-pauta" class="ab-pauta"></div>
+      </div>
+
+      <div class="presc-paso" id="ab-mensajes-paso" hidden>
+        <h3>Conversación con el cliente</h3>
+        <ul id="ab-mensajes" class="ab-mensajes"></ul>
+      </div>
+
+      <div class="presc-paso">
+        <h3><span class="presc-n">2</span> ¿Qué haces ahora?</h3>
+        <small class="err" id="ab-err" role="alert"></small>
+        <p class="presc-ok" id="ab-ok" role="status"></p>
+
+        <div data-ab-estado="por_revisar observada" class="ab-accion">
+          <button class="btn btn-primary btn-grande presc-boton" type="button" id="ab-aprobar">Aprobar el escrito</button>
+          <p class="fine" id="ab-aprobar-ayuda"></p>
+        </div>
+        <form data-ab-estado="por_revisar observada aprobada" class="ab-accion" id="ab-f-observar" novalidate>
+          <div class="f"><label for="ab-obs">Pedirle algo al cliente</label><textarea id="ab-obs" rows="3" maxlength="600" placeholder="Ej: envíanos el certificado de deuda de la TGR actualizado."></textarea></div>
+          <button class="btn btn-ghost btn-grande" type="submit">Enviar pedido al cliente</button>
+        </form>
+
+        <form data-ab-estado="aprobada" class="ab-accion" id="ab-f-carta" novalidate hidden>
+          <h4>Enviar la carta por correo</h4>
+          <div class="f"><label for="ab-correo">Correo de la autopista o la cobranza</label><input id="ab-correo" type="email" maxlength="160" placeholder="cobranza@empresa.cl"></div>
+          <button class="btn btn-primary btn-grande" type="submit">Enviar carta y marcar presentada</button>
+        </form>
+        <form data-ab-estado="aprobada" class="ab-accion" id="ab-f-presentar" novalidate>
+          <h4>Ya lo presenté</h4>
+          <div class="presc-campos">
+            <div class="f"><label for="ab-fecha">Fecha de presentación</label><input id="ab-fecha" type="date"></div>
+            <div class="f"><label for="ab-ingreso">N° de ingreso, folio o rol (opcional)</label><input id="ab-ingreso" maxlength="80"></div>
+          </div>
+          <button class="btn btn-primary btn-grande" type="submit">Marcar como presentada</button>
+        </form>
+
+        <div data-ab-estado="presentada" class="ab-accion ab-dos">
+          <button class="btn btn-primary btn-grande" type="button" data-ab-resultado="1">✓ Acogida</button>
+          <button class="btn btn-ghost btn-grande" type="button" data-ab-resultado="0">✗ Rechazada</button>
+          <p class="fine">Si Tesorería rechaza, se abre sola la demanda contra el Fisco. Si la cobranza insiste, se abre el reclamo ante el Sernac.</p>
+        </div>
+
+        <button class="btn btn-ghost btn-chico presc-borrar ab-cerrar" type="button" id="ab-cerrar">Cerrar causa</button>
+      </div>
+
+      <div class="presc-paso">
+        <h3>El cálculo</h3>
+        <div id="ab-tarjetas" class="presc-tarjetas"></div>
+      </div>
+
+      <details class="presc-mas"><summary>Historial de la causa</summary><ul id="ab-historial"></ul></details>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="/static/js/validar.js?v={{ version }}" defer></script>
+<script src="/static/js/abogado.js?v={{ version }}" defer></script>{% endblock %}

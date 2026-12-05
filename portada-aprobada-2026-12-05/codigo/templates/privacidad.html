@@ -1,0 +1,50 @@
+{% extends "doc.html" %}
+{% block titulo %}Política de Privacidad — KickoffIVA{% endblock %}
+{% block descripcion %}Cómo KickoffIVA recopila, usa y protege tus datos personales y tributarios. Derechos según la Ley 21.719 de protección de datos de Chile.{% endblock %}
+{% block canonica %}https://www.kickoffiva.cl/privacidad/{% endblock %}
+{% block doc %}
+<h1>Política de Privacidad</h1>
+<p class="meta">KickoffIVA · Última actualización: 24 de noviembre de 2026</p>
+
+<h2>1. Quiénes somos</h2>
+<p>KickoffIVA es el brazo automatizado de <strong>Consultora Kickoff, RUT 78.433.573-9</strong>, con domicilio en Santa Beatriz 111, oficinas 607-608, Providencia, Santiago de Chile (<a href="https://kickoff.cl" target="_blank" rel="noreferrer">kickoff.cl</a>). Para efectos de la Ley 21.719 de Protección de Datos Personales, Consultora Kickoff es el responsable del tratamiento de los datos que nos entregas. Contacto: WhatsApp <a href="https://wa.me/56990014371">+56 9 9001 4371</a>.</p>
+
+<h2>2. Qué datos recopilamos</h2>
+<ul>
+  <li><strong>Cuenta:</strong> tu nombre, correo electrónico y —si lo entregas— tu número de WhatsApp.</li>
+  <li><strong>Empresa:</strong> nombre y RUT de la(s) empresa(s) que registras.</li>
+  <li><strong>Datos tributarios:</strong> documentos de compra y venta (folios, montos, fechas, RUT de contrapartes) que se descargan del SII con tu autorización.</li>
+  <li><strong>Clave tributaria (opcional):</strong> si activas la sincronización con el SII, tu clave se guarda cifrada con AES-256, nunca se muestra en pantalla y solo se usa para descargar tus libros desde el SII. Nadie del equipo Kickoff la ve; para entrar al SII, la recibe nuestro proveedor de conexión, que la usa de forma automática solo para esa descarga. Como alternativa sin entregar clave, puedes autorizarnos como Mandatario Digital en sii.cl (art. 9° del Código Tributario): operamos con nuestra propia clave y revocas la autorización cuando quieras en el SII.</li>
+  <li><strong>Petición «No más abusos»:</strong> firmar es voluntario. Si firmas, guardamos cifrados tu nombre, RUT, correo y región, y lo que marques en el formulario (revisión gratis de tu caso, noticias de la campaña). Puedes pedirnos que borremos tu firma cuando quieras (sección 5).</li>
+  <li><strong>Conversaciones con el asistente de KickoffIVA:</strong> si escribes a nuestro asistente por el sitio o por WhatsApp, los mensajes de la conversación y los datos de contacto que entregues.</li>
+  <li><strong>Uso del sitio:</strong> contamos visitas en forma agregada con la medición de Cloudflare, que no usa cookies ni te identifica.{% if ga4_id %} Además, solo si lo aceptas en el aviso de cookies, métricas de navegación con Google Analytics; si no lo aceptas, no se carga.{% endif %}</li>
+</ul>
+
+<h2>3. Para qué los usamos</h2>
+<ul>
+  <li>Calcular tu IVA, PPM y cierre mensual, y generar tus libros de compra y venta.</li>
+  <li>Enviarte alertas del calendario tributario por WhatsApp, solo si lo aceptaste.</li>
+  <li>Prestarte los servicios contratados con la consultora Kickoff.</li>
+  <li><strong>Petición:</strong> si firmas, usamos tus datos para confirmar tu firma por correo y para presentar la petición ante el SII, el Ministerio de Hacienda y el Congreso. En la presentación incluimos tu nombre y región; tu correo nunca se entrega. Si pides que revisemos tu caso o recibir noticias, te escribimos solo para eso.</li>
+  <li><strong>Asistente de KickoffIVA:</strong> responder tus consultas y, si lo pides, derivarte al equipo humano o registrar tu interés en un servicio. El asistente funciona con un modelo de inteligencia artificial de Anthropic, que procesa el texto de la conversación para generar las respuestas.</li>
+</ul>
+<p><strong>No vendemos ni compartimos tus datos con terceros</strong> para fines publicitarios. Nunca.</p>
+
+<h2>4. Dónde y cómo se guardan</h2>
+<p>El sitio y la base de datos funcionan en Google Cloud, en la región de Santiago de Chile (southamerica-west1). Los datos personales (nombre, RUT, correo, teléfono y conversaciones) se guardan cifrados con AES-256; las llaves de cifrado se custodian en Google Cloud Key Management Service, separadas de la base de datos. Las copias de seguridad también están cifradas.</p>
+<p>Proveedores que tratan datos por encargo nuestro: Google Cloud (infraestructura), Cloudflare (entrega y protección del sitio, y medición de visitas sin cookies), Resend (envío de correos), Meta (WhatsApp), Anthropic (modelo de inteligencia artificial del asistente de KickoffIVA) y, solo si activas la sincronización con clave, nuestro proveedor de conexión con el SII.</p>
+
+<h2>5. Tus derechos (Ley 21.719)</h2>
+<p>Puedes ejercer en cualquier momento tus derechos de <strong>acceso, rectificación, supresión, oposición y portabilidad</strong>, y retirar un consentimiento que nos hayas dado, escribiéndonos por WhatsApp al +56 9 9001 4371. Respondemos en un máximo de 15 días hábiles. Eliminar tu cuenta borra también tus empresas, documentos y credenciales asociadas.</p>
+
+<h2>6. Retención</h2>
+<ul>
+  <li><strong>Cuenta y servicio:</strong> mientras mantengas tu cuenta activa. Si la eliminas, borramos tus datos personales y tributarios en un plazo máximo de 30 días, salvo los que la ley tributaria nos obligue a conservar.</li>
+  <li><strong>Firmas no confirmadas:</strong> se borran a los 30 días.</li>
+  <li><strong>Firmas confirmadas:</strong> hasta que termine la campaña y se presente la petición, y luego el tiempo necesario para acreditarla.</li>
+  <li><strong>Conversaciones con el asistente:</strong> se borran a los 90 días sin actividad.</li>
+</ul>
+
+<h2>7. Cambios a esta política</h2>
+<p>Si modificamos esta política de forma relevante, lo avisaremos en esta página con su nueva fecha de actualización.</p>
+{% endblock %}

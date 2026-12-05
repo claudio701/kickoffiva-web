@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block titulo %}El curso de Kidzalito: plata, ahorro y cuentas para niños | KickoffIVA{% endblock %}
+{% block descripcion %}Curso gratis de educación financiera para niños de 7 años y sus papás: de dónde sale la plata, el ahorro, la boleta y el cuaderno de cuentas, explicados por Kidzalito.{% endblock %}
+{% block canonica %}{{ sitio }}/curso{% endblock %}
+{# El curso es para niños: aquí no va el chat de IVA del sitio (ni su botón flotante ni sus avisos sobre el SII). #}
+{% block chat %}{% endblock %}
+{% block contenido %}
+<header class="hero hero-firma">
+  <div class="wrap hero-grid" style="align-items:center">
+    <div>
+      <p class="eyebrow">Curso gratis · 8 lecciones · para niños y sus papás</p>
+      <h1 style="margin-top:16px">El curso de <em>Kidzalito.</em></h1>
+      <p class="lead">De dónde sale la plata, el ahorro, la boleta y las cuentas de la casa, explicados por un niño de 7 años. Cada lección trae un juego para la casa y un recuadro para los grandes.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#leccion-1">Empezar la lección 1 →</a>
+        <a class="btn btn-ghost" href="/static/descargas/fichas-kidzalito.pdf" download>Descargar las fichas (PDF)</a>
+      </div>
+      <div class="trust-row"><span>10 a 15 minutos por lección</span><span>Con monedas, una alcancía y lápices</span><span>Gratis</span></div>
+    </div>
+    <aside class="hero-kidz" aria-label="Kidzalito, el personaje del curso">
+      <div class="hero-kidz-globo">¡La educación financiera <b>parte desde niño</b>!</div>
+      <img src="/static/img/kiko-grande.jpg" alt="Kidzalito, el personaje del curso: un niño en caricatura con polera negra" width="540" height="675">
+      <span class="hero-kidz-tag">Profe Kidzalito</span>
+    </aside>
+  </div>
+</header>
+
+<section>
+  <div class="wrap" style="max-width:920px">
+    <p class="eyebrow">Las 8 lecciones</p>
+    <h2 style="margin-top:12px">Una por semana, jugando.</h2>
+    <div class="curso-lecciones">
+      {% for l in lecciones %}
+      <article class="leccion" id="leccion-{{ loop.index }}">
+        <div class="num" aria-hidden="true">{{ loop.index }}</div>
+        <div>
+          <h3>{{ l.titulo }}</h3>
+          <p style="margin-top:6px;color:var(--ink-2)">{{ l.objetivo }}</p>
+          <p class="dice"><b>Kidzalito dice</b>{{ l.dice }}</p>
+          <p class="juego"><strong style="color:var(--ink)">Juego en la casa:</strong> {{ l.juego }}</p>
+          <details><summary>Para los grandes</summary><p>{{ l.grandes }}</p></details>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    <p class="fine">El curso es educativo y gratuito. No reemplaza la asesoría para un caso concreto.</p>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>¿Terminaron las 8 lecciones?</h2>
+    <p>Repitan el juego que más les gustó y sigan llenando la alcancía. Las fichas para imprimir traen las 8 lecciones.</p>
+    <div class="hero-ctas" style="justify-content:center">
+      <a class="btn btn-primary" href="/static/descargas/fichas-kidzalito.pdf" download>Descargar las fichas (PDF)</a>
+      <a class="btn btn-ghost" href="#leccion-1">Volver a la lección 1</a>
+    </div>
+    <p class="fine" style="margin-top:22px">Nota para los papás: este curso lo ofrece gratis KickoffIVA, un servicio de Consultora Kickoff para pymes. Kidzalito es solo el personaje del curso.</p>
+  </div>
+</section>
+{% endblock %}

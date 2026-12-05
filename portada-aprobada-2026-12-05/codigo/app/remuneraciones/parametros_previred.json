@@ -1,0 +1,103 @@
+{
+  "_nota": "Indicadores previsionales por período de remuneraciones. Se cargan en la tabla parametros_mensuales con `python -m app.admin parametros-remu ARCHIVO.json` (la migración 0005 carga este archivo). Para un mes nuevo, copia el último bloque, cambia los valores con el PDF «Indicadores Previsionales» de previred.com y vuelve a cargar. Tasas en porcentaje; montos en pesos; topes en UF.",
+  "periodos": [
+    {
+      "periodo": "2026-09",
+      "fuente": "Indicadores Previsionales Previred, remuneraciones septiembre 2026 (cotizaciones a pagar en octubre 2026). Impuesto único: LIR art. 43 N° 1.",
+      "uf": 41057.20,
+      "uf_mes_anterior": 40873.77,
+      "utm": 71721,
+      "ingreso_minimo": 553553,
+      "tope_afp_uf": 90,
+      "tope_ips_uf": 60,
+      "tope_cesantia_uf": 135.2,
+      "afp": {
+        "33": {"nombre": "Capital", "trabajador": 11.44},
+        "03": {"nombre": "Cuprum", "trabajador": 11.44},
+        "05": {"nombre": "Habitat", "trabajador": 11.27},
+        "29": {"nombre": "PlanVital", "trabajador": 11.16},
+        "08": {"nombre": "Provida", "trabajador": 11.45},
+        "34": {"nombre": "Modelo", "trabajador": 10.58},
+        "35": {"nombre": "Uno", "trabajador": 10.46}
+      },
+      "aporte_empleador_afp": 0.1,
+      "sis": 1.78,
+      "expectativa_vida": 0.72,
+      "rentabilidad_protegida": 0.90,
+      "salud_legal": 7.0,
+      "ccaf_salud": 4.2,
+      "cesantia": {
+        "indefinido": {"empleador": 2.4, "trabajador": 0.6},
+        "indefinido_11": {"empleador": 0.8, "trabajador": 0.0},
+        "plazo_fijo": {"empleador": 3.0, "trabajador": 0.0}
+      },
+      "accidentes_base": 0.93,
+      "asignacion_familiar": [
+        {"tramo": "A", "hasta": 649039, "monto": 22601},
+        {"tramo": "B", "hasta": 947990, "monto": 13870},
+        {"tramo": "C", "hasta": 1478539, "monto": 4382},
+        {"tramo": "D", "hasta": null, "monto": 0}
+      ],
+      "impuesto_unico": [
+        {"desde_utm": 0, "hasta_utm": 13.5, "tasa": 0},
+        {"desde_utm": 13.5, "hasta_utm": 30, "tasa": 4},
+        {"desde_utm": 30, "hasta_utm": 50, "tasa": 8},
+        {"desde_utm": 50, "hasta_utm": 70, "tasa": 13.5},
+        {"desde_utm": 70, "hasta_utm": 90, "tasa": 23},
+        {"desde_utm": 90, "hasta_utm": 120, "tasa": 30.4},
+        {"desde_utm": 120, "hasta_utm": 310, "tasa": 35},
+        {"desde_utm": 310, "hasta_utm": null, "tasa": 40}
+      ],
+      "jornada_semanal": 42
+    },
+    {
+      "periodo": "2026-10",
+      "fuente": "Indicadores Previsionales Previred, remuneraciones octubre 2026 (cotizaciones a pagar en noviembre 2026). Impuesto único: LIR art. 43 N° 1.",
+      "uf": 41247.63,
+      "uf_mes_anterior": 41057.20,
+      "utm": 72151,
+      "ingreso_minimo": 553553,
+      "tope_afp_uf": 90,
+      "tope_ips_uf": 60,
+      "tope_cesantia_uf": 135.2,
+      "afp": {
+        "33": {"nombre": "Capital", "trabajador": 11.44},
+        "03": {"nombre": "Cuprum", "trabajador": 11.44},
+        "05": {"nombre": "Habitat", "trabajador": 11.27},
+        "29": {"nombre": "PlanVital", "trabajador": 11.16},
+        "08": {"nombre": "Provida", "trabajador": 11.45},
+        "34": {"nombre": "Modelo", "trabajador": 10.58},
+        "35": {"nombre": "Uno", "trabajador": 10.46}
+      },
+      "aporte_empleador_afp": 0.1,
+      "sis": 1.78,
+      "expectativa_vida": 0.72,
+      "rentabilidad_protegida": 0.90,
+      "salud_legal": 7.0,
+      "ccaf_salud": 4.2,
+      "cesantia": {
+        "indefinido": {"empleador": 2.4, "trabajador": 0.6},
+        "indefinido_11": {"empleador": 0.8, "trabajador": 0.0},
+        "plazo_fijo": {"empleador": 3.0, "trabajador": 0.0}
+      },
+      "accidentes_base": 0.93,
+      "asignacion_familiar": [
+        {"tramo": "A", "hasta": 649039, "monto": 22601},
+        {"tramo": "B", "hasta": 947990, "monto": 13870},
+        {"tramo": "C", "hasta": 1478539, "monto": 4382},
+        {"tramo": "D", "hasta": null, "monto": 0}
+      ],
+      "impuesto_unico": [
+        {"desde_utm": 0, "hasta_utm": 13.5, "tasa": 0},
+        {"desde_utm": 13.5, "hasta_utm": 30, "tasa": 4},
+        {"desde_utm": 30, "hasta_utm": 50, "tasa": 8},
+        {"desde_utm": 50, "hasta_utm": 70, "tasa": 13.5},
+        {"desde_utm": 70, "hasta_utm": 90, "tasa": 23},
+        {"desde_utm": 90, "hasta_utm": 120, "tasa": 30.4},
+        {"desde_utm": 120, "hasta_utm": 310, "tasa": 35},
+        {"desde_utm": 310, "hasta_utm": null, "tasa": 40}
+      ],
+      "jornada_semanal": 42
+    }
+  ]
+}

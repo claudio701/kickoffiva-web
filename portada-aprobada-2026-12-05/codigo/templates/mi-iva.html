@@ -1,0 +1,323 @@
+{% extends "base.html" %}
+{% block titulo %}Mi IVA — tu IVA del mes el día 28 | KickoffIVA{% endblock %}
+{% block descripcion %}Conecta tu empresa con el SII y calcula solo tu IVA del mes, sin descargar ni subir archivos. Gratis, con tus datos cifrados.{% endblock %}
+{% block canonica %}{{ sitio }}/mi-iva{% endblock %}
+{% block contenido %}
+<section class="miva">
+  <div class="wrap">
+    <p class="eyebrow">Mi IVA</p>
+    <h1 class="miva-t">Tu IVA del mes, <em>listo el día 28.</em></h1>
+
+    <!-- acceso -->
+    <div id="v-acceso" data-canal="{{ canal }}"><span id="registro"></span>
+      <div class="miva-grid">
+        <div>
+          <p class="lead">Conecta tu empresa con el SII una sola vez. Nosotros traemos tus compras y ventas todos los días y el 28 te decimos cuánto vas a pagar. Para tu IVA, tú no descargas ni subes nada.</p>
+          <ul class="miva-lista">
+            <li>Gratis para tu primera empresa.</li>
+            {# regla común de app/miva/verificacion_sms.py, leída en cada visita: mientras la clave no se pueda guardar,
+               la conexión está en preparación. 03-12-2026 (decisión del dueño): sin la vía del Mandatario Digital #}
+            {% if not clave_lista() %}
+            <li>La conexión con el SII todavía está en preparación.</li>
+            {% endif %}
+            <li>Tus datos quedan cifrados, en servidores en Chile.</li>
+            <li>Tu clave del SII solo se escribe en esta página, nunca por chat, correo ni WhatsApp.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <p class="ok-msg" id="ok-acceso" role="status"></p>
+
+          <!-- entrar con el celular: código por WhatsApp, sin contraseña -->
+          <div id="acc-cel"{% if canal != 'celular' %} hidden{% endif %}>
+            <h2 class="miva-h2 acc-t" tabindex="-1">Entra con tu celular</h2>
+            <p class="fine">Te mandamos un código por WhatsApp. Sin contraseñas.</p>
+            <form id="f-cel" novalidate>
+              <div class="f"><label for="c-tel">Tu celular</label><input id="c-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+56 9 1234 5678" maxlength="20"></div>
+              <button class="btn btn-primary btn-grande acc-btn" type="submit" id="b-cel">Enviarme el código</button>
+            </form>
+            <form id="f-codigo" novalidate hidden>
+              <p class="acc-dato" id="c-enviado"></p>
+              <div class="f"><label for="c-codigo">Código de 6 números</label><input id="c-codigo" aria-describedby="c-enviado" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="\d{6}" class="acc-codigo"></div>
+              <button class="btn btn-primary btn-grande acc-btn" type="submit" id="b-codigo">Entrar</button>
+              <p class="sii-quitar"><button class="link" type="button" id="b-otro-numero">Cambiar número</button><button class="link" type="button" id="b-reenviar">Enviarme otro código</button></p>
+            </form>
+            <form id="f-nuevo" novalidate hidden>
+              <h3 class="acc-sub">¡Bienvenido! Crea tu cuenta</h3>
+              <p class="fine">Solo te pedimos esto para calcular tu IVA.</p>
+              <div class="f"><label for="cn-nombre">Tu nombre</label><input id="cn-nombre" autocomplete="name" maxlength="120"></div>
+              <div class="f"><label for="ce-nombre-emp">Nombre de tu empresa</label><input id="ce-nombre-emp" autocomplete="organization" maxlength="150" placeholder="Ej: Panadería Los Aromos SpA"></div>
+              <div class="f"><label for="ce-rut">RUT de tu empresa</label><input id="ce-rut" inputmode="text" autocapitalize="characters" placeholder="76.123.456-0" maxlength="12"><small class="fine">Si boleteas o facturas como persona, pon tu propio RUT.</small></div>
+              <input type="hidden" id="ce-giro" value=""><input type="hidden" id="ce-comuna" value="">
+              <select id="ce-regimen" hidden><option value="no_se">No sé</option></select>
+              <div class="f"><label for="cn-email">Tu correo (opcional)</label><input id="cn-email" type="email" autocomplete="email" maxlength="160"></div>
+              <label class="chk"><input type="checkbox" id="cn-terminos"><span>Acepto los <a href="/terminos/" target="_blank">Términos de Servicio</a> y la <a href="/privacidad/" target="_blank">Política de Privacidad</a> de KickoffIVA (Consultora Kickoff, RUT 78.433.573-9).</span></label>
+              <label class="chk"><input type="checkbox" id="cn-wa" checked><span>{{ texto_whatsapp }}</span></label>
+              <button class="btn btn-primary btn-grande acc-btn" type="submit" id="b-nuevo">Crear mi cuenta gratis →</button>
+            </form>
+            <small class="err" id="err-cel" role="alert"></small>
+            <p class="acc-otra"><button class="link" type="button" id="b-con-correo" data-ir="{{ 'correo' if acceso_correo else 'clave' }}">{% if acceso_correo %}Prefiero entrar con mi correo{% else %}Prefiero entrar con correo y contraseña{% endif %}</button></p>
+          </div>
+
+          <!-- entrar con el correo: código por correo, sin contraseña -->
+          <div id="acc-correo"{% if canal != 'correo' %} hidden{% endif %}>
+            <h2 class="miva-h2 acc-t" tabindex="-1">Entra con tu correo</h2>
+            <p class="fine">Te mandamos un código a tu correo. Sin contraseñas.</p>
+            <form id="f-mail" novalidate>
+              <div class="f"><label for="m-email">Tu correo</label><input id="m-email" type="email" inputmode="email" autocomplete="email" placeholder="nombre@gmail.com" maxlength="160"></div>
+              <button class="btn btn-primary btn-grande acc-btn" type="submit" id="b-mail">Enviarme el código</button>
+            </form>
+            <form id="f-mcodigo" novalidate hidden>
+              <p class="acc-dato" id="m-enviado"></p>
+              <div class="f"><label for="m-codigo">Código de 6 números</label><input id="m-codigo" aria-describedby="m-enviado" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="\d{6}" class="acc-codigo"></div>
+              <button class="btn btn-primary btn-grande acc-btn" type="submit" id="b-mcodigo">Entrar</button>
+              <p class="sii-quitar"><button class="link" type="button" id="b-otro-correo">Cambiar correo</button><button class="link" type="button" id="b-mreenviar">Enviarme otro código</button></p>
+            </form>
+            <form id="f-mnuevo" novalidate hidden>
+              <h3 class="acc-sub">¡Bienvenido! Crea tu cuenta</h3>
+              <p class="fine">Solo te pedimos esto para calcular tu IVA.</p>
+              <div class="f"><label for="mn-nombre">Tu nombre</label><input id="mn-nombre" autocomplete="name" maxlength="120"></div>
+              <div class="f"><label for="me-nombre-emp">Nombre de tu empresa</label><input id="me-nombre-emp" autocomplete="organization" maxlength="150" placeholder="Ej: Panadería Los Aromos SpA"></div>
+              <div class="f"><label for="me-rut">RUT de tu empresa</label><input id="me-rut" inputmode="text" autocapitalize="characters" placeholder="76.123.456-0" maxlength="12"><small class="fine">Si boleteas o facturas como persona, pon tu propio RUT.</small></div>
+              <input type="hidden" id="me-giro" value=""><input type="hidden" id="me-comuna" value="">
+              <select id="me-regimen" hidden><option value="no_se">No sé</option></select>
+              <div class="f"><label for="mn-tel">Tu WhatsApp (opcional)</label><input id="mn-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+56 9 1234 5678" maxlength="20"></div>
+              <label class="chk"><input type="checkbox" id="mn-terminos"><span>Acepto los <a href="/terminos/" target="_blank">Términos de Servicio</a> y la <a href="/privacidad/" target="_blank">Política de Privacidad</a> de KickoffIVA (Consultora Kickoff, RUT 78.433.573-9).</span></label>
+              <label class="chk" id="mn-chk-wa" hidden><input type="checkbox" id="mn-wa"><span>{{ texto_whatsapp }}</span></label>
+              <button class="btn btn-primary btn-grande acc-btn" type="submit" id="b-mnuevo">Crear mi cuenta gratis →</button>
+            </form>
+            <small class="err" id="err-mail" role="alert"></small>
+            <p class="acc-otra"><button class="link" type="button" id="b-con-clave">Prefiero entrar con contraseña</button>{% if acceso_celular %} <button class="link" type="button" id="b-mail-a-cel">← Entrar con mi celular</button>{% endif %}</p>
+          </div>
+
+          <div id="acc-clave"{% if canal != 'clave' %} hidden{% endif %}>
+          <div class="seg" role="group" aria-label="Acceso">
+            <button type="button" data-tab="login" aria-pressed="true">Ingresar</button>
+            <button type="button" data-tab="registro" aria-pressed="false">Crear cuenta</button>
+          </div>
+          <form id="f-acceso" novalidate>
+            <div class="f" data-solo="registro" hidden><label for="a-nombre">Tu nombre</label><input id="a-nombre" autocomplete="name" maxlength="120"></div>
+            <div class="f"><label for="a-email">Correo</label><input id="a-email" type="email" autocomplete="email" maxlength="160" required></div>
+            <div class="f"><label for="a-pass" id="a-pass-l">Tu contraseña de KickoffIVA</label><input id="a-pass" type="password" autocomplete="current-password" minlength="8" maxlength="200" required aria-describedby="a-pass-ayuda">
+              <small class="fine" id="a-pass-ayuda">Mínimo 8 caracteres.</small></div>
+            <div class="f" data-solo="registro" hidden><label for="a-tel">Tu WhatsApp (opcional)</label><input id="a-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+56 9 1234 5678" maxlength="20"></div>
+            <fieldset class="bloque-empresa" data-solo="registro" hidden>
+              <legend>Datos de tu empresa</legend>
+              <p class="fine">Sin esto no podemos calcular tu IVA. Puedes agregar más empresas después.</p>
+              {% set p = "ae" %}{% include "_campos_empresa.html" %}
+            </fieldset>
+            <label class="chk" data-solo="registro" hidden><input type="checkbox" id="a-terminos"><span>Acepto los <a href="/terminos/" target="_blank">Términos de Servicio</a> y la <a href="/privacidad/" target="_blank">Política de Privacidad</a> de KickoffIVA (Consultora Kickoff, RUT 78.433.573-9).</span></label>
+            <label class="chk" id="chk-wa" hidden><input type="checkbox" id="a-wa"><span>{{ texto_whatsapp }}</span></label>
+            <small class="err" id="err-acceso" role="alert"></small>
+            <button class="btn btn-primary btn-grande" type="submit" id="b-acceso" style="width:100%;justify-content:center;margin-top:8px">Ingresar</button>
+          </form>
+          <p class="acc-otra"{% if canal == 'clave' %} hidden{% endif %}><button class="link" type="button" id="b-principal">{% if canal == 'celular' %}← Entrar con mi celular{% else %}← Entrar con un código a mi correo{% endif %}</button></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- sin empresa -->
+    <div id="v-empresa" hidden>
+      <div class="panel" style="max-width:520px;margin-top:28px">
+        <h2 class="miva-h2">Registra tu empresa</h2>
+        <form id="f-empresa" novalidate>
+          {% set p = "e" %}{% include "_campos_empresa.html" %}
+          <small class="err" id="err-empresa" role="alert"></small>
+          <button class="btn btn-primary" type="submit" style="width:100%;justify-content:center">Guardar empresa</button>
+          <button class="btn btn-ghost" type="button" id="b-volver" hidden style="width:100%;justify-content:center;margin-top:10px">← Volver al panel</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- panel -->
+    <div id="v-panel" hidden>
+      <div class="miva-barra">
+        <label for="sel-empresa" class="miva-barra-l">Tu empresa</label>
+        <select id="sel-empresa"></select>
+        <button class="btn btn-ghost btn-chico" type="button" id="b-otra">+ Otra empresa</button>
+        <span style="flex:1"></span>
+        <span id="hola" class="fine" style="margin:0"></span>
+        <button class="btn btn-ghost btn-chico" type="button" id="b-salir">Salir</button>
+      </div>
+
+      <div class="miva-grid" style="margin-top:22px">
+        <div class="calc-out">
+          <p class="eyebrow" id="c-titulo">Tu IVA de este mes</p>
+          <!-- el mes se elige con dos botones grandes; #periodo guarda AAAA-MM para el resto del código -->
+          <div class="mes-nav" role="group" aria-label="Mes">
+            <button class="btn btn-ghost mes-btn" type="button" id="mes-ant" aria-label="Mes anterior">◀</button>
+            <span class="mes-txt" id="mes-txt" aria-live="polite"></span>
+            <button class="btn btn-ghost mes-btn" type="button" id="mes-sig" aria-label="Mes siguiente">▶</button>
+          </div>
+          <input type="hidden" id="periodo">
+          <p class="calc-vacio" id="c-vacio" hidden>Aún no tenemos tus datos. Cuando conectes tu empresa con el SII, aquí verás cuánto pagas este mes.</p>
+          <div id="c-cifras">
+            <div class="big" id="c-total">$0</div>
+            <p style="color:#BFD5C9;margin-top:-10px">Total a pagar (IVA + PPM)</p>
+            <dl style="margin-top:18px">
+              <dt>IVA de tus ventas</dt><dd id="c-debito"></dd>
+              <dt>IVA de tus compras (lo descuentas)</dt><dd id="c-credito"></dd>
+              <dt>IVA a favor del mes pasado</dt><dd id="c-remanente"></dd>
+              <!-- letra chica del remanente: solo si el servidor informa reajuste o meses sin UTM (mi-iva.js) -->
+              <dd class="note c-detalle" id="c-reajuste" hidden></dd>
+              <dd class="note c-detalle alerta" id="c-sin-utm" hidden></dd>
+              <dt>IVA a pagar</dt><dd id="c-iva"></dd>
+              <dt id="c-ppm-l">Pago a cuenta de tu renta (PPM)</dt><dd id="c-ppm"></dd>
+            </dl>
+            <p class="note" id="c-arrastre"></p>
+            <p class="note" id="c-docs"></p>
+            <!-- la nota del cálculo la escribe el servidor (campo «nota» del cierre); este texto queda mientras no llega -->
+            <p class="note" id="c-nota">Cálculo referencial con lo que trajimos del SII.</p>
+          </div>
+        </div>
+
+        <div style="display:grid;gap:18px">
+          <!-- conexión automática con el SII -->
+          <div class="panel dark sii-panel" id="sii-panel" data-wa="{{ wa_humano }}">
+            <div id="sii-sin" hidden>
+              <h2 class="sii-t" tabindex="-1">Paso 1: conecta tu empresa con el SII</h2>
+              <p class="sii-lead" id="sii-sin-lead">Toma unos 5 minutos. Nosotros traemos tus compras y ventas. <b>Para tu IVA, tú no descargas ni subes nada.</b></p>
+              {# sin canal para el código, el guion muestra esto en vez del párrafo de arriba, esconde «Conectar mi
+                 empresa →» y pone aquí el botón de WhatsApp (03-12-2026: la vía del mandato salió de la pantalla) #}
+              <p class="sii-lead" id="sii-sin-prep" hidden>La conexión con el SII todavía está en preparación. Escríbenos y te avisamos apenas puedas conectar tu empresa.</p>
+              <p class="sii-rut-acciones" id="sii-sin-wa"></p>
+              <button class="btn btn-primary btn-grande sii-btn" type="button" id="b-conectar">Conectar mi empresa →</button>
+            </div>
+
+            <div id="sii-elegir" hidden>
+              <h2 class="sii-t" tabindex="-1">Elige cómo conectarte</h2>
+              {# 03-12-2026 (decisión del dueño): salió la tarjeta del Mandatario Digital; queda solo la clave, que la persona
+                 ingresa aquí, dentro de su cuenta, después de confirmar un código. El guion tolera que la otra tarjeta no exista. #}
+              <div class="sii-opcion">
+                <h3>Escribe tu clave del SII aquí</h3>
+                <p>Se cifra en tu propio computador o celular antes de enviarse. <b>Nadie del equipo Kickoff la ve.</b> Se usa de forma automática solo para entrar al SII y traer tus compras y ventas (más detalle en la <a href="/privacidad/">Política de privacidad</a>). La borras cuando quieras.</p>
+                <!-- Antes de la clave se confirma un código que llega al celular (el servidor lo exige): celular → código
+                     → RUT y clave, igual que el ingreso con código al correo. Los tres formularios van siempre en la
+                     página (nunca dentro de un if) y el guion muestra uno a la vez. Los textos nuevos van en div y no
+                     en p, porque la regla «.sii-opcion p» les quitaría el margen. -->
+                <form id="f-sms" class="sms-paso" novalidate>
+                  <div class="sms-dato"><b>Primero, confirma tu celular.</b> <span id="s-aviso">Te mandamos un código de 6 números por mensaje de texto (SMS) a tu celular.</span></div>
+                  <!-- los 10 minutos son VIGENCIA_PASO (app/miva/verificacion_sms.py) -->
+                  <div class="sms-dato">Ten a mano tu clave del SII: después de confirmar el código tienes 10 minutos para escribirla.</div>
+                  <div class="f" id="s-tel-caja" hidden><label for="s-tel">Tu celular</label><input id="s-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+56 9 1234 5678" maxlength="20"><small class="fine">Queda guardado como el celular de tu cuenta.</small></div>
+                  <button class="btn btn-primary btn-grande sii-btn" type="submit" id="b-sms" aria-describedby="s-aviso">Enviarme el código</button>
+                </form>
+                <form id="f-scodigo" class="sms-paso" novalidate hidden>
+                  <div class="sms-dato" id="s-enviado"></div>
+                  <div class="f"><label for="s-codigo">Código de 6 números</label><input id="s-codigo" aria-describedby="s-enviado" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="\d{6}" class="acc-codigo"></div>
+                  <button class="btn btn-primary btn-grande sii-btn" type="submit" id="b-scodigo">Confirmar</button>
+                  <div class="sms-enlaces"><button class="link" type="button" id="b-sotro" hidden>Cambiar número</button><button class="link" type="button" id="b-sreenviar">Enviarme otro código</button></div>
+                  <div class="sms-nota">Nadie de Kickoff te va a pedir este código, ni por teléfono ni por WhatsApp.</div>
+                </form>
+                <form id="f-sii" class="sms-paso" novalidate hidden>
+                  <!-- el guion cambia este texto por el plazo que queda («Tienes N minutos…»); este queda de respaldo -->
+                  <div class="sms-listo" id="s-listo">✓ Celular confirmado. Ahora escribe tu RUT y tu clave del SII.</div>
+                  <div class="f"><label for="sii-rut">RUT con que entras al SII</label><input id="sii-rut" maxlength="12" autocomplete="off" inputmode="text" placeholder="12.345.678-5"></div>
+                  <div class="f"><label for="sii-clave">Clave tributaria del SII</label>
+                    <div class="sii-clave-fila"><input id="sii-clave" name="clave-sii-una-vez" type="password" maxlength="100" autocomplete="new-password" data-lpignore="true">
+                      <button class="btn btn-ghost btn-chico" type="button" data-ver="sii-clave" aria-pressed="false">Mostrar</button></div></div>
+                  <button class="btn btn-primary btn-grande sii-btn" type="submit" id="b-guardar-sii">Guardar y conectar</button>
+                </form>
+                <!-- un solo lugar para los avisos de los tres pasos, igual que en el ingreso con código al correo -->
+                <small class="err sms-err" id="err-sii" role="alert"></small>
+                <!-- solo cuando el código va al celular de la cuenta: el guion pone aquí el enlace a WhatsApp -->
+                <div class="sms-enlaces" id="s-sin-numero" hidden></div>
+                <!-- si hoy no hay por dónde mandar el código, el guion muestra esto en vez de los formularios -->
+                <div class="sms-paso" id="sii-clave-prep" hidden>
+                  <div class="sms-dato sms-prep">⏳ <b>En preparación.</b> Para guardar tu clave te vamos a pedir un código que llega a tu celular, y ese paso todavía no está listo.</div>
+                  <div class="sms-dato" id="sii-clave-prep-que">Mientras tanto, escríbenos y te avisamos apenas puedas conectar tu empresa.</div>
+                  <div class="sms-enlaces" id="sii-clave-prep-wa"></div>
+                </div>
+              </div>
+              <button class="btn btn-ghost btn-chico" type="button" id="b-cancelar-sii" style="margin-top:12px">← Volver</button>
+            </div>
+
+            <div id="sii-ok" hidden>
+              <p class="sii-check" id="sii-check">✓ Conectado con el SII</p>
+              <h2 class="sii-t" id="sii-titulo" tabindex="-1">Tus datos se actualizan solos todos los días.</h2>
+              <p class="sii-estado" id="sii-estado"></p>
+              <ul class="sii-avisos" id="sii-avisos" hidden></ul>
+              <div class="sii-alerta" id="sii-alerta" role="alert" hidden>
+                <p id="sii-alerta-txt"></p>
+                <button class="btn btn-primary btn-grande" type="button" id="b-sii-arreglar"></button>
+              </div>
+              <div class="sii-acciones">
+                <button class="btn btn-primary btn-grande" type="button" id="b-actualizar">Actualizar ahora</button>
+                <button class="btn btn-ghost btn-chico" type="button" id="b-cambiar-sii">Cambiar conexión</button>
+              </div>
+              <p class="fine sii-quitar">
+                <button class="link" type="button" id="b-borrar-sii" hidden>Borrar mi clave guardada</button>
+              </p>
+            </div>
+          </div>
+
+          <!-- situación tributaria: estado de los F29 y de las declaraciones juradas, sin montos. Aparece solo
+               cuando el proveedor entrega estos datos (situacion.disponible). -->
+          <div class="panel solo-con-datos" id="sii-situacion" hidden>
+            <h2 class="miva-h2">Tu situación con el SII</h2>
+            <p class="sit-frase" id="sit-frase"></p>
+            <p class="fine" id="sit-detalle"></p>
+            <ul class="sii-avisos" id="sit-lista" hidden></ul>
+          </div>
+
+          <!-- Los libros salen solos del SII: la persona no sube ni descarga nada. La subida manual (POST /api/rcv)
+               queda solo para soporte de Kickoff, sin botón en esta pantalla. -->
+          <div class="panel solo-con-datos">
+            <h2 class="miva-h2">Tus libros de compras y ventas</h2>
+            <p class="fine" style="margin-top:6px">Se arman solos con lo que traemos del SII. No tienes que hacer nada.</p>
+            <p class="fine" style="margin-top:8px">Si tu contador te los pide:</p>
+            <p class="sii-quitar">
+              <button class="link" type="button" data-libro="ventas">Descargar libro de ventas</button>
+              <button class="link" type="button" data-libro="compras">Descargar libro de compras</button>
+            </p>
+            <small class="err" id="err-panel" role="alert"></small>
+          </div>
+          <div class="panel solo-con-datos">
+            <h2 class="miva-h2">Tasa de PPM</h2>
+            <form id="f-ppm" style="display:flex;gap:10px;align-items:end;margin-top:10px">
+              <div class="f" style="margin:0;flex:1"><label for="ppm">¿Qué porcentaje de PPM pagas sobre tus ventas?</label><input id="ppm" type="number" min="0" max="20" step="0.001" inputmode="decimal">
+                <small class="fine">Sale en tu último F29. ¿No lo encuentras? Escríbenos y lo vemos.</small></div>
+              <button class="btn btn-ghost btn-chico" type="submit">Guardar</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- lo que no es IVA va plegado, para que la pantalla muestre pocos datos -->
+      {# 03-12-2026 (decisión del dueño): las secciones de sueldos (#remuneraciones) y de deudas prescritas (#prescripcion) salen de la primera versión; las rutas de la API siguen en el servidor #}
+      <details class="mas-herramientas solo-con-datos" id="mas-herramientas">
+        <summary>Más herramientas: contabilidad</summary>
+      <section class="conta" aria-labelledby="conta-t">
+        <div class="conta-cab">
+          <h2 id="conta-t" class="miva-h2" style="font-size:1.4rem">Contabilidad</h2>
+          <div class="seg" role="tablist" aria-label="Reporte" style="max-width:520px">
+            <button type="button" data-reporte="resultados" aria-pressed="true">Resultados</button>
+            <button type="button" data-reporte="balance" aria-pressed="false">Balance 8 columnas</button>
+            <button type="button" data-reporte="general" aria-pressed="false">Balance general</button>
+          </div>
+          <label class="fine" style="margin:0">Desde <input type="month" id="conta-desde"></label>
+          <label class="fine" style="margin:0">Hasta <input type="month" id="conta-hasta"></label>
+        </div>
+        <div class="hero-ctas" style="margin-top:14px;align-items:center">
+          <button class="btn btn-primary" type="button" id="b-clasificar">Ordenar mis compras con IA</button>
+          <span class="fine" id="ok-clasificar" role="status" style="margin:0"></span>
+        </div>
+        <div id="conta-out" class="conta-out" aria-live="polite"></div>
+        <p class="fine">Asientos generados automáticamente desde tu Registro de Compras y Ventas. Las compras quedan en «Gastos generales» hasta clasificarlas. Estados referenciales, no reemplazan la revisión de un contador.</p>
+      </section>
+      </details>
+
+      <details style="margin-top:36px"><summary>Eliminar mi cuenta</summary>
+        <p>Borra tu cuenta, tus empresas, tu clave del SII y todos los documentos cargados. No se puede deshacer.</p>
+        <form id="f-eliminar" style="display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-top:12px">
+          <div class="f" style="margin:0"><label for="del-pass" id="del-pass-l">Confirma con tu contraseña</label><input id="del-pass" type="password" autocomplete="current-password"></div>
+          <button class="btn btn-ghost btn-chico" type="submit" style="color:#B42318;border-color:#B42318">Eliminar definitivamente</button>
+        </form>
+        <small class="err" id="err-eliminar" role="alert"></small>
+      </details>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="/static/js/validar.js?v={{ version }}" defer></script>
+<script src="/static/js/mi-iva.js?v={{ version }}" defer></script>{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block titulo %}Revisión tributaria gratis | KickoffIVA{% endblock %}
+{% block descripcion %}Revisamos gratis tu situación con el SII: deudas, multas, anotaciones y declaraciones atrasadas. Sin firmar nada.{% endblock %}
+{% block canonica %}{{ sitio }}/revision-gratis{% endblock %}
+{% block contenido %}
+{# 03-12-2026 (decisión del dueño, texto de cumplimiento): sin Mandatario Digital. La clave del SII la ingresa la persona
+   dentro de su cuenta de Mi IVA cuando la conexión esté lista (regla común conexion_sii_lista(), app/miva/verificacion_sms.py);
+   mientras tanto, no hay dónde ingresarla. -#}
+{% set sii_conectable = conexion_sii_lista() -%}
+<section class="miva">
+  <div class="wrap">
+    <p class="eyebrow">Revisión tributaria gratis</p>
+    <h1 class="miva-t">Te revisamos gratis <em>tu situación con el SII.</em></h1>
+    <p class="lead" style="max-width:760px">Deudas, multas, anotaciones, declaraciones atrasadas, devoluciones que no te han pagado.
+      Te decimos qué tienes y qué hacer, y no te cobramos por la revisión.</p>
+
+    <div class="miva-grid" style="margin-top:28px">
+      <div class="panel">
+        <h2 class="miva-h2">1. Déjanos tus datos</h2>
+        <form id="f-revision" novalidate data-sii-conectable="{{ '1' if sii_conectable else '0' }}">
+          <div class="f"><label for="r-nombre">Tu nombre</label><input id="r-nombre" autocomplete="name" maxlength="120"></div>
+          <div class="f"><label for="r-rut">Tu RUT (o el de tu empresa)</label><input id="r-rut" autocapitalize="characters" placeholder="12.345.678-5" maxlength="12"></div>
+          <div class="f"><label for="r-email">Correo</label><input id="r-email" type="email" autocomplete="email" maxlength="160"></div>
+          <div class="f"><label for="r-tel">WhatsApp (opcional)</label><input id="r-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+56 9 1234 5678" maxlength="20"></div>
+          <div class="f"><label for="r-que">¿Qué te pasa? (opcional)</label><textarea id="r-que" rows="3" maxlength="1000" placeholder="Ej: me llegó una multa por F29 atrasados"></textarea></div>
+          <label class="chk"><input type="checkbox" id="r-acepta"><span>{{ texto_revision }}</span></label>
+          <small class="err" id="err-revision" role="alert"></small>
+          <p class="ok-msg" id="ok-revision" role="status"></p>
+          <button class="btn btn-primary btn-grande" type="submit" style="width:100%;justify-content:center;margin-top:8px">Quiero mi revisión gratis →</button>
+        </form>
+      </div>
+
+      <div class="panel" id="paso-clave">
+        {% if sii_conectable %}
+        <h2 class="miva-h2">2. Ingresa tú tu clave del SII en tu cuenta de Mi IVA</h2>
+        <p class="fine" style="margin-top:6px">Creas tu cuenta, te llega un código y, con otro código, ingresas tú tu clave dentro de ella; nunca por chat, WhatsApp ni correo. Va cifrada, nadie del equipo la ve y la borras cuando quieras.</p>
+        {% else %}
+        <h2 class="miva-h2">2. Tu clave del SII: hoy no hay dónde ingresarla</h2>
+        <p class="fine" style="margin-top:6px">La conexión de Mi IVA con el SII está en preparación y no tiene fecha. No envíes tu clave por chat, WhatsApp ni correo; nadie de Kickoff te la pedirá por esos medios.</p>
+        {% endif %}
+      </div>
+    </div>
+    <p class="fine" style="margin-top:22px">La revisión es gratis. Si después necesitas que hagamos un trámite (rebajar una multa, levantar una anotación), te mostramos el precio publicado antes y firmamos un mandato aparte. Si no tienes recursos, postulas a uno de los 5 casos gratis del mes. <a class="caso-gratis" href="https://wa.me/56990014371?text=Hola%2C%20quiero%20postular%20a%20uno%20de%20los%205%20casos%20gratis%20del%20mes." rel="noopener" target="_blank">Postula por WhatsApp</a></p>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="/static/js/validar.js?v={{ version }}" defer></script>
+<script src="/static/js/revision.js?v={{ version }}" defer></script>{% endblock %}

@@ -1,0 +1,36 @@
+﻿# Dependencias directas con versión fija (las mismas con que pasan las pruebas).
+# Para actualizar: subir la versión aquí, correr las pruebas y reconstruir la imagen.
+
+# Web
+fastapi==0.162.2
+uvicorn[standard]==0.54.0
+jinja2==3.1.6
+python-multipart==0.0.33        # formularios y subida de archivos (RCV, certificados)
+
+# Base de datos
+sqlalchemy==2.1.8
+alembic==1.20.1
+psycopg[binary]==3.3.8          # PostgreSQL local o por Cloud SQL Auth Proxy (DATABASE_URL)
+pg8000==1.31.6                  # driver que usa el Cloud SQL Python Connector
+cloud-sql-python-connector[pg8000]==1.23.0
+
+# Cifrado y llaves
+google-cloud-kms==3.18.0
+cryptography==50.0.2
+
+# Google: credenciales de la cuenta de servicio (lanzar el Job del SII) y verificación del celular con Identity Platform
+# (app/miva/verificacion_sms.py). Ya venían con google-cloud-kms; quedan directas y fijas en lugar de firebase-admin.
+google-auth==2.63.1             # verifica el token de Identity Platform (firma RS256, emisor y audiencia)
+requests==2.34.2                # transporte HTTP de google-auth (google.auth.transport.requests)
+
+# Kidzalito (Claude: API de Anthropic, Claude en Google Cloud o Vertex AI) y correo (Resend)
+anthropic[google-cloud,vertex]==2.6.0
+httpx==0.28.1
+
+# Documentos: liquidaciones, contratos, finiquitos y escritos de prescripción
+reportlab==5.1.0
+python-docx==1.2.0
+
+# Utilidades
+python-dotenv==1.2.4
+tzdata==2026.6                  # zona America/Santiago aunque la imagen no traiga /usr/share/zoneinfo
