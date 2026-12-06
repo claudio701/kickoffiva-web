@@ -700,93 +700,93 @@ nav .btn-registro{gap:0}
 .sii-avisos li { border: 1px solid #3A3A3A; border-left: 4px solid var(--arrow); border-radius: 10px; padding: 12px 14px; font-size: 1.02rem; line-height: 1.45; color: #E6E6DF; }
 .sii-avisos li.alerta { border-left-color: #FFB020; background: #1F1600; color: #FFE2A8; }
 
-/* ---------- Mi IVA en claro: blanco con negro, simple y legible (pedido de Claudio, 08-11-2026) ----------
-   Solo dentro de <section class="miva">; el resto del sitio sigue oscuro. Se redefinen las variables y los pocos
-   colores oscuros que estaban escritos a mano. */
-.miva { --paper: #FFFFFF; --paper-2: #F6F6F3; --ink: #111111; --ink-2: #4A4A45; --line: #DEDED8; --white: #FFFFFF;
-  background: #FFFFFF; color: #111111; }
-.miva .eyebrow { color: #4A4A45; }
-.miva-t em { color: #111111; box-shadow: inset 0 -.32em 0 var(--lime); }
-.miva .lead, .miva .miva-lista { color: #2A2A27; }
-.miva .btn-primary { background: #111111; color: #FFFFFF; border-color: #111111; }
-.miva .btn-primary:hover { background: #000000; }
-.miva .btn-ghost { color: #111111; border-color: #111111; background: #FFFFFF; }
-.miva .seg { border-color: #DEDED8; }
-.miva .seg button { color: #111111; }
-.miva .seg button[aria-pressed=true] { background: #111111; color: #FFFFFF; }
-.miva .f input, .miva .f select, .miva .f textarea { background: #FFFFFF; color: #111111; border: 2px solid #CFCFC8; }
-.miva .f input:focus, .miva .f select:focus, .miva .f textarea:focus { border-color: #111111; outline: 3px solid var(--lime); outline-offset: 1px; }
-.miva .f input[aria-invalid="true"], .miva .f select[aria-invalid="true"] { background: #FFF2F2; border-color: #D92D20 !important; }
-.miva .err { color: #B42318; }
-.miva .ok-msg:not(:empty) { background: #F1FBE6; border-color: #111111; color: #111111; }
-.miva .panel { background: #FFFFFF; border: 1px solid #DEDED8; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
-.miva .panel.dark { background: #FFFFFF; color: #111111; border: 2px solid #111111; }
-.miva .miva-barra { background: #F6F6F3; border-color: #DEDED8; }
-.miva .miva-barra select { background: #FFFFFF; color: #111111; border-color: #CFCFC8; min-height: 48px; font-size: 1.02rem; max-width: 100%; flex: 1 1 220px; }
-.miva .miva-barra-l { font: 600 .95rem var(--sans); color: #4A4A45; }
-.miva .fine, .miva small.fine { color: #5A5A55; }
+/* ---------- Mi IVA en oscuro (diseño C, 06-12-2026: todo el sitio es negro con lima; el tema claro del
+   08-11 quedaba como un salto blanco brusco). Solo dentro de <section class="miva">: tarjetas #141414,
+   bordes #262626, acentos lima; los tamaños y zonas táctiles del 08-11 se conservan. */
+.miva { --paper: #0A0A0A; --paper-2: #141414; --ink: #F4F4F0; --ink-2: #B9B9B2; --line: #262626; --white: #141414;
+  background: #0A0A0A; color: #F4F4F0; }
+.miva .eyebrow { color: var(--lime); }
+.miva-t em { color: #F4F4F0; box-shadow: inset 0 -.32em 0 var(--lime); }
+.miva .lead, .miva .miva-lista { color: #D6D6CF; }
+.miva .btn-primary { background: var(--lime); color: #0A0A0A; border-color: var(--lime); }
+.miva .btn-primary:hover { background: #C4FF66; }
+.miva .btn-ghost { color: #F4F4F0; border-color: #F4F4F0; background: transparent; }
+.miva .seg { border-color: #3A3A3A; }
+.miva .seg button { color: #F4F4F0; }
+.miva .seg button[aria-pressed=true] { background: var(--lime); color: #0A0A0A; }
+.miva .f input, .miva .f select, .miva .f textarea { background: #141414; color: #F4F4F0; border: 2px solid #3A3A3A; }
+.miva .f input:focus, .miva .f select:focus, .miva .f textarea:focus { border-color: #F4F4F0; outline: 3px solid var(--lime); outline-offset: 1px; }
+.miva .f input[aria-invalid="true"], .miva .f select[aria-invalid="true"] { background: #2A1212; border-color: #D92D20 !important; }
+.miva .err { color: #FF8A80; }
+.miva .ok-msg:not(:empty) { background: #1C1F14; border-color: var(--lime); color: #F4F4F0; }
+.miva .panel { background: #141414; border: 1px solid #262626; box-shadow: none; }
+.miva .panel.dark { background: #141414; color: #F4F4F0; border: 2px solid var(--lime); }
+.miva .miva-barra { background: #141414; border-color: #262626; }
+.miva .miva-barra select { background: #0A0A0A; color: #F4F4F0; border-color: #3A3A3A; min-height: 48px; font-size: 1.02rem; max-width: 100%; flex: 1 1 220px; }
+.miva .miva-barra-l { font: 600 .95rem var(--sans); color: #B9B9B2; }
+.miva .fine, .miva small.fine { color: #A0A099; }
 /* el número del mes */
-.miva .calc-out { background: #FFFFFF; color: #111111; border: 2px solid #111111; }
-.miva .calc-out .big { color: #111111; }
-.miva .calc-out dt { color: #4A4A45; }
-.miva .calc-out .note { color: #5A5A55; }
+.miva .calc-out { background: #141414; color: #F4F4F0; border: 2px solid var(--lime); }
+.miva .calc-out .big { color: var(--lime); }
+.miva .calc-out dt { color: #B9B9B2; }
+.miva .calc-out .note { color: #A0A099; }
 /* letra chica bajo una línea del cierre (reajuste del IVA a favor): ocupa el ancho completo, pegada a su línea */
 .miva .calc-out dd.c-detalle { grid-column: 1 / -1; text-align: left; font-weight: 400; line-height: 1.45; margin-top: -6px; }
-.miva .calc-out .note.alerta { color: #9A5B00; }
-.miva .calc-out p[style] { color: #4A4A45 !important; }
-.miva .calc-out input[type=month] { background: #FFFFFF !important; color: #111111 !important; border-color: #111111 !important; }
-.miva .calc-vacio { font-size: 1.15rem; line-height: 1.5; margin: 18px 0 4px; color: #2A2A27; }
+.miva .calc-out .note.alerta { color: #FFB020; }
+.miva .calc-out p[style] { color: #B9B9B2 !important; }
+.miva .calc-out input[type=month] { background: #0A0A0A !important; color: #F4F4F0 !important; border-color: #F4F4F0 !important; }
+.miva .calc-vacio { font-size: 1.15rem; line-height: 1.5; margin: 18px 0 4px; color: #D6D6CF; }
 /* conexión con el SII */
-.miva .sii-lead, .miva .sii-opcion p, .miva .sii-estado { color: #2A2A27; }
-.miva .sii-lead b { color: #111111; box-shadow: inset 0 -.3em 0 var(--lime); }
-.miva .sii-opcion { border-color: #DEDED8; background: #FFFFFF; }
-.miva .sii-recomendada { border: 2px solid #111111; background: #F7FCEF; }
-.miva .sii-chip { background: #111111; color: #FFFFFF; }
-.miva .sii-check { color: #1A7F37; }
-.miva .sii-check.alerta { color: #9A5B00; }
-.miva .sii-alerta { background: #FFF8E6; border-color: #E0A100; }
-.miva .sii-alerta p { color: #5C3B00; }
-.miva .sii-avisos li { background: #FFFFFF; border-color: #DEDED8; border-left-color: #111111; color: #2A2A27; }
-.miva .sii-avisos li.alerta { background: #FFF8E6; border-left-color: #E0A100; color: #5C3B00; }
-.miva .sii-avisos a, .miva .sii-panel a:not(.btn) { color: #111111; font-weight: 700; }
-.miva .sii-panel .link, .miva .sii-quitar .link { color: #3A3A36; min-height: 44px; padding: 8px 4px; font-size: 1rem; }
+.miva .sii-lead, .miva .sii-opcion p, .miva .sii-estado { color: #D6D6CF; }
+.miva .sii-lead b { color: #F4F4F0; box-shadow: inset 0 -.3em 0 var(--lime); }
+.miva .sii-opcion { border-color: #262626; background: #141414; }
+.miva .sii-recomendada { border: 2px solid var(--lime); background: #1C1F14; }
+.miva .sii-chip { background: var(--lime); color: #0A0A0A; }
+.miva .sii-check { color: #7BD96A; }
+.miva .sii-check.alerta { color: #FFB020; }
+.miva .sii-alerta { background: #2A2208; border-color: #E0A100; }
+.miva .sii-alerta p { color: #FFE2A8; }
+.miva .sii-avisos li { background: #141414; border-color: #262626; border-left-color: var(--lime); color: #D6D6CF; }
+.miva .sii-avisos li.alerta { background: #2A2208; border-left-color: #E0A100; color: #FFE2A8; }
+.miva .sii-avisos a, .miva .sii-panel a:not(.btn) { color: var(--lime); font-weight: 700; }
+.miva .sii-panel .link, .miva .sii-quitar .link { color: #B9B9B2; min-height: 44px; padding: 8px 4px; font-size: 1rem; }
 .miva .sii-clave-fila { display: flex; gap: 8px; align-items: stretch; }
 .miva .sii-clave-fila input { flex: 1; min-width: 0; }
 .miva .sii-rut-acciones:empty { display: none; }
 .miva .sii-rut-acciones { margin: 12px 0 0; }
 /* contabilidad y tablas */
-.miva .conta { border-top-color: #111111; }
-.miva .conta-out { background: #FFFFFF; border-color: #DEDED8; }
-.miva .conta-out thead th { background: #F6F6F3; color: #111111; }
+.miva .conta { border-top-color: #F4F4F0; }
+.miva .conta-out { background: #141414; border-color: #262626; }
+.miva .conta-out thead th { background: #1C1C1C; color: #F4F4F0; }
 /* el celular: primero lo que hay que hacer (conectar), después el número */
 @media (max-width: 900px) { .miva .miva-grid > .calc-out.esperando { order: 2; } }
 @media (max-width: 520px) { .miva .calc-out { padding: 20px; } .miva .calc-out .big { font-size: clamp(1.9rem, 10vw, 2.6rem); overflow-wrap: anywhere; } }
-/* Mi IVA en claro: secciones de sueldos y deudas prescritas (textos verde lima y fondos oscuros escritos a mano) */
+/* Mi IVA en oscuro: secciones de sueldos y deudas prescritas */
 .miva :is(.bloque-empresa legend, .remu-lead b, .remu fieldset legend, .remu-total .big, .remu-instr b, .remu-aviso b,
   .presc-t em, .presc-lead b, .presc-deuda legend, .presc-mas summary, .presc-fecha b, .presc-tarjeta h4, .presc-cuenta a:not(.btn),
-  .presc-causa-estado, .presc-tgr h4) { color: #111111; }
+  .presc-causa-estado, .presc-tgr h4) { color: #F4F4F0; }
 .miva :is(.remu-lead b, .presc-lead b, .presc-t em, .remu-instr b) { box-shadow: inset 0 -.3em 0 var(--lime); }
-.miva .presc-sub { color: #4A4A45; }
-.miva :is(.presc-advertencia h4, .presc-causa-rechazada .presc-causa-estado) { color: #B54708 !important; }
-.miva :is(.presc-pide h4, .presc-causa-observada .presc-causa-estado) { color: #8A5A00; }
+.miva .presc-sub { color: #B9B9B2; }
+.miva :is(.presc-advertencia h4, .presc-causa-rechazada .presc-causa-estado) { color: #FFB020 !important; }
+.miva :is(.presc-pide h4, .presc-causa-observada .presc-causa-estado) { color: #FFD24D; }
 .miva .presc-tarjeta.presc-parcial { border-color: #E0A100; }
 .miva .presc-tarjeta.presc-juicio { border-color: #E06A1F; }
-/* recuadros de aviso y «Mis casos»: tenían fondo oscuro escrito a mano y, en claro, el texto quedaba negro sobre negro */
-.miva .presc-advertencia { background: #FFF8E6; border-color: #E06A1F; }
-.miva :is(.presc-pide, .presc-espera) { background: #FFF8E6; border-color: #E0A100; }
-.miva .presc-causa { background: var(--paper-2); border-left-color: #111111; }
+/* recuadros de aviso y «Mis casos» */
+.miva .presc-advertencia { background: #2A1A08; border-color: #E06A1F; }
+.miva :is(.presc-pide, .presc-espera) { background: #2A2208; border-color: #E0A100; }
+.miva .presc-causa { background: var(--paper-2); border-left-color: var(--lime); }
 .miva .presc-tgr-pasos li { background: var(--white); }
-.miva .presc-borrar { color: #B42318; }
-.miva :is(.chk-destacada, .remu-aviso, #remu-aviso-docs, .presc-tgr) { background: #F7FCEF; border-color: #111111; color: #111111; }
-.miva .presc-tarjeta { background: #FFFFFF; color: #111111; border-color: #DEDED8; }
-.miva .presc-tarjeta.presc-si { border-color: #111111; }
-.miva .presc-avance li { background: #F1F1EC; color: #4A4A45; }
-.miva .presc-avance li.hecho { background: #E6F4D3; color: #111111; }
-.miva .presc-ok { color: #1A7F37; }
-.miva .f select, .miva .f textarea, .miva .remu .f textarea { background: #FFFFFF; color: #111111; border: 2px solid #CFCFC8; }
-.miva .f textarea[aria-invalid="true"] { background: #FFF2F2; }
-/* color-scheme claro: sin marcar, la casilla se ve blanca y vacía (con el oscuro de la página parecía ya marcada) */
-.miva .chk input, .miva .presc-chk input { accent-color: #111111; color-scheme: light; }
+.miva .presc-borrar { color: #FF8A80; }
+.miva :is(.chk-destacada, .remu-aviso, #remu-aviso-docs, .presc-tgr) { background: #1C1F14; border-color: var(--lime); color: #F4F4F0; }
+.miva .presc-tarjeta { background: #141414; color: #F4F4F0; border-color: #262626; }
+.miva .presc-tarjeta.presc-si { border-color: var(--lime); }
+.miva .presc-avance li { background: #1C1C1C; color: #B9B9B2; }
+.miva .presc-avance li.hecho { background: #1C1F14; color: var(--lime); }
+.miva .presc-ok { color: #7BD96A; }
+.miva .f select, .miva .f textarea, .miva .remu .f textarea { background: #141414; color: #F4F4F0; border: 2px solid #3A3A3A; }
+.miva .f textarea[aria-invalid="true"] { background: #2A1212; }
+/* color-scheme oscuro: la casilla sigue el tema de la página */
+.miva .chk input, .miva .presc-chk input { accent-color: var(--lime); color-scheme: dark; }
 .miva.miva-nuevo .solo-con-datos { display: none; }
 .miva .sii-clave-fila { flex-wrap: wrap; }
 .miva .sii-clave-fila input { flex: 1 1 200px; }
@@ -795,19 +795,19 @@ nav .btn-registro{gap:0}
 .miva .acc-sub { font: 800 1.2rem var(--sans); margin: 4px 0 2px; text-transform: none; }
 .miva .acc-btn { width: 100%; justify-content: center; margin-top: 8px; }
 .miva .acc-codigo { font: 700 1.8rem/1 var(--sans) !important; letter-spacing: .45em; text-align: center; }
-.miva .acc-dato { font-size: 1.02rem; color: #2A2A27; margin: 0 0 6px; }
+.miva .acc-dato { font-size: 1.02rem; color: #D6D6CF; margin: 0 0 6px; }
 .miva .acc-otra { margin: 14px 0 0; text-align: center; }
-.miva .acc-otra .link, .miva #f-codigo .link, .miva #f-mcodigo .link { background: none; border: 0; padding: 8px 6px; min-height: 44px; color: #3A3A36; text-decoration: underline; cursor: pointer; font: inherit; }
+.miva .acc-otra .link, .miva #f-codigo .link, .miva #f-mcodigo .link { background: none; border: 0; padding: 8px 6px; min-height: 44px; color: #B9B9B2; text-decoration: underline; cursor: pointer; font: inherit; }
 /* Mi IVA: mes con botones grandes, situación con el SII y «Más herramientas» */
 .miva .mes-nav { display: flex; align-items: center; gap: 10px; margin: 10px 0 6px; }
 .miva .mes-btn { min-width: 52px; min-height: 52px; padding: 0; justify-content: center; font-size: 1.1rem; border-radius: 12px; }
 .miva .mes-btn:disabled { opacity: .35; cursor: default; }
-.miva .mes-txt { flex: 1; text-align: center; font: 800 1.3rem/1.2 var(--sans); color: #111111; }
-.miva .sit-frase { font: 800 1.25rem/1.3 var(--sans); margin: 10px 0 4px; color: #1A7F37; }
-.miva .sit-frase.alerta { color: #9A5B00; }
-.miva .mas-herramientas { margin-top: 36px; border: 1px solid #DEDED8; border-radius: 16px; padding: 4px 20px; }
-.miva .mas-herramientas > summary { font: 700 1.08rem var(--sans); color: #111111; padding: 14px 0; cursor: pointer; min-height: 44px; display: flex; align-items: center; justify-content: space-between; }
-.miva .mas-herramientas[open] > summary { border-bottom: 1px solid #DEDED8; margin-bottom: 8px; }
+.miva .mes-txt { flex: 1; text-align: center; font: 800 1.3rem/1.2 var(--sans); color: #F4F4F0; }
+.miva .sit-frase { font: 800 1.25rem/1.3 var(--sans); margin: 10px 0 4px; color: #7BD96A; }
+.miva .sit-frase.alerta { color: #FFB020; }
+.miva .mas-herramientas { margin-top: 36px; border: 1px solid #262626; border-radius: 16px; padding: 4px 20px; }
+.miva .mas-herramientas > summary { font: 700 1.08rem var(--sans); color: #F4F4F0; padding: 14px 0; cursor: pointer; min-height: 44px; display: flex; align-items: center; justify-content: space-between; }
+.miva .mas-herramientas[open] > summary { border-bottom: 1px solid #262626; margin-bottom: 8px; }
 .miva .mas-herramientas .conta { margin-top: 8px; border-top: 0; padding-top: 8px; }
 
 /* Remuneraciones: avisos grandes (error en rojo, listo en lima) */
