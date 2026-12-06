@@ -80,7 +80,7 @@ NOTA_CANAL = {
 }
 
 ERROR_TECNICO = (
-    "Hola, soy el Asistente de KickoffIVA. En un rato más te respondo aquí mismo tus dudas de IVA y multas. "
+    "Hola, soy Kiko, el agente de Kickoff. En un rato más te respondo aquí mismo tus dudas de IVA y multas. "
     "Mientras, escríbele al equipo de Kickoff por WhatsApp y te atienden al tiro: "
     f"https://wa.me/{config.WHATSAPP_HUMANO}"
 )

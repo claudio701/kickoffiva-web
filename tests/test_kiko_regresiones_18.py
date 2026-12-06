@@ -157,8 +157,8 @@ def test_plazo_generico_pide_materia_y_deriva_con_urgencia(pregunta, responder_s
 ])
 def test_identidad_automatica_explicita(pregunta, responder_sin_ia):
     texto = normalizar(responder_sin_ia(pregunta))
-    # 22-11-2026: el chat se presenta como «Asistente de KickoffIVA», ya no como Kidzalito (personaje solo del curso)
-    assert "sistema automatico" in texto and "asistente de kickoffiva" in texto and "kickoff" in texto
+    # 06-12-2026 (decisión del dueño): el chat se presenta como «Kiko, el agente de Kickoff», nunca como Kidzalito
+    assert "sistema automatico" in texto and "kiko" in texto and "agente de kickoff" in texto
     assert "kidzalito" not in texto and "cofundador" not in texto
     assert "soy una persona" not in texto and "soy humano" not in texto
 

@@ -55,7 +55,7 @@ def test_sin_coincidencia_deriva_a_whatsapp():
 def test_saludo():
     assert respaldo.buscar("hola") is None
     saludo = respaldo.responder("¡Hola!")  # 22-11-2026: el chat ya no se presenta como Kidzalito
-    assert "Asistente de KickoffIVA" in saludo and "Kidzalito" not in saludo
+    assert "Kiko, el agente de Kickoff" in saludo and "Kidzalito" not in saludo  # 06-12-2026: decisión del dueño
 
 
 def test_normaliza_tildes_y_signos():

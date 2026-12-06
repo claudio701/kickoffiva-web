@@ -13,7 +13,7 @@
     if (url.origin === location.origin && (url.pathname === '/api/chat' || url.pathname === '/api/chat/reiniciar')) {
       if (url.pathname === '/api/chat/reiniciar') return Promise.resolve(new Response('{"ok":true}', { headers: { 'Content-Type': 'application/json' } }));
       return new Promise(res => setTimeout(() => res(new Response(JSON.stringify({
-        respuesta: 'Hola, soy el Asistente de KickoffIVA. Por ahora no puedo responderte aquí. ' +
+        respuesta: 'Hola, soy Kiko, el agente de Kickoff. Por ahora no puedo responderte aquí. ' +
           'Escríbele al equipo de Kickoff por WhatsApp: https://wa.me/56990014371',
       }), { status: 200, headers: { 'Content-Type': 'application/json' } })), 700));
     }

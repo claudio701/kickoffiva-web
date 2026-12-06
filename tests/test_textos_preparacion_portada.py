@@ -51,7 +51,7 @@ B2_MENSAJE = ("✔ Recibimos tu solicitud. Si tomamos tu caso, te enviamos por c
 B2_PASO = "2. Tu clave del SII: hoy no hay dónde ingresarla"
 FAQ_CLAVE_PREP = "No. Hoy no hay dónde ingresarla: la conexión con el SII está en preparación y no tiene fecha."
 
-B14_CHAT = ("Hola, soy el Asistente de KickoffIVA. Por ahora no puedo responderte aquí. Escríbele al equipo de Kickoff "
+B14_CHAT = ("Hola, soy Kiko, el agente de Kickoff. Por ahora no puedo responderte aquí. Escríbele al equipo de Kickoff "
             "por WhatsApp: https://wa.me/56990014371")
 B14_AVISO = "Por ahora esto no está disponible. Escríbenos por WhatsApp al +56 9 9001 4371."
 

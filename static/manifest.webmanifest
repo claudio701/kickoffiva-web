@@ -1,7 +1,7 @@
 {
   "name": "KickoffIVA",
   "short_name": "KickoffIVA",
-  "description": "Tu IVA el día 28 y un equipo que te acompaña ante el SII.",
+  "description": "Tu IVA y tus trámites con el SII en orden, con un equipo que te acompaña.",
   "lang": "es-CL",
   "start_url": "/?app=1",
   "scope": "/",

@@ -350,6 +350,12 @@
   #contenido .pt-tarifas { grid-template-columns: 1fr; }
   #contenido .sym span { max-width: none; }
   #contenido .seg { width: 100%; }
+  /* 06-12-2026: en el teléfono las tarjetas respiran menos para que el contenido mande */
+  #contenido .pt-plan, #contenido .pt-garantia { padding: var(--space-xl) var(--space-lg); gap: var(--space-lg); }
+  #contenido .pt-plan__monto .pt-precio { font-size: var(--text-2xl); }
+  #contenido .persona, #contenido .voz, #contenido .kp-resultado, #contenido .calc-out { padding: var(--space-md); }
+  /* los botones de acción ocupan el ancho completo: más fáciles de tocar y sin textos apretados */
+  #contenido .btn-primary, #contenido .btn-ghost { width: 100%; justify-content: center; }
 }
 
 /* las cuatro franjas claras llevan su clase exacta («radar claro», «claro») por las pruebas del proyecto: el ritmo se les da por id */
