@@ -1056,7 +1056,7 @@ def test_el_service_worker_deja_fuera_la_pagina_de_confirmar_y_toda_direccion_co
     la regla que deja fuera /firma/confirmar y cualquier dirección con ?t= está antes de todo lo que guarda o lee la
     copia, y ningún comentario dice ya que la página de la petición fue retirada."""
     sw = SW.read_text(encoding="utf-8")
-    assert re.search(r"const VERSION = '([^']+)'", sw).group(1) == "kio-v5"
+    assert re.search(r"const VERSION = '([^']+)'", sw).group(1) == "kio-v6"  # v6 el 06-12-2026: widget de Kiko y diseño C
     assert "retirada" not in sw and "kio-v4" not in sw
     (regla,) = re.findall(r"const conToken = url => (.+);", sw)
     assert regla == r"/^\/firma\/confirmar(\/|$)/.test(url.pathname) || url.searchParams.has('t')"

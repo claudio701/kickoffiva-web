@@ -8,7 +8,7 @@ def test_portada_v4(cliente):
     assert "noindex" in r.headers["X-Robots-Tag"]
     t = r.text
     hero = t.split('<header class="v4-dark"')[1].split("</header>")[0]
-    assert "Kidzalito" not in hero and "kiko-grande" not in hero
+    assert "Kidzalito" not in hero and "kidzalito-grande" not in hero
     assert "Y un equipo que te ayuda a estar al día." in hero
     assert "Si yo entiendo el IVA" not in t and "cofundador" not in t.lower()
     educa = t.split('id="educacion-financiera"')[1].split("</section>")[0]

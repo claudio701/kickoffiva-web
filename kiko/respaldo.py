@@ -1,4 +1,4 @@
-"""Respaldo local de Kiko, el agente de Kickoff: responde las preguntas frecuentes sin IA cuando el proveedor falla.
+"""Respaldo local de Kiko, el asistente con IA de Kickoff: responde las preguntas frecuentes sin IA cuando el proveedor falla.
 
 Se usa solo si la API de Claude da error (cuota, 429, sin conexión, sin credenciales). Es determinista:
 normaliza el texto (minúsculas, sin tildes ni signos), busca palabras clave por tema y devuelve una respuesta
@@ -313,7 +313,7 @@ TEMAS: tuple[Tema, ...] = (
         "eres_bot",
         (("eres un bot", 5), ("eres bot", 5), ("eres real", 4), ("eres una persona", 5), ("eres humano", 5),
          ("robot", 3), ("inteligencia artificial", 4)),
-        "Soy Kiko, el agente de Kickoff. En este chat responde un sistema automático, y detrás está el equipo "
+        "Soy Kiko, el asistente con IA de Kickoff. En este chat responde una inteligencia artificial, y detrás está el equipo "
         "de Kickoff.",
         "",
     ),
@@ -322,7 +322,7 @@ TEMAS: tuple[Tema, ...] = (
 _SALUDO = re.compile(r"\b(hola|holi|buenas|buenos dias|buenas tardes|buenas noches|wena|wenas|alo|hey|saludos)\b")
 
 SALUDO = (
-    "Hola, soy Kiko, el agente de Kickoff. Te puedo contar de precios, multas, F29 atrasados, "
+    "Hola, soy Kiko, el asistente con IA de Kickoff. Te puedo contar de precios, multas, F29 atrasados, "
     "anotaciones, deudas con Tesorería, si tu deuda prescribió, Mi IVA y la revisión gratis. ¿Qué te pasa?"
 )
 

@@ -1,5 +1,5 @@
 /*
- * Widget de chat de Kiko, el agente de Kickoff, para kickoffiva.cl.
+ * Widget de chat de Kiko, el asistente con IA de Kickoff, para kickoffiva.cl.
  * Uso: <script src="https://TU-SERVIDOR/static/kiko-widget.js" data-api="https://TU-SERVIDOR" defer></script>
  * Opcionales: data-color (acento) y data-fondo (fondo del panel).
  * Sin foto: el asistente se muestra con un dibujo vectorial propio (el Agente K), inline, sin imágenes externas.
@@ -16,9 +16,9 @@
   var FONDO = dato("fondo") || "#0e1210";
   var WHATSAPP = dato("whatsapp").replace(/\D/g, "");
   var CLAVE = "kiko_sesion";
-  var NOMBRE = "Kiko, el agente de Kickoff"; // 06-12-2026 (decisión del dueño): antes «Asistente de KickoffIVA»
+  var NOMBRE = "Kiko, el asistente con IA de Kickoff"; // 06-12-2026: dueño y cumplimiento (antes «el agente de Kickoff» y «Asistente de KickoffIVA»)
   var SALUDO =
-    "Hola, soy Kiko, el agente de Kickoff.\nTe ayudo con tu IVA, el F29, multas o anotaciones del SII, y con nuestros planes. ¿En qué te puedo ayudar?";
+    "Hola, soy Kiko, el asistente con IA de Kickoff.\nTe ayudo con tu IVA, el F29, multas o anotaciones del SII, y con nuestros planes. Detrás está el equipo. ¿En qué te puedo ayudar?";
 
   function guardado(k, v) {
     try {
@@ -137,7 +137,7 @@
   panel.setAttribute("aria-label", "Chat con " + NOMBRE);
   panel.innerHTML =
     '<div class="kiko-cab"><div><span class="kiko-ini" aria-hidden="true">' + RETRATO + '</span>' +
-    '<div><b>Kiko</b><small>El agente de Kickoff · Respuestas automáticas · detrás está el equipo</small></div></div>' +
+    '<div><b>Kiko</b><small>Asistente con IA de Kickoff · Respuestas automáticas · detrás está el equipo</small></div></div>' +
     '<div><button type="button" data-a="nuevo" title="Empezar de nuevo">Nuevo</button><button type="button" data-a="cerrar" aria-label="Cerrar">✕</button></div></div>' +
     '<div class="kiko-msgs" aria-live="polite"></div>' +
     '<form class="kiko-form"><textarea rows="1" placeholder="Escribe tu consulta…" aria-label="Mensaje" maxlength="2000"></textarea><button type="submit">Enviar</button></form>' +
@@ -218,7 +218,7 @@
   saludar();
 
   // Un globo sobrio que invita a escribir, como máximo tres veces (no molesta si el chat ya se abrió)
-  var FRASES = ["Hola, soy Kiko, el agente de Kickoff. ¿Te ayudo?", "¿Tienes una duda de IVA? Escríbenos.", "¿Te llegó algo del SII? Revisamos tu caso.", "Te explicamos tu IVA del mes en simple."];
+  var FRASES = ["Hola, soy Kiko, el asistente con IA de Kickoff. ¿Te ayudo?", "¿Tienes una duda de IVA? Escríbenos.", "¿Te llegó algo del SII? Revisamos tu caso.", "Te explicamos tu IVA del mes en simple."];
   var globo = document.createElement("div");
   globo.className = "kiko-globo";
   globo.setAttribute("aria-hidden", "true");

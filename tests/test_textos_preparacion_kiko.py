@@ -156,7 +156,7 @@ def test_prompt_b13_y_reglas_de_siempre_en_los_dos_estados(monkeypatch, estado):
     p = conocimiento.prompt_sistema()
     assert B13 in p and "pago con tarjeta" not in p and "seguimiento visible" not in p
     # las reglas que vigilan las demás pruebas del prompt se cumplen también sin conexión
-    assert p.startswith("Eres Kiko, el agente de Kickoff") and "Nunca pidas, aceptes ni repitas la clave tributaria" in p
+    assert p.startswith("Eres Kiko, el asistente con IA de Kickoff") and "Nunca pidas, aceptes ni repitas la clave tributaria" in p
     # decisión del dueño 03-12-2026: sin Mandatario Digital en la primera versión (antes: «explícale el Mandatario Digital»)
     assert "la ingresa ella misma en su cuenta de Mi IVA" in p and "Mandatario" not in p
     for monto in conocimiento.PRECIOS.values():

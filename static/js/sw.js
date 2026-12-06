@@ -6,10 +6,11 @@
      (?t=): el enlace del correo no puede quedar copiado en el teléfono. */
 // Al cambiarla, todos los celulares borran su copia vieja. v5: borra lo que la v4 pudo guardar de /firma/confirmar?t=…
 // La página de la petición (/firma) existe y es voluntaria; no va en BASICOS a propósito: firmar necesita conexión.
-const VERSION = 'kio-v5';
+// v6 (06-12-2026): widget de Kiko, el asistente con IA, y el dibujo de Kidzalito con nombre propio (kidzalito-grande.jpg).
+const VERSION = 'kio-v6';
 const BASICOS = ['/', '/curso', '/offline', '/static/css/landing.css', '/static/css/portada.css',
   '/static/js/sitio.js', '/static/js/portada.js', '/static/js/kiko-widget.js', '/static/icons/logo.svg',
-  '/static/img/kiko-grande.jpg', '/static/icons/icono-192.png'];
+  '/static/img/kidzalito-grande.jpg', '/static/icons/icono-192.png'];
 
 // Direcciones que nunca se guardan ni se sirven desde la copia: la página de confirmar la firma y todo lo que lleve ?t=
 const conToken = url => /^\/firma\/confirmar(\/|$)/.test(url.pathname) || url.searchParams.has('t');

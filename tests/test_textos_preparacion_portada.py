@@ -42,7 +42,7 @@ FINE_PREP = ("Por ahora no necesitas ingresar tu clave del SII: dejas tus datos 
 CAMINO3_PREP = ("Mi IVA aún no está disponible", "Mira cómo será.")
 DESTINO_PREP = "/revision-gratis"
 MIVA_PREP = "Mi IVA está en preparación. Hoy no está conectado al SII y no calcula tu IVA. Aún no tenemos fecha de lanzamiento."
-# («Tu IVA listo el día 28» queda solo en el og:image:alt de base.html, que describe la imagen para compartir)
+# (el 06-12-2026 el «día 28» salió también del og:image:alt de base.html y de la imagen para compartir)
 VIEJOS = ("Quiero saber mi IVA", "Conectas tu SII una vez", "Mandatario Digital")
 
 # /revision-gratis mientras la conexión esté en preparación: el mensaje al enviar (revision.js) y el título del paso 2
@@ -51,7 +51,7 @@ B2_MENSAJE = ("✔ Recibimos tu solicitud. Si tomamos tu caso, te enviamos por c
 B2_PASO = "2. Tu clave del SII: hoy no hay dónde ingresarla"
 FAQ_CLAVE_PREP = "No. Hoy no hay dónde ingresarla: la conexión con el SII está en preparación y no tiene fecha."
 
-B14_CHAT = ("Hola, soy Kiko, el agente de Kickoff. Por ahora no puedo responderte aquí. Escríbele al equipo de Kickoff "
+B14_CHAT = ("Hola, soy Kiko, el asistente con IA de Kickoff. Por ahora no puedo responderte aquí. Escríbele al equipo de Kickoff "
             "por WhatsApp: https://wa.me/56990014371")
 B14_AVISO = "Por ahora esto no está disponible. Escríbenos por WhatsApp al +56 9 9001 4371."
 

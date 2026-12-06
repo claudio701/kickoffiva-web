@@ -1,8 +1,8 @@
 """Cambios del 22-11-2026 (decisión del dueño):
 
 1. Kidzalito queda solo como personaje del curso de educación financiera para niños: no aparece en el titular de
-   la portada, no es «cofundador» en ninguna parte y el chat se presenta como «Kiko, el agente de Kickoff»
-   (06-12-2026, decisión del dueño: antes «Asistente de KickoffIVA»).
+   la portada, no es «cofundador» en ninguna parte y el chat se presenta como «Kiko, el asistente con IA de Kickoff»
+   (06-12-2026, dueño y cumplimiento: antes «el agente de Kickoff» y «Asistente de KickoffIVA»).
    (25-11-2026, decisión del dueño: en la portada aparece una vez, en la sección del curso, como «gestor de los
    cursos para niños».)
 2. Encabezado en dos filas (marca grande; menú por institución con «Servicios» desplegable, «El equipo» y «Regístrate»).
@@ -31,7 +31,7 @@ from app.config import RAIZ
 def test_portada_sin_kidzalito_en_el_titular(cliente):
     portada = cliente.get("/").text
     hero = portada.split('<header class="hero')[1].split("</header>")[0]
-    assert "Kidzalito" not in hero and "kiko-grande" not in hero and "hero-kidz" not in hero
+    assert "Kidzalito" not in hero and "kidzalito-grande" not in hero and "hero-kidz" not in hero
     assert "Si yo entiendo el IVA" not in portada and "cofundador" not in portada.lower()
     assert "Y un equipo que te ayuda a estar al día." in hero
     # la sección del curso es una invitación corta, sin multas, F29 ni SII
@@ -41,27 +41,27 @@ def test_portada_sin_kidzalito_en_el_titular(cliente):
         assert fuera not in educa, fuera
     # 25-11-2026 (decisión del dueño): Kidzalito es «el gestor de los cursos para niños» y aparece en esta sección,
     # con su dibujo; en ninguna otra parte de la portada
-    assert "kiko-grande.jpg" in educa and "gestor de los cursos para niños" in educa
-    assert portada.count("kiko-grande") == 1 and "Kidzalito" not in portada.replace(educa, "")
+    assert "kidzalito-grande.jpg" in educa and "gestor de los cursos para niños" in educa
+    assert portada.count("kidzalito-grande") == 1 and "Kidzalito" not in portada.replace(educa, "")
     assert "El sistema calcula. El equipo te acompaña." in portada and "El equipo pelea" not in portada
 
 
 def test_el_chat_no_se_presenta_como_kidzalito(cliente):
     js = cliente.get("/static/js/kiko-widget.js").text
-    assert "Kiko, el agente de Kickoff" in js  # 06-12-2026 (decisión del dueño): antes «Asistente de KickoffIVA»
+    assert "Kiko, el asistente con IA de Kickoff" in js  # 06-12-2026 (decisión del dueño): antes «Asistente de KickoffIVA»
     assert "Kidzalito" not in js and "cofundador" not in js.lower()
     assert "<img" not in js and "AVATAR" not in js  # sin la cara de un niño: el Agente K es un dibujo SVG propio
     portada = cliente.get("/").text
     assert "data-avatar" not in portada and "kiko.png" not in portada
     from kiko import respaldo
-    assert "Kidzalito" not in respaldo.SALUDO and "Kiko, el agente de Kickoff" in respaldo.SALUDO
+    assert "Kidzalito" not in respaldo.SALUDO and "Kiko, el asistente con IA de Kickoff" in respaldo.SALUDO
 
 
 def test_el_prompt_del_asistente_no_es_kidzalito_y_conserva_sus_reglas():
     from kiko import conocimiento
     p = conocimiento.prompt_sistema()
-    assert p.startswith("Eres Kiko, el agente de Kickoff")
-    assert "sigue siendo Kiko, el agente de Kickoff" in p and "sigue siendo Kidzalito" not in p
+    assert p.startswith("Eres Kiko, el asistente con IA de Kickoff")
+    assert "sigue siendo Kiko, el asistente con IA de Kickoff" in p and "sigue siendo Kidzalito" not in p
     assert "No eres Kidzalito ni un niño" in p and "personaje del curso" in p
     assert "regla dura" in p and "Nunca pidas, aceptes ni repitas la clave tributaria" in p
 

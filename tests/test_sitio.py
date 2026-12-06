@@ -409,7 +409,7 @@ def test_la_app_instalada_no_guarda_la_pagina_de_la_peticion(cliente):
     sw = cliente.get("/sw.js").text
     assert sw.encode("utf-8") == (RAIZ / "static" / "js" / "sw.js").read_bytes()
     version = re.search(r"const VERSION = '([^']+)'", sw).group(1)
-    assert version == "kio-v5"  # kio-v3 guardaba /firma al instalar; kio-v4 podía guardar /firma/confirmar?t=…
+    assert version == "kio-v6"  # v6 el 06-12-2026 (widget de Kiko y diseño C); kio-v3 guardaba /firma al instalar; kio-v4 podía guardar /firma/confirmar?t=…
     assert "retirada" not in sw  # la página de la petición existe: ningún comentario dice ya que fue retirada
     basicos = re.findall(r"'([^']+)'", re.search(r"const BASICOS = \[(.*?)\];", sw, re.S).group(1))
     assert len(basicos) >= 9 and "/" in basicos and "/offline" in basicos and not [b for b in basicos if "firma" in b]

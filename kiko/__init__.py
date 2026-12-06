@@ -1,1 +1,1 @@
-"""Kiko, el agente de KickoffIVA para WhatsApp y la web."""
+"""Kiko, el asistente con IA de KickoffIVA para WhatsApp y la web."""
