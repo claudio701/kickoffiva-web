@@ -26,15 +26,26 @@
   --color-bone: #F4F4F0; --color-bone-2: oklch(93% 0.007 107); --color-bone-3: oklch(89% 0.008 107);
   --color-bone-ink: #0A0A0A; --color-bone-ink-2: oklch(32% 0.006 128); --color-bone-muted: oklch(46% 0.01 107); --color-bone-rule: oklch(82% 0.008 107);
 
+  /* diseño C (12-2026): la tarjeta sobre el papel negro */
+  --color-card: #141414; --color-card-rule: #262626; --color-card-note: #1C1F14; --color-card-note-rule: #3A3D34;
+
   --font-display: "Archivo Black", "Arial Black", Impact, sans-serif; --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; --font-outlier: var(--font-body);
   --display-weight: 400;
-  --radius-card: 12px; --radius-inner: 8px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
+  --radius-card: 20px; --radius-inner: 12px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
   --tracking-display: -0.01em;
 }
-/* una franja clara: los mismos nombres, los valores del hueso (la sección del curso lleva su clase exacta «educa» por las pruebas) */
-.claro, #educacion-financiera {
-  --color-paper: var(--color-bone); --color-paper-2: var(--color-bone-2); --color-paper-3: var(--color-bone-3);
-  --color-ink: var(--color-bone-ink); --color-ink-2: var(--color-bone-ink-2); --color-muted: var(--color-bone-muted);
-  --color-rule: var(--color-bone-rule); --color-rule-strong: oklch(62% 0.008 128);
-  --color-focus: oklch(55% 0.17 128);
+/* diseño C (12-2026): las franjas que eran hueso quedan en el mismo negro; el ritmo lo dan las tarjetas.
+   Las clases «claro», «radar claro» y «educa» se conservan en el HTML por las pruebas del proyecto. */
+.claro {
+  --color-paper: #0A0A0A; --color-paper-2: oklch(18% 0.005 128); --color-paper-3: oklch(23% 0.006 128);
+  --color-ink: #F4F4F0; --color-ink-2: oklch(82% 0.008 107); --color-muted: oklch(70% 0.01 107);
+  --color-rule: oklch(30% 0.006 128); --color-rule-strong: oklch(52% 0.008 128);
+  --color-focus: oklch(90% 0.2 128);
+}
+/* la sección del curso (Kidzalito) es la única franja de color: lima pleno, tinta encima */
+#educacion-financiera {
+  --color-paper: var(--color-accent); --color-paper-2: var(--color-accent-2); --color-paper-3: var(--color-accent-2);
+  --color-ink: var(--color-accent-ink); --color-ink-2: var(--color-accent-ink-2); --color-muted: var(--color-accent-ink-2);
+  --color-rule: oklch(45% 0.1 128); --color-rule-strong: var(--color-accent-ink);
+  --color-focus: oklch(20% 0.05 128);
 }

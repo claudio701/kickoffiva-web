@@ -2,7 +2,7 @@
  * Widget de chat del Asistente de KickoffIVA para kickoffiva.cl.
  * Uso: <script src="https://TU-SERVIDOR/static/kiko-widget.js" data-api="https://TU-SERVIDOR" defer></script>
  * Opcionales: data-color (acento) y data-fondo (fondo del panel).
- * Sin foto ni personaje: el asistente se muestra con las iniciales «KI» dibujadas con CSS.
+ * Sin foto: el asistente se muestra con un dibujo vectorial propio (el Agente K), inline, sin imágenes externas.
  * (Los nombres internos kiko-* y KIDZALITO_CFG se conservan para no romper la vista previa ni el CSS del sitio.)
  */
 (function () {
@@ -36,6 +36,23 @@
   var sesion = guardado(CLAVE) || nuevaSesion();
   guardado(CLAVE, sesion);
 
+  // El Agente K (12-2026): terno, lentes con reflejo y audífono, dibujado en SVG propio; liviano y sin derechos de terceros
+  var RETRATO =
+    '<svg viewBox="18 14 84 84" aria-hidden="true" focusable="false">' +
+    '<path d="M22 112 Q24 86 42 82 L78 82 Q96 86 98 112 Z" fill="#1A1A1A"></path>' +
+    '<path d="M52 82 L60 94 L68 82 Z" fill="#F4F4F0"></path>' +
+    '<path d="M57 94 L60 90 L63 94 L61 106 L59 106 Z" fill="' + ACENTO + '"></path>' +
+    '<ellipse cx="60" cy="48" rx="25" ry="27" fill="#F4F4F0"></ellipse>' +
+    '<path d="M35 42 Q36 20 60 20 Q84 20 85 42 Q74 36 60 36 Q46 36 35 42 Z" fill="#0A0A0A"></path>' +
+    '<rect x="38" y="44" width="19" height="13" rx="6" fill="#0A0A0A"></rect>' +
+    '<rect x="63" y="44" width="19" height="13" rx="6" fill="#0A0A0A"></rect>' +
+    '<rect x="56" y="48" width="8" height="3" rx="1.5" fill="#0A0A0A"></rect>' +
+    '<path d="M41 47 L52 52" stroke="' + ACENTO + '" stroke-width="2" stroke-linecap="round"></path>' +
+    '<path d="M66 47 L77 52" stroke="' + ACENTO + '" stroke-width="2" stroke-linecap="round"></path>' +
+    '<path d="M52 66 Q60 72 68 66" stroke="#0A0A0A" stroke-width="2.6" fill="none" stroke-linecap="round"></path>' +
+    '<circle cx="86" cy="56" r="4" fill="' + ACENTO + '"></circle>' +
+    '</svg>';
+
   var css =
     ".kiko-btn{position:fixed;right:20px;bottom:20px;z-index:2147483000;height:56px;padding:0 20px 0 16px;border-radius:28px;border:0;cursor:pointer;background:" + ACENTO + ";color:#0b0d0c;font:600 15px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.25);display:flex;align-items:center;gap:8px}" +
     ".kiko-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}" +
@@ -57,12 +74,13 @@
     ".kiko-form button{border:0;border-radius:12px;padding:0 16px;background:" + ACENTO + ";color:#0b0d0c;font-weight:600;cursor:pointer}" +
     ".kiko-form button:disabled{opacity:.5;cursor:default}" +
     ".kiko-pie{font-size:16px;line-height:1.35;opacity:1;color:#fff;text-align:center;padding:0 12px 12px}" +
-    /* iniciales «KI» en un círculo: reemplazan la foto (no dependen de ninguna imagen) */
-    ".kiko-ini{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:40px;height:40px;border-radius:50%;background:#0b0d0c;color:" + ACENTO + ";font:800 15px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;letter-spacing:.02em;border:2px solid " + ACENTO + ";box-sizing:border-box}" +
+    /* el Agente K en un círculo: un dibujo SVG propio reemplaza la foto (no depende de ninguna imagen) */
+    ".kiko-ini{display:inline-flex;align-items:flex-end;justify-content:center;overflow:hidden;flex-shrink:0;width:40px;height:40px;border-radius:50%;background:#0b0d0c;border:2px solid " + ACENTO + ";box-sizing:border-box}" +
+    ".kiko-ini svg{display:block;width:88%;height:88%}" +
     ".kiko-btn .kiko-ini{margin-left:-8px;border-color:#0b0d0c}" +
     ".kiko-cab>div:first-child{display:flex;align-items:center;gap:10px}" +
     ".kiko-fila{display:flex;gap:8px;align-items:flex-end;align-self:flex-start;max-width:92%}" +
-    ".kiko-fila .kiko-ini{width:28px;height:28px;font-size:11px;border-width:1px}" +
+    ".kiko-fila .kiko-ini{width:28px;height:28px;border-width:1px}" +
     ".kiko-fila .kiko-m{max-width:none}" +
     ".kiko-pre{white-space:pre}" +
     ".kiko-fb{align-self:flex-start;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:-4px}" +
@@ -85,7 +103,7 @@
     ".kiko-m,.kiko-fila{animation:kiko-entra .25s ease-out}" +
     "@media (prefers-reduced-motion:reduce){.kiko-btn,.kiko-globo,.kiko-puntos i,.kiko-m,.kiko-fila{animation:none!important}.kiko-globo.visible{opacity:1}}" +
     "@media (max-width:560px){.kiko-pre{display:none}.kiko-globo{display:none!important}.kiko-btn{height:52px;padding:0 16px 0 10px;font-size:14px}" +
-    // en el teléfono solo el círculo con «KI»: así no tapa campos ni mensajes de error
+    // en el teléfono solo el círculo con el Agente K: así no tapa campos ni mensajes de error
     ".kiko-btn:has(.kiko-ini){width:52px;height:52px;padding:0;justify-content:center;border-radius:50%}.kiko-btn:has(.kiko-ini) .kiko-txt{display:none}.kiko-btn .kiko-ini{margin-left:0;width:44px;height:44px}.kiko-btn.escondido{display:none}}" +
     "@media (max-width:480px){.kiko-panel{right:8px;left:8px;width:auto;bottom:80px;height:calc(100vh - 100px)}.kiko-btn{right:12px;bottom:12px}}";
 
@@ -96,14 +114,14 @@
   var boton = document.createElement("button");
   boton.className = "kiko-btn";
   boton.setAttribute("aria-label", "Abrir el chat con el " + NOMBRE);
-  function iniciales() {
+  function retrato() {
     var s = document.createElement("span");
     s.className = "kiko-ini";
     s.setAttribute("aria-hidden", "true");
-    s.textContent = "KI";
+    s.innerHTML = RETRATO;
     return s;
   }
-  boton.appendChild(iniciales());
+  boton.appendChild(retrato());
   var texto = document.createElement("span");
   texto.className = "kiko-txt";
   var pre = document.createElement("span");
@@ -118,7 +136,7 @@
   panel.setAttribute("role", "dialog");
   panel.setAttribute("aria-label", "Chat con el " + NOMBRE);
   panel.innerHTML =
-    '<div class="kiko-cab"><div><span class="kiko-ini" aria-hidden="true">KI</span>' +
+    '<div class="kiko-cab"><div><span class="kiko-ini" aria-hidden="true">' + RETRATO + '</span>' +
     '<div><b>' + NOMBRE + '</b><small>Respuestas automáticas · detrás está el equipo de Kickoff</small></div></div>' +
     '<div><button type="button" data-a="nuevo" title="Empezar de nuevo">Nuevo</button><button type="button" data-a="cerrar" aria-label="Cerrar">✕</button></div></div>' +
     '<div class="kiko-msgs" aria-live="polite"></div>' +
@@ -150,7 +168,7 @@
     if (quien !== "u") {
       var fila = document.createElement("div");
       fila.className = "kiko-fila";
-      fila.appendChild(iniciales());
+      fila.appendChild(retrato());
       fila.appendChild(d);
       msgs.appendChild(fila);
     } else {
