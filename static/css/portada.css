@@ -324,6 +324,10 @@
 #contenido .trust-row li::before { content: none; }
 
 /* ---------- celular y pantallas medianas: todo en una columna, en orden de lectura ---------- */
+/* tableta horizontal (hasta 1280px): la columna del monto del plan es angosta y el botón largo parte su texto */
+@media (max-width: 80rem) {
+  #contenido .pt-plan .btn { white-space: normal; text-align: center; line-height: 1.2; }
+}
 @media (max-width: 60rem) {
   .kp-caminos { grid-template-columns: 1fr; }
   .kp-caminos .camino { min-height: 0; }
