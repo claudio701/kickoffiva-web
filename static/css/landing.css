@@ -1138,11 +1138,11 @@ html{scroll-padding-top:84px}
    «.miva .sii-opcion .sms-…» para ganarle por especificidad a «.sii-opcion p» y a «.miva .sii-opcion p», que le
    quitan el margen y le cambian el tamaño y el color a los párrafos de la tarjeta. */
 .miva .sii-opcion .sms-paso { margin: 16px 0 0; }
-.miva .sii-opcion .sms-dato { font-size: 1.08rem; line-height: 1.5; color: #2A2A27; margin: 0 0 8px; }
-.miva .sii-opcion .sms-dato b { color: #111111; }
+.miva .sii-opcion .sms-dato { font-size: 1.08rem; line-height: 1.5; color: #D6D6CF; margin: 0 0 8px; }
+.miva .sii-opcion .sms-dato b { color: #F4F4F0; }
 .miva .sii-opcion .sms-prep b { box-shadow: inset 0 -.3em 0 var(--marca); }
-.miva .sii-opcion .sms-listo { font: 800 1.12rem/1.4 var(--sans); color: #1A7F37; margin: 0 0 4px; }
-.miva .sii-opcion .sms-nota { font-size: 1rem; line-height: 1.45; color: #5A5A55; margin: 12px 0 0; }
+.miva .sii-opcion .sms-listo { font: 800 1.12rem/1.4 var(--sans); color: #7BD96A; margin: 0 0 4px; }
+.miva .sii-opcion .sms-nota { font-size: 1rem; line-height: 1.45; color: #A0A099; margin: 12px 0 0; }
 .miva .sii-opcion .sms-enlaces { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 12px 0 0; }
 .miva .sii-opcion .sms-enlaces:empty { display: none; }
 .miva .sii-opcion .sms-enlaces a.link { display: inline-flex; align-items: center; }
