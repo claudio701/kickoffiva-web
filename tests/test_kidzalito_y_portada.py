@@ -94,13 +94,10 @@ def test_encabezado_marca_menu_por_institucion_y_botones(cliente):
     # en el celular, el mismo grupo como acordeón (decisión del dueño 03-12-2026: antes eran 4)
     movil = nav.split('id="menu-movil"')[1]
     assert movil.count('<details class="menu-grupo">') == 1
-    # la petición «No más abusos» es voluntaria (24-11-2026): un enlace de texto al final de «Servicios» y otro al
-    # final del menú del celular; no va entre los botones ni como entrada de primer nivel (más en tests/test_sitio.py)
-    peticion = '<a href="/firma">Petición «No más abusos»</a>'
-    assert nav.count(peticion) == 2 == nav.count("/firma") == nav.count("No más abusos")
-    # decisión del dueño 03-12-2026: fuera de la primera versión. Antes se partía por «Sueldos y remuneraciones» (ya no está)
-    assert peticion in lista.split("Multas y anotaciones")[1] and peticion in movil.split('<a href="/mi-iva">Ingresar</a>')[1]
-    assert "/firma" not in nav.split('class="nav-acciones"')[1].split('id="menu-movil"')[0]
+    # 06-12-2026 (decisión del dueño): la petición «No más abusos» salió del menú y del sitio; se difunde por
+    # correo y /firma sigue viva para quien reciba el enlace (más en tests/test_sitio.py)
+    assert "/firma" not in nav and "No más abusos" not in nav
+    assert '<a href="/mi-iva">Ingresar</a>' in movil
 
 
 def test_cada_enlace_del_menu_responde(cliente):
@@ -108,8 +105,8 @@ def test_cada_enlace_del_menu_responde(cliente):
     nav = portada.split('<nav aria-label="Principal">')[1].split("</nav>")[0]
     enlaces = set(re.findall(r'<a [^>]*href="(/[^"]*)"', nav))
     # decisión del dueño 03-12-2026: fuera de la primera versión. Antes eran >= 10 (con los 3 enlaces de prescripción y
-    # el de sueldos); sin ellos el menú tiene 9 destinos distintos
-    assert len(enlaces) >= 9
+    # el de sueldos); el 06-12-2026 salió también la petición: quedan 8 destinos distintos
+    assert len(enlaces) >= 8
     for href in enlaces:
         ruta = href.split("#")[0] or "/"
         assert cliente.get(ruta).status_code == 200, href

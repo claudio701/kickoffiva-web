@@ -21,8 +21,9 @@ from app.rutas import firmas as rf
 RAIZ = Path(__file__).resolve().parent.parent
 SERVICIOS = ["/servicios/rebaja-multas/", "/servicios/levantamiento-anotaciones/", "/servicios/regularizacion-f29/",
              "/servicios/convenio-tesoreria/"]
-# La petición «No más abusos» volvió el 24-11-2026 como algo voluntario (estuvo cerrada desde el 21-11): su página es
-# una más del sitio. La de confirmar (/firma/confirmar) no va en el mapa: se llega solo por el enlace del correo.
+# La petición «No más abusos» volvió el 24-11-2026 como algo voluntario (estuvo cerrada desde el 21-11): su página
+# sigue viva y en el mapa, pero desde el 06-12-2026 (decisión del dueño) ninguna página la enlaza: se difunde por
+# correo. La de confirmar (/firma/confirmar) no va en el mapa: se llega solo por el enlace del correo.
 PAGINAS = ["/", "/firma", "/curso", "/mi-iva", "/revision-gratis", "/privacidad/", "/terminos/", *SERVICIOS]
 
 
@@ -54,7 +55,7 @@ def test_sin_frases_politicas(cliente):
 
 def test_portada_sin_campana_y_textos_corregidos(cliente):
     """El bloque de la campaña de firmas salió de la portada el 21-11-2026 y no vuelve: la petición es voluntaria y
-    tiene su propia página. En la portada queda solo el enlace del menú y el del pie (plantilla base)."""
+    tiene su propia página. Desde el 06-12-2026 tampoco el menú ni el pie la enlazan: se difunde por correo."""
     html = cliente.get("/").text
     assert 'id="campana"' not in html and "Una pyme sola no se escucha" not in html
     assert 'href="/firma' not in _contenido(html) and "No más abusos" not in _contenido(html)
@@ -68,7 +69,7 @@ def test_portada_sin_campana_y_textos_corregidos(cliente):
 def test_el_titular_de_la_portada_no_enlaza_ni_nombra_la_peticion(cliente):
     """Decisión del dueño (24-11-2026): firmar es voluntario. La petición no va en el titular de la portada, ni en
     ninguna otra parte de su contenido, ni en lo que la portada muestra al compartirla; tampoco en el contenido de
-    las demás páginas (no es condición de nada). Solo el menú y el pie la enlazan."""
+    las demás páginas (no es condición de nada). Desde el 06-12-2026 tampoco la enlazan el menú ni el pie."""
     html = cliente.get("/").text
     peticion = re.compile(r"/firma|no m[aá]s abusos|petici[oó]n|\bfirm(?:a|as|ar|aron|antes|é|ó)\b|adher", re.I)
     titular = _entre(html, '<header class="hero hero-portada">', "</header>")
@@ -148,7 +149,6 @@ def test_rut():
 
 PENDIENTE = {"ok": True, "pendiente": True,
              "mensaje": "Te enviamos un correo para confirmar tu firma. Revisa tu bandeja (y spam)."}
-ENLACE_PETICION = '<a href="/firma">Petición «No más abusos»</a>'
 IP_PRUEBA = "203.0.113.24"  # dirección reservada para ejemplos (RFC 5737)
 
 
@@ -368,10 +368,10 @@ def test_la_politica_de_privacidad_dice_que_se_guarda_al_firmar_y_que_se_puede_p
     assert not re.search(r"\d[\d.]*\s+firmas", html)  # tampoco aquí se dice cuántas van
 
 
-def test_a_la_peticion_se_llega_solo_por_el_menu_y_el_pie(cliente):
-    """Voluntaria y discreta (decisión del dueño, 24-11-2026): un enlace de texto al final del menú (escritorio y
-    celular) y otro en el pie, en todas las páginas; ningún botón y nada en el contenido de las páginas ni en los
-    guiones. El mapa del sitio la trae; robots.txt deja fuera la página de confirmar."""
+def test_a_la_peticion_no_se_llega_desde_el_sitio(cliente):
+    """06-12-2026 (decisión del dueño, reemplaza la del 24-11): la petición se difunde por correo, no desde el
+    sitio. Ninguna página la enlaza (ni el menú ni el pie); /firma sigue viva y en el mapa para quien reciba el
+    enlace; robots.txt deja fuera la página de confirmar."""
     from app.rutas import paginas
 
     robots = cliente.get("/robots.txt").text
@@ -380,33 +380,18 @@ def test_a_la_peticion_se_llega_solo_por_el_menu_y_el_pie(cliente):
     mapa = cliente.get("/sitemap.xml").text
     assert sorted(re.findall(r"<loc>http://testserver([^<]*)</loc>", mapa)) == sorted(PAGINAS)
     assert paginas.VERSION == "2026-11-24" and mapa.count("<lastmod>2026-11-24</lastmod>") == len(PAGINAS)
-    enlace = re.compile(r"""(href|action|src)=["'](https?://[^"'/]+)?/firma""")
+    enlace = re.compile(r"""(href|action|src)=["\'](https?://[^"\'/]+)?/firma""")
     for ruta in [*PAGINAS, "/firma/confirmar", "/offline", "/abogado", "/casos", "/no-existe"]:
         html = cliente.get(ruta).text
-        nav, pie = _entre(html, '<nav aria-label="Principal">', "</nav>"), _entre(html, "<footer>", "</footer>")
-        # fuera del menú y del pie, nada lleva a /firma (ni en la propia página de la petición: ahí son anclas)
-        assert not enlace.search(html.split("</head>")[1].replace(nav, "").replace(pie, "")), ruta
-        # siempre el mismo enlace de texto, sin clase de botón: dos en el menú (escritorio y celular) y uno en el pie
-        assert re.findall(r'<a [^>]*href="/firma[^"]*"[^>]*>.*?</a>', html, re.S) == [ENLACE_PETICION] * 3, ruta
-        assert nav.count(ENLACE_PETICION) == 2 and pie.count(ENLACE_PETICION) == 1, ruta
-    # en el menú va al final: después de los servicios (escritorio) y después de «Ingresar» (celular); no está
-    # entre los botones del encabezado ni es una entrada de primer nivel
-    nav = _entre(cliente.get("/").text, '<nav aria-label="Principal">', "</nav>")
-    desplegable = _entre(nav, 'id="menu-servicios"', '<li><a href="/#precios">')
-    # decisión del dueño 03-12-2026: fuera de la primera versión. Antes el penúltimo enlace era
-    # '<a href="/mi-iva#remuneraciones">Sueldos y remuneraciones</a>'; ahora el desplegable termina en el grupo SII
-    assert re.findall(r"<a [^>]*>.*?</a>", desplegable, re.S)[-2:] == [
-        '<a href="/#diagnostico">Multas y anotaciones</a>', ENLACE_PETICION]
-    assert re.findall(r"<a [^>]*>.*?</a>", nav.split('id="menu-movil"')[1], re.S)[-2:] == [
-        '<a href="/mi-iva">Ingresar</a>', ENLACE_PETICION]
-    assert "/firma" not in _entre(nav, 'class="nav-acciones"', 'id="menu-movil"')
-    assert "/firma" not in _entre(nav, '<li><a href="/#precios">', 'class="nav-acciones"')
-    # en las plantillas, el enlace existe solo en la base (menú y pie)
+        # nada lleva a /firma desde ninguna página (en la propia página de la petición son anclas)
+        assert not enlace.search(html.split("</head>")[1]), ruta
+        assert "No más abusos" not in _entre(html, '<nav aria-label="Principal">', "</nav>"), ruta
+        assert "No más abusos" not in _entre(html, "<footer>", "</footer>"), ruta
+    # en las plantillas, ninguna enlaza la petición
     plantillas = list((RAIZ / "templates").rglob("*.html"))
     assert len(plantillas) >= 16
     for plantilla in plantillas:
-        veces = len(enlace.findall(plantilla.read_text(encoding="utf-8")))
-        assert veces == (3 if plantilla.name == "base.html" else 0), plantilla.name
+        assert not enlace.findall(plantilla.read_text(encoding="utf-8")), plantilla.name
     guiones = sorted((RAIZ / "static" / "js").glob("*.js"))
     assert len(guiones) >= 9
     for guion in guiones:
