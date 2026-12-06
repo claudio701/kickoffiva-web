@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% block titulo %}No más abusos: firma la petición de las pymes al SII | KickoffIVA{% endblock %}
+{% block descripcion %}Una pyme sola no se escucha. Juntas, sí. Firma la petición «No más abusos» y llevaremos la voz de las pymes al SII, al Ministerio de Hacienda y al Congreso.{% endblock %}
+{% block canonica %}{{ sitio }}/firma{% endblock %}
+{% block og_titulo %}Una pyme sola no se escucha. Firma: No más abusos.{% endblock %}
+{% block contenido %}
+<header class="hero hero-firma">
+  <div class="wrap hero-grid" style="align-items:center">
+    <div>
+      <p class="eyebrow">Petición ciudadana · Constitución, art. 19 N° 14</p>
+      <h1 style="margin-top:16px">Una pyme sola no se escucha. <em>Juntas, sí.</em></h1>
+      <p class="lead"><b style="color:#F4F4F0">Danos tu firma para frenar los abusos que vive el contribuyente común.</b> Con tu firma, Kickoff presenta esta petición ante el SII, el Ministerio de Hacienda y el Congreso, en nombre de todos los que firmaron.</p>
+      <p class="defensa defensa-oscura">¿No tienes plata y el servicio se pasó contigo? Ya tienes quien te defienda: cada mes tomamos 5 casos gratis de personas sin recursos. <a class="caso-gratis" href="https://wa.me/56990014371?text=Hola%2C%20quiero%20postular%20a%20uno%20de%20los%205%20casos%20gratis%20del%20mes." rel="noopener" target="_blank">Postula por WhatsApp</a></p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#firma-form">Firmar ahora →</a>
+        <a class="btn btn-ghost" href="#peticion">Lo que pedimos</a>
+      </div>
+      <div class="trust-row"><span>Firmar es gratis</span><span>Tus datos se guardan cifrados</span><span>Tu correo nunca se publica</span></div>
+    </div>
+    <aside class="counter-card" aria-label="Meta de la campaña">
+      <p class="eyebrow">Campaña Los 50.000</p>
+      <p class="cc-meta">50.000 firmas para que el contribuyente deje de pelear solo.</p>
+      <a class="firma-tambien" href="#firma-form">Firma tú también →</a>
+    </aside>
+  </div>
+</header>
+
+<section class="pueblo">
+  <div class="wrap">
+    <p class="eyebrow">Por qué existe esta petición</p>
+    <h2 style="margin-top:14px;max-width:22ch">Formalizarse no debería sentirse como un castigo.</h2>
+    <div class="pueblo-grid">
+      <div>
+        <p class="lead">Miles de chilenos de clase media no se formalizan porque sienten que, apenas lo hacen, empiezan las multas, las anotaciones y los bloqueos. Y quienes sí se formalizaron muchas veces pagan de más, por no saber cómo defenderse.</p>
+        <p class="lead" style="margin-top:16px">La Constitución es la misma para todos. No hay un contribuyente de primera y otro de segunda. Cuando una actuación del SII pasa a llevar tus derechos, alguien tiene que dar la cara por ti.</p>
+      </div>
+      <div class="const">
+        <figure><blockquote>“En Chile no hay persona ni grupo privilegiados.”</blockquote><figcaption>Constitución, art. 19 N° 2</figcaption></figure>
+        <figure><blockquote>“Ni la ley ni autoridad alguna podrán establecer diferencias arbitrarias.”</blockquote><figcaption>Constitución, art. 19 N° 2</figcaption></figure>
+        <figure><blockquote>“Toda persona tiene derecho a defensa jurídica en la forma que la ley señale.”</blockquote><figcaption>Constitución, art. 19 N° 3</figcaption></figure>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>1.207.333</b><span>empresas activas en Chile en 2025</span></div>
+      <div class="stat"><b>91,8%</b><span>son micro o pequeñas: 865.324 micro y 242.832 pequeñas</span></div>
+      <div class="stat"><b>12,2%</b><span>de las ventas del país las hacen todas las micro, pequeñas y medianas juntas</span></div>
+    </div>
+    <p class="src">Fuentes: INE, Registro Estadístico de Unidades Económicas 2025; SII, Operación Renta 2025 (año comercial 2024), según Diario Financiero.</p>
+  </div>
+</section>
+
+<section id="formulario" class="firma-sec">
+  <div class="wrap firma-grid">
+    <div id="peticion">
+      <p class="eyebrow">Petición «No más abusos»</p>
+      <h2 style="margin-top:14px">No más abusos.<br>Firma y hablamos por ti.</h2>
+      <p class="gratis">Firmar y recibir orientación es gratis. Siempre.</p>
+      <h3 style="margin:30px 0 14px;color:#F5F0E6">Lo que pedimos</h3>
+      <ol class="peticion">
+        <li>Que en cada actuación se presuma la buena fe del contribuyente, como ordena la ley <small>(C. Tributario, art. 8º bis N° 19)</small>.</li>
+        <li>Que toda anotación, multa o bloqueo diga por qué se aplicó, cómo se levanta y en qué plazo <small>(art. 8º bis N° 4)</small>.</li>
+        <li>Que no se paralice el trabajo de una pyme sin avisarle antes las razones <small>(art. 8º bis N° 14)</small>.</li>
+        <li>Que quien recién se formaliza reciba primero orientación y no una multa por su primer error.</li>
+        <li>Igual trato para todos: sin contribuyentes de primera ni de segunda <small>(Constitución, art. 19 N° 2 y N° 20)</small>.</li>
+        <li><b>Que quien venda menos de $120 millones al año no pague impuestos mientras se consolida</b>, o pague un impuesto único y bajo. Un emprendedor que crece hoy es el que paga mañana <small>(requiere ley: Constitución, art. 65)</small>.</li>
+      </ol>
+    </div>
+    <form class="firma-form" id="firma-form" method="post" action="/api/firmas" novalidate>
+      <div id="firma-campos">
+        <p class="eyebrow">Firma la petición</p>
+        <div class="f"><label for="f-nombre">Nombre completo</label><input id="f-nombre" name="nombre" autocomplete="name" required minlength="5" maxlength="120"><small class="err"></small></div>
+        <div class="f"><label for="f-rut">RUT</label><input id="f-rut" name="rut" inputmode="text" placeholder="12.345.678-5" required maxlength="12" autocomplete="off"><small class="err"></small></div>
+        <div class="f"><label for="f-region">Región</label>
+          <select id="f-region" name="region" required>
+            <option value="">Elige tu región</option>
+            {% for r in regiones %}<option>{{ r }}</option>{% endfor %}
+          </select><small class="err"></small></div>
+        <div class="f"><label for="f-email">Correo</label><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="160"><small class="err"></small></div>
+        <input type="text" name="comentario" tabindex="-1" autocomplete="off" aria-hidden="true" data-1p-ignore data-lpignore="true" data-bwignore data-form-type="other" class="hp">
+        <label class="chk"><input type="checkbox" name="adhesion" required><span>{{ textos.adhesion_peticion }}</span></label>
+        <label class="chk"><input type="checkbox" name="privacidad" required><span>{{ privacidad_partes[0] }}<a href="/privacidad/" target="_blank">política de privacidad</a>{{ privacidad_partes[1] }}</span></label>
+        <label class="chk chk-destacada"><input type="checkbox" name="revisar_caso"><span><em class="recomendado">Recomendado · opcional</em> {{ textos.revisar_caso }} <b>Si no tienes recursos, postulas a uno de los 5 casos gratis del mes.</b> <a class="caso-gratis" href="https://wa.me/56990014371?text=Hola%2C%20quiero%20postular%20a%20uno%20de%20los%205%20casos%20gratis%20del%20mes." rel="noopener" target="_blank">Postula por WhatsApp</a></span></label>
+        <label class="chk"><input type="checkbox" name="noticias"><span>{{ textos.noticias }}</span></label>
+        <small class="err" id="err-chk" role="alert"></small>
+        <button class="btn btn-primary" type="submit" style="width:100%;justify-content:center;margin-top:10px">Firmar la petición</button>
+        <p class="fine">Te enviaremos un correo para confirmar: la firma cuenta solo cuando la confirmas. Firmar no es un poder; si quieres que te representemos en un trámite, firmamos aparte un mandato por escrito (C. Tributario, art. 9).</p>
+      </div>
+      <div id="firma-ok" hidden>
+        <p class="eyebrow" id="ok-eyebrow">Revisa tu correo</p>
+        <h3 style="margin:12px 0;font-size:1.7rem" id="ok-titulo">Te falta un paso.</h3>
+        <p style="color:var(--ink-2)" id="ok-texto">Te enviamos un correo para confirmar tu firma (revisa también spam). Mientras tanto, ayúdanos a llegar a 50.000:</p>
+        <a class="btn btn-primary" id="share-wa" href="https://wa.me/?text={{ compartir | urlencode }}" rel="noopener" style="width:100%;justify-content:center;margin-top:16px">Compartir por WhatsApp</a>
+        <p class="fine" id="ok-ayuda" hidden>¿No te llegó en 10 minutos? <a href="https://wa.me/{{ wa_humano }}?text={{ 'Hola, firmé la petición y no me llegó el correo de confirmación.' | urlencode }}" rel="noopener" target="_blank">Escríbenos por WhatsApp</a> y te ayudamos.</p>
+        <div class="invita-revision">
+          <b>¿Y tu situación con el SII?</b>
+          <p>Te la revisamos gratis, firmes o no. Con el Mandatario Digital lo vemos directo en el SII, sin tu clave.</p>
+          <a class="btn btn-ghost" href="/revision-gratis?origen=firma" style="width:100%;justify-content:center">Quiero mi revisión gratis →</a>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section id="derechos">
+  <div class="wrap manifesto">
+    <div>
+      <p class="eyebrow">Manifiesto</p>
+      <h2 style="margin:14px 0 24px">La ley ya está de tu lado. Nadie te lo había dicho.</h2>
+      <blockquote>El problema no es pagar impuestos. Es pagar multas que no correspondían, perder semanas en un trámite que debió durar días, y enfrentar sola o solo a una institución que sí tiene abogados.</blockquote>
+      <p class="lead" style="margin-top:22px">El artículo 8º bis del Código Tributario reconoce derechos concretos de los contribuyentes, y la Constitución asegura la igual repartición de los tributos. Esta petición pide que se cumplan.</p>
+    </div>
+    <div class="rights">
+      <div class="right"><b>Que se presuma tu buena fe</b><p>El SII debe partir de la base de que actúas de buena fe.</p><small>Código Tributario, art. 8º bis N° 19</small></div>
+      <div class="right"><b>Que te digan por qué</b><p>Toda actuación del SII debe ser fundada: hechos, derecho y razonamiento, con plazo para concluir.</p><small>Art. 8º bis N° 4 letra a)</small></div>
+      <div class="right"><b>Tus devoluciones, completas y a tiempo</b><p>Las devoluciones a que tienes derecho, completas, oportunas y reajustadas.</p><small>Art. 8º bis N° 3</small></div>
+      <div class="right"><b>Que no te paren el negocio</b><p>Las actuaciones del SII no deben afectar tu actividad salvo los casos legales, y deben avisarte las razones antes.</p><small>Art. 8º bis N° 14</small></div>
+      <div class="right"><b>Defenderte con plazos y pruebas</b><p>Reclamar, alegar y presentar antecedentes que deben ser considerados.</p><small>Art. 8º bis N° 11</small></div>
+      <div class="right"><b>Igualdad ante los tributos</b><p>Los tributos se reparten en forma igual, en proporción a las rentas o como fije la ley.</p><small>Constitución, art. 19 N° 20</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Vamos a ser 50.000 contribuyentes que dejaron de pelear solos.</h2>
+    <p>KickoffIVA es una empresa privada (Consultora Kickoff). No somos el SII ni la Defensoría del Contribuyente (DEDECON), que es un servicio público y gratuito al que también puedes acudir.</p>
+    <div class="hero-ctas" style="justify-content:center">
+      <a class="btn btn-primary" href="#firma-form">Firmar la petición</a>
+      <a class="btn btn-ghost" href="/revision-gratis">Revisión tributaria gratis</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="/static/js/validar.js?v={{ version }}" defer></script>{% endblock %}

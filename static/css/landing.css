@@ -1,0 +1,1164 @@
+/* Marca de choque: negro + verde lima eléctrico (elegido 08-11-2026). Siempre oscura, a propósito. */
+:root{
+  color-scheme:dark;
+  --paper:#0A0A0A; --paper-2:#141414; --ink:#F4F4F0; --ink-2:#B4B4AC;
+  --forest:#000000; --forest-2:#A8FF1A; --arrow:#A8FF1A; --lime:#A8FF1A;
+  --line:#2C2C2C; --white:#151515; --ok:#3DDC84; --black:#000;
+  --r:12px; --max:1120px;
+  --display:"Archivo Black","Arial Black",Impact,sans-serif; --sans:"Inter",system-ui,-apple-system,Segoe UI,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 16px}
+h1,h2,h3{font-family:var(--display);line-height:1.02;letter-spacing:-.01em;margin:0;font-weight:400}
+h1{font-size:clamp(2.4rem,6.6vw,4.9rem);text-transform:uppercase}
+h2{font-size:clamp(1.8rem,4.2vw,3rem);text-transform:uppercase}
+h3{font-size:1.2rem}
+p{margin:0}
+.eyebrow{font:700 .78rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--arrow)}
+.lead{font-size:1.15rem;color:var(--ink-2);max-width:62ch}
+section{padding:88px 0}
+.btn{display:inline-flex;align-items:center;gap:.5rem;border-radius:999px;padding:.95rem 1.4rem;font:700 1rem/1 var(--sans);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--arrow);outline-offset:3px}
+.btn-primary{background:var(--arrow);color:#000}
+.btn-ghost{border-color:currentColor;background:transparent;color:inherit}
+.pending{background:#FF3D7F;color:#fff;border-radius:6px;padding:.05rem .4rem;font:600 .8em/1.4 var(--sans);white-space:nowrap}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{font:400 1.2rem/1 var(--display);text-decoration:none;display:flex;align-items:center;gap:.45rem}
+.logo svg{width:26px;height:26px}
+.logo>span{display:flex;flex-direction:column;gap:3px}
+.by{font:600 .62rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--arrow)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
+@media (max-width:760px){.stats{grid-template-columns:1fr}}
+.stat{border-top:3px solid var(--arrow);padding-top:14px}
+.stat b{display:block;font:400 clamp(2rem,4.5vw,2.8rem)/1 var(--display);color:var(--forest-2)}
+.stat span{font-size:.92rem;color:var(--ink-2)}
+.nav-links{display:flex;gap:22px;font-size:.92rem}
+.nav-links a{text-decoration:none;color:var(--ink-2)}
+.nav-links a:hover{color:var(--ink)}
+@media (max-width:860px){.nav-links{display:none}}
+nav .btn{padding:.65rem 1rem;font-size:.9rem}
+
+/* hero */
+.hero{background:#000;color:#F4F4F0;padding:72px 0 0;overflow:hidden;border-bottom:8px solid var(--arrow)}
+.hero-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:48px;align-items:end}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}}
+.hero h1 em{font-style:normal;color:var(--lime)}
+.hero .lead{color:#CFE0D6;margin:22px 0 30px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hero-ctas .btn-ghost{color:#F5F0E6}
+.trust-row{display:flex;flex-wrap:wrap;gap:18px;margin:26px 0 56px;font-size:.88rem;color:#A9C3B5}
+.trust-row span::before{content:"✓ ";color:var(--lime)}
+
+/* ticker */
+.ticker{background:var(--arrow);color:#000;overflow:hidden;border-bottom:3px solid #000;padding:14px 0}
+.ticker-track{display:flex;width:max-content;animation:tick 40s linear infinite}
+.ticker span{font:400 1rem/1 var(--display);text-transform:uppercase;white-space:nowrap;padding:0 18px}
+.ticker span::after{content:"✕";margin-left:36px}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ticker-track{animation:none}}
+@media (max-width:1040px){.nav-links{display:none}}
+
+/* pueblo */
+.firma{margin-top:26px;font:400 1.1rem/1.4 var(--display);color:var(--arrow)}
+.f{margin:14px 0}
+.f label{display:block;font-weight:600;font-size:.92rem;margin-bottom:6px}
+.f input,.f select{width:100%;padding:.8rem .9rem;border:2px solid var(--line);border-radius:10px;font:500 1rem var(--sans);background:var(--paper);color:var(--ink)}
+.f input[aria-invalid=true],.f select[aria-invalid=true]{border-color:#FF5C5C}
+.err{display:block;color:#FF6B6B;font-size:.82rem;font-weight:600;min-height:1em;margin-top:4px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;margin:10px 0;cursor:pointer}
+.chk input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--arrow)}
+
+/* radar */
+.radar{background:var(--paper-2)}
+.radar-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:36px;margin-top:40px}
+@media (max-width:900px){.radar-grid{grid-template-columns:1fr}}
+.symptoms{display:grid;gap:10px}
+.sym{display:flex;gap:14px;align-items:center;background:var(--white);border:2px solid var(--line);border-radius:var(--r);padding:14px 16px;cursor:pointer;transition:border-color .15s}
+.sym input{width:22px;height:22px;accent-color:var(--arrow);flex:none}
+.sym:has(input:checked){border-color:var(--arrow)}
+.sym span{font-weight:500}
+.result{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:28px;min-height:340px}
+.result .empty{color:var(--ink-2);display:grid;place-items:center;text-align:center;height:100%;min-height:280px}
+.urg{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.urg-dot{width:14px;height:14px;border-radius:50%}
+.case{border-top:1px solid var(--line);padding:16px 0}
+.case:first-of-type{border-top:0}
+.case h4{margin:0 0 6px;font:700 1rem/1.3 var(--sans)}
+.case .law{font-size:.85rem;color:var(--arrow);font-weight:700}
+.case .do{font-size:.95rem;color:var(--ink-2);margin-top:4px}
+.case .price{font-weight:700;margin-top:6px}
+.result .btn{margin-top:14px;width:100%;justify-content:center}
+
+/* calculadora */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:40px}
+@media (max-width:900px){.calc{grid-template-columns:1fr}}
+.field{margin-bottom:22px}
+.field label{display:flex;justify-content:space-between;font-weight:600;margin-bottom:8px}
+.field output{font-family:var(--display);font-weight:800;color:var(--forest-2)}
+input[type=range]{width:100%;accent-color:var(--arrow)}
+.seg{display:flex;border:2px solid var(--line);border-radius:999px;padding:4px;gap:4px}
+.seg button{flex:1;border:0;border-radius:999px;padding:.6rem .5rem;font:600 .9rem var(--sans);background:transparent;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--arrow);color:#000}
+.calc-out{background:#000;color:#F4F4F0;border:3px solid var(--arrow);border-radius:16px;padding:30px}
+.calc-out .big{font:400 clamp(2.6rem,6vw,3.6rem)/1 var(--display);color:var(--lime);margin:8px 0 18px}
+.calc-out dl{display:grid;grid-template-columns:1fr auto;gap:10px 16px;margin:0 0 18px;font-size:.95rem}
+.calc-out dt{color:#BFD5C9}
+.calc-out dd{margin:0;font-weight:700;text-align:right}
+.calc-out .note{font-size:.8rem;color:#9FBBAD;margin-top:14px}
+
+/* pasos */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+@media (max-width:900px){.steps{grid-template-columns:1fr}}
+.step{border-top:3px solid var(--arrow);padding-top:18px}
+.step .n{font:400 2.4rem/1 var(--display);color:var(--arrow)}
+.step p{color:var(--ink-2);margin-top:8px}
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);margin-top:44px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--white)}
+.timeline div{padding:22px;border-right:1px solid var(--line)}
+.timeline div:last-child{border-right:0}
+.timeline b{display:block;font:400 2.2rem/1 var(--display)}
+.timeline .us b{color:var(--arrow)}
+.timeline span{font-size:.88rem;color:var(--ink-2)}
+@media (max-width:620px){.timeline{grid-template-columns:1fr}.timeline div{border-right:0;border-bottom:1px solid var(--line)}}
+
+/* precios */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px;align-items:stretch}
+@media (max-width:960px){.plans{grid-template-columns:1fr}}
+.plan{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column}
+.plan.feat{background:var(--arrow);color:#000;border-color:var(--arrow)}
+.plan.feat .tag,.plan.feat li::before{color:#000!important}
+.plan.feat .btn-primary{background:#000;color:var(--arrow)}
+.plan .tag{font:700 .75rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--arrow)}
+.plan.feat .tag{color:var(--lime)}
+.plan .price{font:400 2.2rem/1.1 var(--display);margin:12px 0 4px}
+.plan .sub{font-size:.88rem;opacity:.8}
+.plan ul{padding:0;margin:20px 0;list-style:none;display:grid;gap:10px;flex:1}
+.plan li{padding-left:24px;position:relative;font-size:.95rem}
+.plan li::before{content:"→";position:absolute;left:0;color:var(--arrow);font-weight:700}
+.plan.feat li::before{color:var(--lime)}
+.punctual{margin-top:28px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media (max-width:900px){.punctual{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.punctual{grid-template-columns:1fr}}
+.punctual div{border:1px solid var(--line);border-radius:var(--r);padding:16px;background:var(--white)}
+.punctual b{display:block;font-size:.95rem}
+.punctual span{font:400 1.3rem var(--display);color:var(--forest-2)}
+.fine{font-size:.82rem;color:var(--ink-2);margin-top:14px}
+
+/* garantia + seguridad */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:40px}
+@media (max-width:900px){.duo{grid-template-columns:1fr}}
+.panel{border-radius:22px;padding:30px;border:1px solid var(--line);background:var(--white)}
+.panel.dark{background:#000;color:#F4F4F0;border:2px solid var(--arrow)}
+.panel ul{margin:16px 0 0;padding-left:20px;display:grid;gap:8px}
+
+/* equipo */
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+@media (max-width:820px){.team{grid-template-columns:1fr}}
+.member{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.avatar{width:64px;height:64px;border-radius:50%;background:var(--paper-2);border:2px dashed var(--line);display:grid;place-items:center;font-size:.7rem;color:var(--ink-2);margin-bottom:14px;text-align:center}
+.press{display:flex;flex-wrap:wrap;gap:28px;align-items:center;margin-top:34px;font:400 1rem var(--display);color:var(--ink-2)}
+
+/* faq */
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";font:400 1.4rem/1 var(--display);color:var(--arrow)}
+details[open] summary::after{content:"–"}
+details p{color:var(--ink-2);margin-top:10px;max-width:70ch}
+
+/* cta final */
+.final{background:var(--arrow);color:#000;text-align:center}
+.final h2{max-width:20ch;margin:0 auto}
+.final p{max-width:56ch;margin:18px auto 30px;font-weight:500}
+.final .btn-primary{background:#000;color:var(--arrow)}
+.final .btn-ghost{color:#000}
+footer{background:#000;color:#9A9A92;padding:48px 0;font-size:.88rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
+footer a{color:#E8E2D4}
+.wa-float{position:fixed;right:16px;bottom:16px;z-index:30;background:#25D366;color:#073B1E;border-radius:999px;padding:.85rem 1.1rem;font-weight:700;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ---- agregados para el sitio en Python (kickoffiva-gcp) ---- */
+.skip{position:absolute;left:-9999px;top:8px;z-index:50;background:var(--arrow);color:#000;padding:.6rem 1rem;border-radius:8px;font-weight:700}
+.skip:focus{left:8px}
+[id]{scroll-margin-top:80px}
+.wa-float{right:auto;left:16px}
+/* hero de la página de la firma */
+.hero-firma{padding-bottom:64px}
+/* páginas de texto: legales y servicios */
+.doc{max-width:46rem;margin:0 auto;padding:56px 16px 80px}
+.doc h1{font-size:clamp(1.8rem,4.6vw,2.6rem);text-transform:none;line-height:1.1;margin-bottom:12px}
+.doc h2{font:700 1.2rem/1.3 var(--sans);text-transform:none;margin:2.2rem 0 .6rem;color:var(--ink)}
+.doc h3{font:700 1rem/1.3 var(--sans);margin-bottom:.35rem}
+.doc p,.doc li{color:var(--ink-2);font-size:1rem;margin:.5rem 0}
+.doc ul,.doc ol{padding-left:1.25rem}
+.doc a{color:var(--arrow)}
+.doc strong{color:var(--ink)}
+.doc .meta{font:600 .75rem/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--arrow);margin-bottom:2rem}
+.doc .price-card{margin:2.2rem 0;padding:1.5rem 1.25rem;border:2px solid var(--arrow);border-radius:14px;background:var(--white)}
+.doc .price-card .amount{font:400 2rem/1.1 var(--display);color:var(--ink)}
+.doc .price-card .detail{font-size:.88rem;color:var(--ink-2);margin-top:.25rem}
+.doc .cta{display:inline-block;margin-top:1.25rem;padding:.85rem 1.4rem;background:var(--arrow);color:#000!important;font-weight:700;text-decoration:none;border-radius:999px}
+.doc .faq-item{margin-top:1.2rem;padding:1rem 1.25rem;border:1px solid var(--line);border-radius:12px;background:var(--white)}
+.doc .steps{display:block;margin-top:.4rem}
+.doc .steps li{margin-bottom:.75rem}
+/* aviso de cookies */
+.cookies{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;max-width:560px;background:#000;color:#F4F4F0;border:2px solid var(--arrow);border-radius:16px;padding:18px 20px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.cookies p{font-size:.92rem;color:#CFCFC8}
+.cookies .acciones{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.cookies .btn{padding:.65rem 1rem;font-size:.9rem}
+.confirmar{max-width:560px;margin:0 auto;padding:80px 16px;text-align:center}
+.confirmar h1{font-size:clamp(2rem,5vw,3rem)}
+.confirmar p{color:var(--ink-2);margin:18px 0 28px}
+
+/* Mi IVA */
+.miva{padding:56px 0 88px}
+.miva-t{font-size:clamp(2rem,5vw,3.4rem);margin-top:12px}
+.miva-t em{font-style:normal;color:var(--arrow)}
+.miva-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px;align-items:start}
+@media (max-width:900px){.miva-grid{grid-template-columns:1fr}}
+.miva-lista{margin:18px 0 0;padding-left:20px;color:var(--ink-2);display:grid;gap:8px}
+.miva-h2{font:700 1.1rem/1.3 var(--sans);text-transform:none}
+.miva-barra{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:24px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--white)}
+.miva-barra select{padding:.55rem .7rem;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font:600 .95rem var(--sans)}
+.btn-chico{padding:.6rem 1rem;font-size:.9rem}
+.panel .seg{margin-bottom:8px}
+.miva-grid>*,.miva-grid>div>*{min-width:0}
+.miva input[type=file]{max-width:100%}
+@media (max-width:520px){.panel{padding:20px}}
+.plans-dos{grid-template-columns:1.1fr 1fr}
+@media (max-width:960px){.plans-dos{grid-template-columns:1fr}}
+.plans>*{min-width:0}
+.conta{margin-top:40px;border-top:3px solid var(--arrow);padding-top:24px}
+.conta-cab{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.conta-cab input[type=month]{padding:.35rem .5rem;border-radius:8px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
+.conta-out{margin-top:18px;overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--white)}
+.conta-out table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:640px}
+.conta-out th,.conta-out td{padding:.55rem .7rem;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.conta-out th:first-child,.conta-out td:first-child,.conta-out td:nth-child(2){text-align:left}
+.conta-out thead th{color:var(--arrow);font-weight:700;background:#0F0F0F}
+.conta-out tfoot td{font-weight:800;color:var(--ink)}
+.conta-out .vacio{padding:24px;color:var(--ink-2);min-width:0}
+.conta-out .er{min-width:0;max-width:520px}
+.defensa{margin-top:18px;padding:14px 18px;border-left:6px solid #000;background:rgba(0,0,0,.08);font:600 1.08rem/1.45 var(--sans);color:#000;max-width:62ch}
+.defensa b{font-family:var(--display);font-weight:400;text-transform:uppercase;display:block;margin-top:6px;font-size:1.15rem}
+.defensa-oscura{color:#F4F4F0;border-left-color:var(--arrow);background:rgba(168,255,26,.08);margin:0 0 26px}
+.defensa-oscura b{color:var(--arrow)}
+
+/* Portada: invitación corta al curso de educación financiera para niños (sin personaje ni foto) */
+.educa{background:#000;border-bottom:1px solid var(--line);padding-top:56px;padding-bottom:56px}
+.educa-caja{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center}
+.educa-caja>*{min-width:0}
+.educa-caja .lead{max-width:60ch;margin-bottom:0}
+@media (max-width:760px){.educa-caja{grid-template-columns:1fr;gap:22px}.educa-caja .btn{width:100%;justify-content:center}}
+/* Curso: retrato del personaje en el encabezado (solo en /curso) */
+@keyframes kidz-flota{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-10px) rotate(1deg)}}
+.curso-lecciones{display:grid;gap:18px;margin-top:36px}
+.leccion{border:1px solid var(--line);border-radius:22px;background:var(--white);padding:26px;display:grid;grid-template-columns:auto 1fr;gap:22px}
+@media (max-width:640px){.leccion{grid-template-columns:1fr}}
+.leccion>*{min-width:0}
+.leccion .num{font:400 3rem/1 var(--display);color:var(--arrow);width:64px}
+.leccion h3{font-size:1.5rem;text-transform:uppercase}
+.leccion .dice{margin:14px 0;background:#000;border-left:4px solid var(--arrow);border-radius:0 14px 14px 0;padding:14px 18px;font-size:1.05rem;white-space:pre-line}
+.leccion .dice b{color:var(--arrow);display:block;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.leccion .juego{color:var(--ink-2)}
+.leccion details{border:0;padding:12px 0 0}
+.leccion summary{color:var(--arrow)}
+/* Retrato de Kidzalito en el encabezado del curso */
+.hero-kidz{position:relative;align-self:end;justify-self:center;width:100%;max-width:460px}
+.hero-kidz img{display:block;width:100%;height:auto;border-radius:28px 28px 0 0;border:3px solid var(--arrow);border-bottom:0;animation:kidz-flota 5s ease-in-out infinite}
+.hero-kidz-globo{position:absolute;left:-28px;top:26px;z-index:2;max-width:250px;background:#fff;color:#000;border-radius:18px 18px 18px 4px;padding:14px 16px;font:600 1rem/1.35 var(--sans);box-shadow:0 10px 30px rgba(0,0,0,.4);animation:kidz-globo 4s ease-in-out infinite}
+.hero-kidz-globo b{color:#000;background:var(--arrow);padding:0 .25rem;border-radius:4px}
+.hero-kidz-tag{position:absolute;right:-8px;bottom:28px;background:var(--arrow);color:#000;font:400 1rem/1 var(--display);text-transform:uppercase;padding:.6rem .9rem;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+@keyframes kidz-globo{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media (max-width:900px){.hero-kidz{max-width:360px;margin-top:8px}.hero-kidz-globo{left:0;top:10px;max-width:200px;font-size:.92rem}}
+@media (prefers-reduced-motion:reduce){.hero-kidz img,.hero-kidz-globo{animation:none}}
+/* ajuste hero con Kidzalito: todo en la primera pantalla */
+.hero:has(.hero-kidz){padding-bottom:56px}
+.hero:has(.hero-kidz) .hero-grid{align-items:center}
+.hero:has(.hero-kidz) h1{font-size:clamp(2.3rem,4.6vw,4.1rem)}
+.hero:has(.hero-kidz) .trust-row{margin-bottom:0}
+.hero-kidz{align-self:center}
+.hero-kidz img{border-radius:28px;border-bottom:3px solid var(--arrow)}
+.hero-kidz-tag{bottom:-14px}
+/* Portada sin personaje: titular a todo el ancho útil y, en escritorio, el símbolo de la marca como fondo de la
+   columna derecha (decorativo). Mismo alto de primera pantalla que antes, sin hueco abajo. */
+.hero-portada{padding-bottom:64px}
+.hero-grid--portada{grid-template-columns:minmax(0,1fr) minmax(200px,320px);align-items:center}
+.hero-portada h1{font-size:clamp(2.3rem,4.6vw,4.1rem)}
+.hero-portada .hero-texto{max-width:860px}
+.hero-portada .trust-row{margin-bottom:0}
+.hero-marca{justify-self:end;width:100%;max-width:320px;color:#3A3A36;opacity:.9}
+.hero-marca svg{display:block;width:100%;height:auto}
+@media (max-width:900px){.hero-grid--portada{grid-template-columns:1fr}.hero-marca{display:none}.hero-portada{padding-bottom:48px}}
+.nav-links{gap:18px}
+.nav-links a{white-space:nowrap}
+
+/* Regla de la casa: súper simple, súper claro, súper grande (a prueba de todos) */
+body{font-size:18.5px;line-height:1.65}
+.lead{font-size:1.2rem}
+.btn{padding:1.05rem 1.6rem;font-size:1.08rem;min-height:52px}
+nav .btn{padding:.75rem 1.15rem;font-size:.98rem;min-height:44px}
+.nav-links{font-size:1rem}
+.f input,.f select{padding:.95rem 1rem;font-size:1.1rem;min-height:52px}
+.f label{font-size:1rem}
+.chk{font-size:1rem}
+.chk input{width:24px;height:24px}
+.sym{padding:18px 18px;font-size:1.05rem}
+.sym input{width:26px;height:26px}
+details summary{font-size:1.08rem;padding:4px 0}
+.fine{font-size:.9rem}
+input[type=range]{height:32px}
+/* celular: nada se sale de la pantalla */
+.hero-grid>*,.educa-caja>*,.calc>*,.radar-grid>*,.duo>*{min-width:0}
+.hero-kidz img{max-width:100%}
+@media (max-width:560px){
+  nav .btn{display:none}
+  .hero h1{font-size:clamp(1.9rem,9vw,2.6rem)}
+  .hero-kidz{max-width:300px}
+  .hero-kidz-globo{left:-6px;max-width:190px;font-size:.88rem}
+  .hero-kidz-tag{right:0;font-size:.85rem}
+  .eyebrow{font-size:.72rem;letter-spacing:.1em}
+  .hero-ctas .btn{width:100%;justify-content:center}
+}
+/* Regístrate: siempre visible y grande */
+nav .btn-registro{font-size:1.05rem;padding:.85rem 1.4rem;min-height:48px;box-shadow:0 0 0 4px rgba(168,255,26,.18)}
+@media (max-width:560px){nav .btn-registro{display:inline-flex;font-size:.95rem;padding:.65rem .95rem;min-height:44px}.logo .by{display:none}}
+/* menú del celular: grande y obvio */
+.nav-acciones{display:flex;align-items:center;gap:10px}
+.btn-menu{display:none;align-items:center;gap:6px;min-height:48px;padding:0 16px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:700 1rem var(--sans);cursor:pointer}
+.btn-menu:focus-visible{outline:3px solid var(--arrow);outline-offset:3px}
+@media (max-width:1040px){.btn-menu{display:inline-flex}}
+.menu-movil{border-top:1px solid var(--line);background:var(--paper);padding:8px max(16px,env(safe-area-inset-left,0px)) 18px}
+.menu-movil a{display:flex;align-items:center;min-height:58px;padding:0 6px;border-bottom:1px solid var(--line);font:700 1.2rem var(--sans);color:var(--ink);text-decoration:none}
+.menu-movil a::after{content:"→";margin-left:auto;color:var(--arrow)}
+.menu-movil a.destacado{background:var(--arrow);color:#000;border-radius:14px;justify-content:center;margin:8px 0;border:0}
+.menu-movil a.destacado::after{content:""}
+/* En escritorio el menú es un panel a la derecha: ahí están sueldos, Previred, Tesorería y deudas prescritas */
+@media (min-width:1041px){.menu-movil{position:absolute;top:100%;right:max(16px,calc((100vw - var(--max))/2 + 16px));width:min(440px,calc(100vw - 32px));max-height:calc(100vh - 96px);overflow:auto;border:1px solid var(--line);border-top:0;border-radius:0 0 16px 16px;box-shadow:0 18px 40px rgba(0,0,0,.55)}}
+
+/* ¿Qué necesitas? — 4 caminos gigantes */
+.caminos{padding:44px 0;background:var(--paper);border-bottom:1px solid var(--line)}
+.caminos h2{font-size:clamp(1.6rem,4vw,2.4rem)}
+.caminos-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
+@media (max-width:900px){.caminos-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.caminos-grid{grid-template-columns:1fr}}
+.camino{display:flex;flex-direction:column;gap:6px;min-height:150px;padding:22px;border-radius:20px;border:2px solid var(--line);background:var(--white);color:var(--ink);text-decoration:none;transition:border-color .15s,transform .15s}
+.camino:hover,.camino:focus-visible{border-color:var(--arrow);transform:translateY(-3px)}
+.camino .ico{font-size:2.4rem;line-height:1}
+.camino b{font:400 1.35rem/1.15 var(--display);text-transform:uppercase}
+.camino span{color:var(--ink-2);font-size:1rem}
+.camino.principal{background:var(--arrow);border-color:var(--arrow);color:#000}
+.camino.principal span{color:#1a1a1a}
+@media (max-width:420px){
+  nav .wrap{gap:8px}
+  .logo{font-size:1.05rem}
+  .logo svg{width:22px;height:22px}
+  nav .btn-registro{font-size:.9rem;padding:.6rem .8rem}
+  .btn-menu{padding:0 12px;font-size:.95rem}
+}
+nav .btn-registro,.btn-menu{white-space:nowrap}
+@media (max-width:420px){.solo-grande{display:none}}
+@media (max-width:560px){main{padding-bottom:84px}}
+nav .btn-registro{gap:0}
+/* instalar la app (PWA) */
+.instalar-barra{display:flex;align-items:center;gap:12px;padding:12px max(16px,env(safe-area-inset-left,0px));background:#151515;border-bottom:2px solid var(--arrow)}
+.instalar-barra img{border-radius:12px;flex:none}
+.instalar-barra p{flex:1;margin:0;font-size:1rem;color:var(--ink-2)}
+.instalar-barra p b{color:var(--ink)}
+.instalar-barra .btn{min-height:46px;padding:.6rem 1.1rem}
+.instalar-cerrar{background:none;border:0;color:var(--ink-2);font-size:1.4rem;min-width:44px;min-height:44px;cursor:pointer}
+.instalar-ios{position:fixed;inset:0;z-index:2147483600;background:rgba(0,0,0,.7);display:flex;align-items:flex-end;justify-content:center;padding:16px}
+.instalar-ios[hidden]{display:none}
+.instalar-ios-caja{width:100%;max-width:440px;background:#151515;border:2px solid var(--arrow);border-radius:22px;padding:24px;margin-bottom:env(safe-area-inset-bottom,0px)}
+.instalar-ios-caja h2{font-size:1.6rem}
+.instalar-ios-caja ol{margin:16px 0 20px;padding-left:22px;display:grid;gap:12px;font-size:1.1rem}
+
+/* Al llegar desde «Regístrate», el menú fijo de arriba no tapa el formulario */
+#v-acceso .panel, #v-acceso { scroll-margin-top: 96px; }
+
+
+/* «Crear cuenta»: los datos de la empresa van en su propio bloque, bien marcado */
+.bloque-empresa { border: 2px solid var(--arrow); border-radius: 14px; padding: 14px 16px 6px; margin: 18px 0 10px; min-width: 0; }
+.bloque-empresa legend { padding: 0 8px; font: 800 1.05rem var(--sans); color: var(--arrow); }
+.bloque-empresa > .fine { margin: 0 0 10px; }
+.f select { width: 100%; padding: .85rem .9rem; border-radius: 10px; border: 1px solid #333; background: #0A0A0A; color: #fff; font: 500 1rem var(--sans); }
+.f small.fine { display: block; margin-top: 4px; }
+
+/* Datos malos: borde rojo y la explicación justo debajo del campo */
+.f input[aria-invalid="true"], .f select[aria-invalid="true"] { border: 2px solid #FF4D4D !important; background: #1A0808; }
+.err-campo { display: block; color: #FF6B6B; font: 700 .95rem/1.35 var(--sans); margin-top: 6px; }
+.err-campo:empty { display: none; }
+#err-acceso:not(:empty), #err-empresa:not(:empty) { display: block; background: #2A0A0A; border: 2px solid #FF4D4D; color: #FFB3B3; border-radius: 10px; padding: 10px 12px; margin-top: 10px; font-weight: 700; }
+
+/* Lo que está marcado como oculto se oculta siempre (antes «display:flex» le ganaba a la barra Instalar,
+   las casillas de Términos/WhatsApp en «Ingresar» y la opción de instalar del menú) */
+[hidden] { display: none !important; }
+
+/* En el teléfono, el botón del asistente no debe tapar el final de la página */
+@media (max-width: 700px) { body { padding-bottom: 88px; } }
+
+/* Casilla de Términos sin marcar: en rojo, igual que los demás datos */
+.chk.chk-error { outline: 2px solid #FF4D4D; outline-offset: 4px; border-radius: 8px; }
+.ok-msg:not(:empty) { display: block; background: #0E1A04; border: 2px solid var(--arrow); color: var(--arrow); border-radius: 10px; padding: 10px 12px; margin: 0 0 14px; font-weight: 700; }
+
+/* ---------- Mi IVA · Sueldos y Previred (remuneraciones.js) ---------- */
+.remu { margin-top: 48px; border-top: 3px solid var(--arrow); padding-top: 28px; scroll-margin-top: 96px; }
+.remu-h { font: 400 clamp(1.8rem, 4vw, 2.4rem)/1.1 var(--display); margin: 0; }
+.remu-lead { font-size: 1.15rem; line-height: 1.5; max-width: 760px; margin: 12px 0 0; }
+.remu-lead b { color: var(--arrow); }
+.remu-paso { margin-top: 34px; }
+.remu-paso h3 { display: flex; align-items: center; gap: 14px; font: 800 1.45rem/1.2 var(--sans); margin: 0 0 16px; }
+.remu-n { flex: none; width: 46px; height: 46px; border-radius: 50%; background: var(--arrow); color: #000; display: grid; place-items: center; font: 400 1.5rem/1 var(--display); }
+.remu-lista { display: grid; gap: 12px; margin-bottom: 16px; }
+.remu-lista .vacio, .remu-mes .vacio { padding: 18px 20px; border: 2px dashed var(--line); border-radius: 14px; font-size: 1.05rem; margin: 0 0 14px; }
+.remu-tarjeta { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; padding: 16px 20px; border: 2px solid var(--line); border-radius: 16px; background: var(--white); }
+.remu-tarjeta b { display: block; font-size: 1.15rem; }
+.remu-tarjeta .fine { margin: 4px 0 0; }
+.remu-acciones { display: flex; gap: 8px; flex-wrap: wrap; }
+.remu-form { margin-top: 8px; }
+.remu-form h4 { font: 800 1.3rem var(--sans); margin: 0 0 6px; }
+.remu fieldset { border: 2px solid var(--line); border-radius: 14px; padding: 8px 18px 4px; margin: 16px 0 0; min-width: 0; }
+.remu fieldset legend { padding: 0 8px; font: 800 1.05rem var(--sans); color: var(--arrow); }
+.remu-campos { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0 18px; }
+.remu-campos[hidden], .remu .f[hidden] { display: none; }
+.remu .f input, .remu .f select { font-size: 1.15rem; min-height: 56px; }
+.remu .f label { font-size: 1.02rem; }
+.remu-mes-sel { max-width: 320px; }
+.remu-mes { display: grid; gap: 14px; margin-bottom: 16px; }
+.remu-mes-t legend { font-size: 1.15rem; color: var(--ink, #fff); }
+.remu .btn-grande { min-height: 60px; font-size: 1.15rem; margin-top: 10px; }
+.remu-total { margin-bottom: 16px; }
+.remu-total .big { color: var(--arrow); }
+.remu-instr { font-size: 1.08rem; line-height: 1.6; padding-left: 24px; margin: 20px 0 8px; }
+.remu-instr b { color: var(--arrow); }
+.remu-config { margin-top: 34px; }
+.remu-config form { margin-top: 12px; }
+@media (max-width: 520px) { .remu fieldset { padding: 6px 12px 2px; } .remu-paso h3 { font-size: 1.25rem; } }
+/* Revisión tributaria gratis */
+.pasos-mandato { margin: 16px 0; padding-left: 1.3em; display: grid; gap: 14px; font-size: 1.05rem; line-height: 1.5; }
+.rut-copiar { display: inline-flex; align-items: center; gap: 8px; margin: 6px 0; font-size: 1.2rem; }
+.f textarea { width: 100%; padding: .85rem .9rem; border-radius: 10px; border: 1px solid #333; background: #0A0A0A; color: #fff; font: 500 1rem var(--sans); }
+/* ---------- ¿Tu deuda ya prescribió? (Mi IVA) ---------- */
+.presc { margin-top: 56px; border-top: 3px solid var(--arrow); padding-top: 28px; }
+.presc-t { font-size: clamp(2rem, 5vw, 3.2rem); margin-top: 10px; }
+.presc-t em { font-style: normal; color: var(--arrow); }
+.presc-lead { font-size: 1.2rem; line-height: 1.55; max-width: 760px; color: var(--ink); margin-top: 12px; }
+.presc-lead b { color: var(--arrow); }
+.presc-paso { margin-top: 30px; }
+.presc-paso[hidden], .presc [hidden] { display: none !important; }
+.presc-paso h3 { display: flex; align-items: center; gap: 12px; font: 800 1.45rem/1.25 var(--sans); text-transform: none; margin: 0 0 16px; }
+.presc-n { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--arrow); color: #000; font: 900 1.3rem var(--sans); flex: none; }
+.presc-tipos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.presc-tipo { display: flex; flex-direction: column; gap: 8px; text-align: left; padding: 24px; min-height: 170px; border-radius: 20px; border: 3px solid var(--line); background: var(--white); color: var(--ink); cursor: pointer; font: 500 1.05rem var(--sans); }
+.presc-tipo > span:first-child { font-size: 2.4rem; line-height: 1; }
+.presc-tipo b { font: 400 1.45rem/1.15 var(--display); text-transform: uppercase; }
+.presc-tipo span:last-child { color: var(--ink-2); font-size: 1.05rem; }
+.presc-tipo:hover, .presc-tipo:focus-visible { border-color: var(--arrow); }
+.presc-tipo[aria-pressed="true"] { background: var(--arrow); border-color: var(--arrow); color: #000; }
+.presc-tipo[aria-pressed="true"] span:last-child { color: #1a1a1a; }
+.presc-cert { padding: 18px 20px; border: 2px dashed var(--arrow); border-radius: 16px; margin-bottom: 18px; font-size: 1.08rem; }
+.presc-cert input[type=file] { display: block; margin: 12px 0; font-size: 1.05rem; max-width: 100%; }
+.presc-deudas { display: grid; gap: 16px; }
+.presc-deuda { position: relative; border: 2px solid var(--line); border-radius: 16px; padding: 10px 20px 14px; margin: 0; min-width: 0; background: var(--white); }
+.presc-deuda legend { padding: 0 8px; font: 800 1.2rem var(--sans); color: var(--arrow); }
+.presc-quitar { position: absolute; top: 10px; right: 14px; }
+.presc-campos { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0 20px; }
+.presc .f input, .presc .f select { font-size: 1.15rem; min-height: 58px; }
+.presc .f label { font-size: 1.05rem; }
+.presc .f small.fine { font-size: .92rem; }
+.presc-chk { display: flex; gap: 12px; align-items: center; font-size: 1.08rem; margin: 18px 0; }
+.presc-chk input { width: 26px; height: 26px; accent-color: var(--arrow); }
+.presc-mas { margin-top: 8px; border-top: 1px solid var(--line); padding-top: 10px; }
+.presc-mas summary { cursor: pointer; font: 700 1.08rem var(--sans); color: var(--arrow); padding: 8px 0; }
+.presc .btn-grande { min-height: 60px; font-size: 1.15rem; margin-top: 14px; }
+.presc-boton { width: 100%; justify-content: center; font-size: 1.3rem !important; min-height: 68px !important; }
+.presc .err { font-size: 1rem; }
+.presc-tarjetas { display: grid; gap: 18px; }
+.presc-tarjeta { border-radius: 20px; padding: 26px; border: 3px solid var(--line); background: #000; color: #F4F4F0; }
+.presc-tarjeta.presc-si { border-color: var(--arrow); }
+.presc-tarjeta.presc-parcial { border-color: #FFD24D; }
+.presc-tarjeta.presc-juicio { border-color: #FF8A4D; }
+.presc-estado { display: inline-block; font: 900 1.25rem var(--sans); letter-spacing: .02em; padding: 6px 14px; border-radius: 999px; background: #2C2C2C; color: #F4F4F0; margin: 0; }
+.presc-si .presc-estado { background: var(--arrow); color: #000; }
+.presc-parcial .presc-estado { background: #FFD24D; color: #000; }
+.presc-juicio .presc-estado { background: #FF8A4D; color: #000; }
+.presc-nombre { font: 700 1.15rem var(--sans); margin: 14px 0 4px; }
+.presc-fecha { margin: 10px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; font-size: 1.2rem; }
+.presc-fecha b { font: 400 clamp(2.4rem, 7vw, 3.6rem)/1 var(--display); color: var(--lime); }
+.presc-sub { color: #CFCFC8; font-size: 1.05rem; margin: 8px 0 0; }
+.presc-tarjeta h4 { font: 800 1.12rem var(--sans); margin: 20px 0 8px; color: var(--arrow); }
+.presc-tarjeta ol, .presc-tarjeta ul { margin: 0; padding-left: 24px; display: grid; gap: 8px; font-size: 1.04rem; line-height: 1.5; }
+.presc-advertencia { margin-top: 16px; padding: 4px 18px 14px; border-radius: 14px; background: #2A1508; border: 2px solid #FF8A4D; }
+.presc-advertencia h4 { color: #FF8A4D !important; }
+.presc-aviso { font-size: 1.12rem; line-height: 1.5; padding: 16px 20px; border-radius: 14px; background: var(--arrow); color: #000; }
+.presc-cuenta { font-size: 1.12rem; padding: 16px 20px; border: 2px solid var(--arrow); border-radius: 14px; }
+.presc-cuenta a { color: var(--arrow); font-weight: 800; }
+.presc-descargas { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.presc-ok { width: 100%; font: 800 1.2rem var(--sans); color: var(--ok); margin: 0; }
+.presc-lista { display: grid; gap: 12px; }
+.presc-fila { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; padding: 16px 20px; border: 2px solid var(--line); border-radius: 16px; background: var(--white); font-size: 1.05rem; }
+.presc-acciones { display: flex; gap: 8px; flex-wrap: wrap; }
+.presc-borrar { color: #FF6B6B; }
+@media (max-width: 860px) { .presc-tipos { grid-template-columns: 1fr; } .presc-tipo { min-height: 0; } }
+@media (max-width: 520px) { .presc-deuda { padding: 8px 12px 12px; } .presc-tarjeta { padding: 18px; } .presc-quitar { position: static; margin-bottom: 6px; } }
+@media (min-width: 901px) { .caminos-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 900px) { .caminos-grid { grid-template-columns: 1fr; } .camino { min-height: 0; } }
+/* autopistas: cuatro tipos de deuda y un par de botones por documento */
+@media (min-width: 1100px) { .presc-tipos { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 861px) and (max-width: 1099px) { .presc-tipos { grid-template-columns: repeat(2, 1fr); } }
+.presc-docs { display: grid; gap: 12px; width: 100%; }
+.presc-doc { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px 18px; border: 2px solid var(--line); border-radius: 16px; background: var(--white); }
+.presc-doc b { flex: 1 1 260px; font-size: 1.12rem; }
+.presc-doc .btn-grande { margin-top: 0; }
+
+/* ---------- Mi IVA · contratos, liquidaciones y finiquitos (remuneraciones.js) ---------- */
+.remu .f textarea { width: 100%; padding: .9rem 1rem; border-radius: 10px; border: 1px solid #333; background: #0A0A0A; color: #fff; font: 500 1.1rem/1.4 var(--sans); resize: vertical; }
+.remu .f textarea[aria-invalid="true"] { border: 2px solid #FF4D4D !important; background: #1A0808; }
+.remu-aviso { margin: 18px 0 6px; padding: 14px 16px; border: 2px solid var(--arrow); border-radius: 14px; background: #0E1A04; font-size: 1.05rem; line-height: 1.45; }
+.remu-aviso b { color: var(--arrow); }
+.remu-tarjeta .err { flex-basis: 100%; }
+.remu-tarjeta .err:empty { display: none; }
+.remu-detalle { font-size: 1rem; line-height: 1.5; padding-left: 20px; margin: 0 0 12px; }
+.remu .chk[hidden] { display: none; }
+.remu .chk { display: flex; gap: 10px; align-items: flex-start; margin: 10px 0; font-size: 1rem; }/* en qué va mi caso */
+.presc-causa { margin: -4px 0 6px 18px; padding: 18px 20px; border-left: 4px solid var(--arrow); border-radius: 0 16px 16px 0; background: #000; }
+.presc-causa-t { font: 800 1.15rem var(--sans); margin: 0; }
+.presc-causa-estado { font: 900 1.35rem var(--sans); color: var(--arrow); margin: 6px 0 0; }
+.presc-causa-observada .presc-causa-estado { color: #FFD24D; }
+.presc-causa-rechazada .presc-causa-estado { color: #FF8A4D; }
+.presc-avance { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 0; margin: 14px 0 6px; counter-reset: paso; }
+.presc-avance li { counter-increment: paso; font-size: .95rem; padding: 10px 8px; border-radius: 10px; background: #1C1C1C; color: var(--ink-2); text-align: center; }
+.presc-avance li::before { content: counter(paso) ". "; font-weight: 800; }
+.presc-avance li.hecho { background: #1F3300; color: var(--arrow); }
+.presc-avance li.ahora { background: var(--arrow); color: #000; font-weight: 800; }
+.presc-pide { margin-top: 14px; padding: 14px 18px; border-radius: 14px; border: 2px solid #FFD24D; background: #2A2208; }
+.presc-pide h4 { margin: 0 0 6px; font: 800 1.12rem var(--sans); color: #FFD24D; }
+.presc-pide p { font-size: 1.1rem; margin: 0 0 6px; }
+.presc-pide textarea { width: 100%; font: 500 1.1rem var(--sans); padding: .8rem; border-radius: 10px; border: 2px solid var(--line); background: var(--paper); color: var(--ink); }
+@media (max-width: 560px) { .presc-avance { grid-template-columns: 1fr 1fr; } .presc-causa { margin-left: 6px; } }
+
+/* Remuneraciones: haberes y descuentos con nombre, descargas del mes */
+.remu-lista-items { margin: 6px 0 4px; }
+.remu-items { display: grid; gap: 10px; }
+.remu-item { display: grid; grid-template-columns: minmax(200px, 2fr) minmax(140px, 1fr) auto auto; gap: 0 14px; align-items: end; padding: 10px 14px 4px; border: 2px solid var(--line); border-radius: 14px; }
+.remu-item .chk { margin-bottom: 18px; }
+.remu-item > .btn { margin-bottom: 16px; }
+.remu-agregar { margin: 10px 0 6px; }
+.remu-descargas { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 6px; }
+@media (max-width: 640px) { .remu-item { grid-template-columns: 1fr; } .remu-item .chk, .remu-item > .btn { margin-bottom: 10px; } .remu-descargas .btn { width: 100%; } }
+/* bandeja del abogado */
+.abog [hidden] { display: none !important; }
+.ab-contadores { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 22px 0 18px; }
+.ab-contador { padding: 16px; border-radius: 16px; border: 2px solid var(--line); background: var(--white); }
+.ab-contador b { display: block; font: 400 2.4rem/1 var(--display); color: var(--arrow); }
+.ab-contador span { font-size: 1rem; color: var(--ink-2); }
+.ab-contador.rojo { border-color: #FF6B6B; }
+.ab-contador.rojo b { color: #FF6B6B; }
+.ab-filtros { max-width: 760px; margin-bottom: 18px; }
+.ab-lista { display: grid; gap: 12px; }
+.ab-fila { display: grid; gap: 4px; text-align: left; width: 100%; padding: 18px 22px; border-radius: 16px; border: 2px solid var(--line); background: var(--white); color: var(--ink); font: 500 1.05rem var(--sans); cursor: pointer; }
+.ab-fila:hover, .ab-fila:focus-visible { border-color: var(--arrow); }
+.ab-fila b { font-size: 1.2rem; }
+.ab-fila-estado { font-weight: 800; color: var(--arrow); }
+.ab-fila.urgente { border-color: #FF8A4D; }
+.ab-fila.urgente .ab-fila-estado, .ab-fila.vencida .ab-fila-plazo { color: #FF8A4D; font-weight: 800; }
+.ab-cabeza { margin-top: 18px; }
+.ab-titulo { font-size: 1.4rem !important; }
+.ab-pauta { display: grid; gap: 4px; }
+.ab-item { margin: 6px 0 !important; padding: 12px 16px; border-radius: 12px; border: 2px solid var(--line); }
+.ab-item.ok { border-color: var(--arrow); }
+.ab-mensajes { display: grid; gap: 8px; padding-left: 20px; font-size: 1.05rem; }
+.ab-accion { margin: 14px 0; padding: 16px 20px; border: 2px solid var(--line); border-radius: 16px; }
+.ab-accion h4 { margin: 0 0 6px; font: 800 1.15rem var(--sans); }
+.ab-accion textarea { width: 100%; font: 500 1.1rem var(--sans); padding: .8rem; border-radius: 10px; border: 2px solid var(--line); background: var(--paper); color: var(--ink); }
+.ab-dos { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.ab-dos .fine { width: 100%; }
+.ab-cerrar { margin-top: 8px; }
+.presc-boton:disabled { opacity: .45; cursor: not-allowed; }
+@media (max-width: 860px) { .ab-contadores { grid-template-columns: repeat(2, 1fr); } }
+/* último paso de Tesorería: lo presenta el cliente en línea */
+.presc-tgr { margin-top: 14px; padding: 18px 20px; border-radius: 16px; border: 3px solid var(--arrow); background: #0E1A00; }
+.presc-tgr h4 { margin: 0 0 8px; font: 900 1.25rem var(--sans); color: var(--arrow); }
+.presc-tgr > p { font-size: 1.08rem; margin: 0 0 10px; }
+.presc-tgr-pasos { display: grid; gap: 16px; padding-left: 0; list-style: none; margin: 0; }
+.presc-tgr-pasos li { display: grid; gap: 10px; padding: 14px 16px; border-radius: 12px; background: #000; }
+.presc-tgr-pasos li b { font-size: 1.12rem; }
+.presc-tgr-pasos .btn-grande { margin-top: 0; justify-self: start; }
+.presc-copia { width: 100%; font: 500 .95rem var(--sans); padding: .7rem; border-radius: 10px; border: 2px solid var(--line); background: var(--paper); color: var(--ink); }
+@media (max-width: 560px) { .presc-tgr-pasos .btn-grande { justify-self: stretch; justify-content: center; } }
+
+/* ===== Botones calibrados (todas las pantallas): misma altura, misma letra, sin brillos raros ===== */
+:root { --alto-boton: 48px; --alto-boton-chico: 44px; }
+.nav-acciones { display: flex; align-items: center; gap: 10px; }
+.nav-acciones .btn-registro,
+.nav-acciones .btn-menu {
+  height: var(--alto-boton); min-height: var(--alto-boton); padding: 0 18px; box-sizing: border-box;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  font: 800 16px/1 var(--sans); border-radius: 999px; white-space: nowrap; box-shadow: none; outline-offset: 3px;
+}
+.nav-acciones .btn-menu { border: 2px solid #fff; background: transparent; color: #fff; }
+.btn-registro:focus-visible, .btn-menu:focus-visible { outline: 3px solid var(--arrow); }
+
+/* Barra «Instalar»: una franja compacta de una sola fila */
+.instalar-barra { display: flex; align-items: center; gap: 12px; padding: 10px 16px; }
+.instalar-barra img { width: 40px; height: 40px; flex: none; border-radius: 10px; }
+.instalar-barra p { flex: 1; min-width: 0; margin: 0; font: 600 15px/1.3 var(--sans); }
+.instalar-barra p b { display: block; font-weight: 800; }
+.instalar-barra .btn { height: var(--alto-boton-chico); min-height: 0; padding: 0 18px; font: 800 16px/1 var(--sans); flex: none; }
+.instalar-barra .instalar-cerrar { width: 40px; height: 40px; flex: none; display: inline-flex; align-items: center; justify-content: center; font-size: 22px; }
+
+/* Botones grandes de la página: misma altura en todos */
+.hero-ctas .btn, .btn-grande { min-height: 56px; font-size: 18px; }
+
+@media (max-width: 380px) {
+  .nav-acciones .btn-registro, .nav-acciones .btn-menu { padding: 0 14px; font-size: 15px; }
+  .logo span { font-size: 18px; }
+}
+/* «Regístrate» es lo más importante: en el celular va abajo del logo y el menú, a todo el ancho y grande */
+@media (max-width: 700px) {
+  nav .wrap { flex-wrap: wrap; row-gap: 10px; }
+  nav .nav-acciones { display: contents; }
+  nav .logo { order: 1; }
+  nav .nav-acciones .btn-menu { order: 2; margin-left: auto; }
+  nav .nav-acciones .btn-registro {
+    order: 3; flex: 1 0 100%; height: 56px; min-height: 56px; font-size: 20px; letter-spacing: .2px;
+  }
+  /* el menú fijo ahora es más alto: los saltos a formularios no deben quedar tapados */
+  #v-acceso .panel, #v-acceso, #f-acceso { scroll-margin-top: 150px; }
+  html { scroll-padding-top: 150px; }
+}
+/* En pantalla grande, «Regístrate» también destaca más que el resto */
+@media (min-width: 701px) {
+  .nav-acciones .btn-registro { height: 52px; min-height: 52px; padding: 0 26px; font-size: 18px; }
+}
+/* Celular: arriba el logo; abajo «Regístrate» (grande, a la izquierda) y después «Menú» */
+@media (max-width: 700px) {
+  nav .logo { order: 1; flex: 1 0 100%; }
+  nav .nav-acciones .btn-registro { order: 2; flex: 1 1 auto; margin: 0; }
+  nav .nav-acciones .btn-menu { order: 3; margin-left: 0; height: 56px; min-height: 56px; flex: none; }
+}
+@media (max-width: 700px) {
+  nav .wrap { padding-top: 12px; padding-bottom: 12px; align-items: center; }
+  nav .logo { min-height: 36px; }
+}
+@media (max-width: 700px) {
+  nav .wrap { height: auto; min-height: 0; }
+}
+/* ===== La marca manda: «KickoffIVA» grande arriba, a lo ancho; debajo, botones más chicos ===== */
+@media (max-width: 700px) {
+  nav .logo { justify-content: center; gap: 12px; min-height: 0; padding: 4px 0 2px; }
+  nav .logo svg { width: 46px; height: 46px; flex: none; }
+  nav .logo > span { font-size: clamp(30px, 10vw, 42px); line-height: 1; letter-spacing: .5px; gap: 6px; }
+  nav .logo .by { display: block; font: 600 12px/1 var(--sans); letter-spacing: .4px; opacity: .75; }
+  nav .nav-acciones .btn-registro { height: 44px; min-height: 44px; font-size: 16px; padding: 0 16px; }
+  nav .nav-acciones .btn-menu { height: 44px; min-height: 44px; font-size: 15px; padding: 0 14px; }
+  #v-acceso .panel, #v-acceso, #f-acceso { scroll-margin-top: 170px; }
+  html { scroll-padding-top: 170px; }
+}
+@media (min-width: 701px) {
+  nav .wrap { height: 84px; }
+  nav .logo svg { width: 40px; height: 40px; }
+  nav .logo > span { font-size: 32px; }
+  nav .logo .by { font-size: 12px; }
+}
+/* ---------- Mi IVA: conexión automática con el SII (sesión «Conexión SII», 08-11-2026) ---------- */
+.sii-panel { padding: 32px; }
+.sii-t { font: 800 clamp(1.45rem, 3.2vw, 1.9rem)/1.2 var(--sans); text-transform: none; margin: 0; }
+.sii-lead { font-size: 1.15rem; line-height: 1.5; margin: 14px 0 0; color: #E6E6DF; }
+.sii-lead b { color: var(--arrow); }
+.sii-btn { width: 100%; justify-content: center; margin-top: 20px; min-height: 64px; font-size: 1.25rem; }
+.sii-opcion { border: 1px solid #3A3A3A; border-radius: 16px; padding: 20px; margin-top: 18px; position: relative; }
+.sii-opcion h3 { font: 800 1.2rem/1.3 var(--sans); margin: 0 0 8px; text-transform: none; }
+.sii-opcion p { font-size: 1.02rem; line-height: 1.5; color: #D8D8D0; margin: 0; }
+.sii-recomendada { border: 2px solid var(--arrow); background: #0E1A04; padding-top: 26px; }
+.sii-chip { position: absolute; top: -13px; left: 18px; background: var(--arrow); color: #000; font: 800 .8rem/1 var(--sans);
+  text-transform: uppercase; letter-spacing: .5px; padding: 6px 10px; border-radius: 999px; }
+.sii-pasos { margin: 14px 0 0; padding-left: 22px; display: grid; gap: 10px; font-size: 1.02rem; line-height: 1.45; }
+.sii-acciones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; align-items: center; }
+.sii-acciones .btn-grande { flex: 1 1 200px; justify-content: center; }
+.sii-opcion .f input { font-size: 1.1rem; min-height: 52px; }
+.sii-check { font: 800 1.1rem var(--sans); color: var(--ok); margin: 0 0 8px; }
+.sii-check.alerta { color: #FFB020; }
+.sii-estado { font-size: 1.05rem; color: #D8D8D0; margin: 12px 0 0; }
+.sii-alerta { border: 2px solid #FFB020; background: #1F1600; border-radius: 14px; padding: 16px; margin-top: 16px; }
+.sii-alerta p { margin: 0 0 12px; font-size: 1.05rem; color: #FFE2A8; }
+.sii-alerta .btn { width: 100%; justify-content: center; }
+.sii-quitar { margin-top: 14px; display: flex; gap: 16px; flex-wrap: wrap; }
+.sii-quitar [hidden] { display: none; }
+.sii-panel .link, .sii-quitar .link { background: none; border: 0; padding: 0; color: #BFBFB7; text-decoration: underline; cursor: pointer; font: inherit; }
+.sii-manual { padding: 18px 24px; }
+.sii-manual summary { font: 700 1.02rem var(--sans); color: var(--ink-2); }
+@media (max-width: 520px) { .sii-panel { padding: 22px; } .sii-acciones .btn-grande { flex-basis: 100%; } }
+/* avisos del SII en Mi IVA (pendientes de acuse y facturas observadas) */
+.sii-avisos { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+.sii-avisos li { border: 1px solid #3A3A3A; border-left: 4px solid var(--arrow); border-radius: 10px; padding: 12px 14px; font-size: 1.02rem; line-height: 1.45; color: #E6E6DF; }
+.sii-avisos li.alerta { border-left-color: #FFB020; background: #1F1600; color: #FFE2A8; }
+
+/* ---------- Mi IVA en claro: blanco con negro, simple y legible (pedido de Claudio, 08-11-2026) ----------
+   Solo dentro de <section class="miva">; el resto del sitio sigue oscuro. Se redefinen las variables y los pocos
+   colores oscuros que estaban escritos a mano. */
+.miva { --paper: #FFFFFF; --paper-2: #F6F6F3; --ink: #111111; --ink-2: #4A4A45; --line: #DEDED8; --white: #FFFFFF;
+  background: #FFFFFF; color: #111111; }
+.miva .eyebrow { color: #4A4A45; }
+.miva-t em { color: #111111; box-shadow: inset 0 -.32em 0 var(--lime); }
+.miva .lead, .miva .miva-lista { color: #2A2A27; }
+.miva .btn-primary { background: #111111; color: #FFFFFF; border-color: #111111; }
+.miva .btn-primary:hover { background: #000000; }
+.miva .btn-ghost { color: #111111; border-color: #111111; background: #FFFFFF; }
+.miva .seg { border-color: #DEDED8; }
+.miva .seg button { color: #111111; }
+.miva .seg button[aria-pressed=true] { background: #111111; color: #FFFFFF; }
+.miva .f input, .miva .f select, .miva .f textarea { background: #FFFFFF; color: #111111; border: 2px solid #CFCFC8; }
+.miva .f input:focus, .miva .f select:focus, .miva .f textarea:focus { border-color: #111111; outline: 3px solid var(--lime); outline-offset: 1px; }
+.miva .f input[aria-invalid="true"], .miva .f select[aria-invalid="true"] { background: #FFF2F2; border-color: #D92D20 !important; }
+.miva .err { color: #B42318; }
+.miva .ok-msg:not(:empty) { background: #F1FBE6; border-color: #111111; color: #111111; }
+.miva .panel { background: #FFFFFF; border: 1px solid #DEDED8; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+.miva .panel.dark { background: #FFFFFF; color: #111111; border: 2px solid #111111; }
+.miva .miva-barra { background: #F6F6F3; border-color: #DEDED8; }
+.miva .miva-barra select { background: #FFFFFF; color: #111111; border-color: #CFCFC8; min-height: 48px; font-size: 1.02rem; max-width: 100%; flex: 1 1 220px; }
+.miva .miva-barra-l { font: 600 .95rem var(--sans); color: #4A4A45; }
+.miva .fine, .miva small.fine { color: #5A5A55; }
+/* el número del mes */
+.miva .calc-out { background: #FFFFFF; color: #111111; border: 2px solid #111111; }
+.miva .calc-out .big { color: #111111; }
+.miva .calc-out dt { color: #4A4A45; }
+.miva .calc-out .note { color: #5A5A55; }
+/* letra chica bajo una línea del cierre (reajuste del IVA a favor): ocupa el ancho completo, pegada a su línea */
+.miva .calc-out dd.c-detalle { grid-column: 1 / -1; text-align: left; font-weight: 400; line-height: 1.45; margin-top: -6px; }
+.miva .calc-out .note.alerta { color: #9A5B00; }
+.miva .calc-out p[style] { color: #4A4A45 !important; }
+.miva .calc-out input[type=month] { background: #FFFFFF !important; color: #111111 !important; border-color: #111111 !important; }
+.miva .calc-vacio { font-size: 1.15rem; line-height: 1.5; margin: 18px 0 4px; color: #2A2A27; }
+/* conexión con el SII */
+.miva .sii-lead, .miva .sii-opcion p, .miva .sii-estado { color: #2A2A27; }
+.miva .sii-lead b { color: #111111; box-shadow: inset 0 -.3em 0 var(--lime); }
+.miva .sii-opcion { border-color: #DEDED8; background: #FFFFFF; }
+.miva .sii-recomendada { border: 2px solid #111111; background: #F7FCEF; }
+.miva .sii-chip { background: #111111; color: #FFFFFF; }
+.miva .sii-check { color: #1A7F37; }
+.miva .sii-check.alerta { color: #9A5B00; }
+.miva .sii-alerta { background: #FFF8E6; border-color: #E0A100; }
+.miva .sii-alerta p { color: #5C3B00; }
+.miva .sii-avisos li { background: #FFFFFF; border-color: #DEDED8; border-left-color: #111111; color: #2A2A27; }
+.miva .sii-avisos li.alerta { background: #FFF8E6; border-left-color: #E0A100; color: #5C3B00; }
+.miva .sii-avisos a, .miva .sii-panel a:not(.btn) { color: #111111; font-weight: 700; }
+.miva .sii-panel .link, .miva .sii-quitar .link { color: #3A3A36; min-height: 44px; padding: 8px 4px; font-size: 1rem; }
+.miva .sii-clave-fila { display: flex; gap: 8px; align-items: stretch; }
+.miva .sii-clave-fila input { flex: 1; min-width: 0; }
+.miva .sii-rut-acciones:empty { display: none; }
+.miva .sii-rut-acciones { margin: 12px 0 0; }
+/* contabilidad y tablas */
+.miva .conta { border-top-color: #111111; }
+.miva .conta-out { background: #FFFFFF; border-color: #DEDED8; }
+.miva .conta-out thead th { background: #F6F6F3; color: #111111; }
+/* el celular: primero lo que hay que hacer (conectar), después el número */
+@media (max-width: 900px) { .miva .miva-grid > .calc-out.esperando { order: 2; } }
+@media (max-width: 520px) { .miva .calc-out { padding: 20px; } .miva .calc-out .big { font-size: clamp(1.9rem, 10vw, 2.6rem); overflow-wrap: anywhere; } }
+/* Mi IVA en claro: secciones de sueldos y deudas prescritas (textos verde lima y fondos oscuros escritos a mano) */
+.miva :is(.bloque-empresa legend, .remu-lead b, .remu fieldset legend, .remu-total .big, .remu-instr b, .remu-aviso b,
+  .presc-t em, .presc-lead b, .presc-deuda legend, .presc-mas summary, .presc-fecha b, .presc-tarjeta h4, .presc-cuenta a:not(.btn),
+  .presc-causa-estado, .presc-tgr h4) { color: #111111; }
+.miva :is(.remu-lead b, .presc-lead b, .presc-t em, .remu-instr b) { box-shadow: inset 0 -.3em 0 var(--lime); }
+.miva .presc-sub { color: #4A4A45; }
+.miva :is(.presc-advertencia h4, .presc-causa-rechazada .presc-causa-estado) { color: #B54708 !important; }
+.miva :is(.presc-pide h4, .presc-causa-observada .presc-causa-estado) { color: #8A5A00; }
+.miva .presc-tarjeta.presc-parcial { border-color: #E0A100; }
+.miva .presc-tarjeta.presc-juicio { border-color: #E06A1F; }
+/* recuadros de aviso y «Mis casos»: tenían fondo oscuro escrito a mano y, en claro, el texto quedaba negro sobre negro */
+.miva .presc-advertencia { background: #FFF8E6; border-color: #E06A1F; }
+.miva :is(.presc-pide, .presc-espera) { background: #FFF8E6; border-color: #E0A100; }
+.miva .presc-causa { background: var(--paper-2); border-left-color: #111111; }
+.miva .presc-tgr-pasos li { background: var(--white); }
+.miva .presc-borrar { color: #B42318; }
+.miva :is(.chk-destacada, .remu-aviso, #remu-aviso-docs, .presc-tgr) { background: #F7FCEF; border-color: #111111; color: #111111; }
+.miva .presc-tarjeta { background: #FFFFFF; color: #111111; border-color: #DEDED8; }
+.miva .presc-tarjeta.presc-si { border-color: #111111; }
+.miva .presc-avance li { background: #F1F1EC; color: #4A4A45; }
+.miva .presc-avance li.hecho { background: #E6F4D3; color: #111111; }
+.miva .presc-ok { color: #1A7F37; }
+.miva .f select, .miva .f textarea, .miva .remu .f textarea { background: #FFFFFF; color: #111111; border: 2px solid #CFCFC8; }
+.miva .f textarea[aria-invalid="true"] { background: #FFF2F2; }
+/* color-scheme claro: sin marcar, la casilla se ve blanca y vacía (con el oscuro de la página parecía ya marcada) */
+.miva .chk input, .miva .presc-chk input { accent-color: #111111; color-scheme: light; }
+.miva.miva-nuevo .solo-con-datos { display: none; }
+.miva .sii-clave-fila { flex-wrap: wrap; }
+.miva .sii-clave-fila input { flex: 1 1 200px; }
+/* Mi IVA: entrar con un código (al celular o al correo) */
+.miva .acc-t { font-size: 1.35rem; margin: 0 0 4px; }
+.miva .acc-sub { font: 800 1.2rem var(--sans); margin: 4px 0 2px; text-transform: none; }
+.miva .acc-btn { width: 100%; justify-content: center; margin-top: 8px; }
+.miva .acc-codigo { font: 700 1.8rem/1 var(--sans) !important; letter-spacing: .45em; text-align: center; }
+.miva .acc-dato { font-size: 1.02rem; color: #2A2A27; margin: 0 0 6px; }
+.miva .acc-otra { margin: 14px 0 0; text-align: center; }
+.miva .acc-otra .link, .miva #f-codigo .link, .miva #f-mcodigo .link { background: none; border: 0; padding: 8px 6px; min-height: 44px; color: #3A3A36; text-decoration: underline; cursor: pointer; font: inherit; }
+/* Mi IVA: mes con botones grandes, situación con el SII y «Más herramientas» */
+.miva .mes-nav { display: flex; align-items: center; gap: 10px; margin: 10px 0 6px; }
+.miva .mes-btn { min-width: 52px; min-height: 52px; padding: 0; justify-content: center; font-size: 1.1rem; border-radius: 12px; }
+.miva .mes-btn:disabled { opacity: .35; cursor: default; }
+.miva .mes-txt { flex: 1; text-align: center; font: 800 1.3rem/1.2 var(--sans); color: #111111; }
+.miva .sit-frase { font: 800 1.25rem/1.3 var(--sans); margin: 10px 0 4px; color: #1A7F37; }
+.miva .sit-frase.alerta { color: #9A5B00; }
+.miva .mas-herramientas { margin-top: 36px; border: 1px solid #DEDED8; border-radius: 16px; padding: 4px 20px; }
+.miva .mas-herramientas > summary { font: 700 1.08rem var(--sans); color: #111111; padding: 14px 0; cursor: pointer; min-height: 44px; display: flex; align-items: center; justify-content: space-between; }
+.miva .mas-herramientas[open] > summary { border-bottom: 1px solid #DEDED8; margin-bottom: 8px; }
+.miva .mas-herramientas .conta { margin-top: 8px; border-top: 0; padding-top: 8px; }
+
+/* Remuneraciones: avisos grandes (error en rojo, listo en lima) */
+.remu .remu-msg:not(:empty) { display: block; margin: 14px 0; padding: 14px 18px; border: 2px solid currentColor; border-radius: 14px; font-size: 1.12rem; font-weight: 700; line-height: 1.4; }
+.remu-ok { margin: 14px 0; padding: 14px 18px; border: 2px solid var(--arrow); border-radius: 14px; background: #0E1A04; color: var(--arrow); font-size: 1.12rem; font-weight: 700; line-height: 1.4; }
+.remu-ok[hidden] { display: none; }
+.presc-espera { margin-top: 12px; padding: 14px 18px; border-radius: 14px; border: 2px solid #FFD24D; background: #2A2208; font-size: 1.08rem; line-height: 1.5; }
+/* Mandatario aún no disponible: «En preparación» */
+.miva .sii-prep { font-size: 1.08rem; margin: 0 0 8px; }
+.miva .sii-prep b { box-shadow: inset 0 -.3em 0 var(--marca); }
+
+
+/* Tono sobrio 2026-11-09: solo el H1 en mayúsculas */
+h2{text-transform:none;letter-spacing:-.015em}
+
+/* QA 2026-11-09 */
+/* 3. El botón flotante del asistente no debe tapar el CTA, los campos ni el pie en el celular */
+@media (max-width:560px){ body{ padding-bottom:84px; } footer{ padding-bottom:96px; } }
+/* 7. Zonas táctiles de al menos 44 px */
+footer a{ display:inline-flex; align-items:center; min-height:44px; padding:0 4px; }
+summary{ min-height:44px; align-items:center; padding-top:6px; padding-bottom:6px; }
+.seg button{ min-height:44px; }
+.nav-links a{ display:inline-flex; align-items:center; min-height:44px; }
+.plan li > a{ display:inline-flex; align-items:center; min-height:44px; }
+/* 10. Letra chica: mínimo 14 px */
+.eyebrow, .err, .case .law, .calc-out .note, .fine, .plan .sub,
+.avatar, .hero-kidz-tag, .hero-kidz-globo, .leccion .dice b,
+.trust-row, .timeline span, .doc .price-card .detail{ font-size:.875rem; }
+nav .logo .by{ font-size:14px; }
+@media (max-width:560px){ .eyebrow{ font-size:.875rem; } nav .logo .by{ font-size:14px; } }
+/* 6. Enlace para postular a los casos gratis */
+.caso-gratis{ display:inline-flex; align-items:center; min-height:44px; font-weight:800; text-decoration:underline; text-underline-offset:3px; color:inherit; }
+/* Calculadora: etiquetas y rangos de al menos 44 px de alto */
+.field > label{ display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:44px; }
+.field input[type=range]{ height:44px; min-height:44px; }
+
+/* Clientes contentos: fotos o videos reales con su frase (app/testimonios.py) */
+.voces{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.voces-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:36px}
+.voz{margin:0;background:#000;border:2px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.voz-medio{aspect-ratio:4/5;background:#1C1C1C;display:grid;place-items:center;overflow:hidden}
+.voz-medio img,.voz-medio video{width:100%;height:100%;object-fit:cover;display:block}
+.voz-inicial{font:400 5rem/1 var(--display);color:var(--arrow)}
+.voz blockquote{margin:0;padding:20px 22px 6px;font:600 1.15rem/1.4 var(--sans);color:var(--ink)}
+.voz figcaption{padding:8px 22px 22px;margin-top:auto}
+.voz figcaption b{display:block;font:400 1.05rem/1.2 var(--display);color:var(--arrow)}
+.voz figcaption span{display:block;font-size:.95rem;color:var(--ink-2);margin-top:4px}
+.voz-medio + figcaption{padding-top:18px}
+.voces-nota{margin:10px 0 0;font-size:.95rem;color:var(--ink-2)}
+/* Precio de entrada bajo los botones del titular */
+.hero-precio{margin:18px 0 0;font:600 1rem/1.45 var(--sans);color:#E6E6DF;max-width:56ch}
+.hero-precio + .trust-row{margin-top:16px}
+
+/* Portada sin huecos (13-11-2026): panel vacío del diagnóstico, cifras de la garantía y calculadora ajustada */
+.result .empty-t{font:700 1.15rem/1.35 var(--sans);color:var(--ink)}
+.empty-pasos{list-style:none;counter-reset:paso;margin:20px 0;padding:0;display:grid;gap:14px;text-align:left}
+.empty-pasos li{counter-increment:paso;display:flex;align-items:center;gap:14px;font:700 1.25rem/1.3 var(--sans);color:var(--ink)}
+.empty-pasos li::before{content:counter(paso);flex:none;width:40px;height:40px;border-radius:50%;background:var(--arrow);color:#000;display:grid;place-items:center;font:400 1.15rem/1 var(--display)}
+.result .empty-nota{font-size:.95rem}
+.garantia-cifras{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
+.garantia-cifras div{border-top:3px solid var(--arrow);padding-top:12px}
+.garantia-cifras b{display:block;font:400 clamp(1.5rem,3vw,2.1rem)/1.05 var(--display)}
+.garantia-cifras span{display:block;margin-top:6px;font-size:.95rem;line-height:1.4;color:var(--ink-2)}
+.stat span{display:block;margin-top:6px;line-height:1.4}
+@media (max-width:420px){.garantia-cifras{grid-template-columns:1fr}}
+.calc .calc-out{align-self:start}
+.press-t{font:700 .875rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--arrow)}
+
+/* ---------- Secciones en claro (pedido de Claudio, 13-11-2026: «fondos blancos también, en vez de todos negros») ----------
+   Se activa con class="claro" en una <section> de la portada. Redefine las variables y corrige los textos verde lima,
+   que sobre blanco no se leen. Los paneles negros que van dentro (calculadora, clave del SII) siguen negros. */
+.claro{--paper:#FFFFFF;--paper-2:#F4F4EF;--ink:#111111;--ink-2:#4A4A45;--line:#DEDED8;--white:#FFFFFF;
+  background:var(--paper);color:var(--ink);color-scheme:light;display:flow-root}
+.claro.radar{background:var(--paper-2)}
+.claro .eyebrow,.claro .plan .tag,.claro .case .law,.claro .press-t{color:#3D5C00}
+.claro .field output,.claro .stat b,.claro summary::after,.claro .plan li::before{color:#111111}
+.claro .sym:has(input:checked){border-color:#111111;background:#F3FBE3}
+.claro .sym input,.claro input[type=range]{accent-color:#111111}
+.claro :focus-visible{outline-color:#111111}
+.claro .btn-primary{border-color:#111111}
+.claro .result a[style]{color:#111111!important;font-weight:700}
+.claro .plan,.claro .panel,.claro .result,.claro .sym{box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.claro .calc-out,.claro .panel.dark{--ink:#F4F4F0;--ink-2:#B4B4AC;--line:#2C2C2C;--white:#151515;color:#F4F4F0;box-shadow:none}
+.claro .calc-out .eyebrow,.claro .panel.dark .eyebrow{color:var(--arrow)}
+.claro .plan.feat .tag{color:#000}
+
+/* Titular: el segundo camino va como enlace, no como botón (un solo botón principal) */
+.hero-enlace{display:inline-flex;align-items:center;min-height:56px;padding:0 6px;color:#F4F4F0;font:700 1.05rem/1.3 var(--sans);text-decoration:underline;text-underline-offset:4px}
+.hero-enlace:hover{color:var(--arrow)}
+/* ---------- Correcciones del 21-11-2026 (las escribe corregir.py; no editar a mano) ---------- */
+/* D13b. Etiquetas de precios y nota de la garantía: mínimo 14 px */
+.plan .tag{font-size:.875rem}
+.plan li small{font-size:.875rem}
+/* D13a. Enlaces de texto con zona tocable de 44 px. El relleno vertical de un elemento en línea no cambia
+   el alto de la línea: el texto queda exactamente donde estaba. */
+.previa-aviso a,.doc p a,.doc li a,.fine a:not(.caso-gratis),.chk a,.pasos-mandato a,.panel p a,.panel li a,details p a,.sii-opcion p a,.case>a{padding-block:calc(22px - .6em)}
+.previa-aviso a{position:relative;z-index:21}
+/* D13e. «Servicios puntuales»: el enlace era un inline-flex de 44 px de alto que levantaba el renglón (flecha arriba,
+   salto extra antes de «$500.000»). Ahora el enlace va en línea, como el texto, y la zona tocable de 44 px la da
+   un pseudo-elemento centrado en el renglón; el relleno del ítem separa las zonas de dos enlaces vecinos. */
+.plan li > a{display:inline;min-height:0;position:relative}
+.plan li > a::after{content:"";position:absolute;left:0;right:0;top:calc(50% - 22px);height:44px}
+.plan li:has(> a){padding-block:6px}
+/* D13c. «Quiero que revisen mi caso →» en una línea en el celular */
+#calc-wa,.btn,.cta,button{text-wrap:balance} /* tanda 3, punto 20: la flecha no queda sola en ningún botón */
+@media (max-width:420px){#calc-wa{padding-left:1rem;padding-right:1rem}}
+/* D13d. Botón del asistente más chico en el celular (el pie ya tiene espacio libre abajo: body y footer) */
+@media (max-width:560px){
+  body .kiko-btn:has(.kiko-ini){width:44px;height:44px;right:12px;bottom:12px}
+  body .kiko-btn:has(.kiko-ini) .kiko-ini{width:38px;height:38px;font-size:14px}
+  footer{padding-bottom:96px}
+}
+/* D11. Encabezado del celular en una sola fila de 64 px: logo a la izquierda; «Regístrate» y «Menú» a la derecha */
+@media (max-width:700px){
+  nav .wrap{flex-wrap:nowrap;height:64px;min-height:64px;padding-top:0;padding-bottom:0;gap:8px;align-items:center}
+  nav .logo{order:0;flex:0 1 auto;min-width:0;min-height:44px;justify-content:flex-start;gap:7px;padding:0}
+  nav .logo svg{width:28px;height:28px}
+  nav .logo>span{font-size:18px;line-height:1;letter-spacing:0;gap:0;white-space:nowrap}
+  nav .logo .by{display:none}
+  nav .nav-acciones{display:flex;align-items:center;gap:6px;margin-left:auto;flex:none}
+  nav .nav-acciones .btn-registro,nav .nav-acciones .btn-menu{order:0;flex:none;margin:0;height:44px;min-height:44px;font-size:15px;padding:0 12px;letter-spacing:0}
+  #v-acceso .panel,#v-acceso,#f-acceso{scroll-margin-top:80px}
+  html{scroll-padding-top:80px}
+}
+@media (max-width:380px){
+  nav .logo>span{font-size:16px}
+  nav .logo svg{width:26px;height:26px}
+  nav .nav-acciones .btn-registro,nav .nav-acciones .btn-menu{font-size:14px;padding:0 10px}
+}
+@media (max-width:340px){ /* pantallas muy angostas: el nombre queda para lectores de pantalla y se ve solo el símbolo */
+  nav .logo>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  nav .logo{min-width:44px;justify-content:center} /* tanda 3, punto 17: zona tocable del símbolo */
+}
+/* Tanda 3, punto 16: en celulares de pantalla baja el menú abierto se desplaza por dentro (65 px = alto del encabezado) */
+@media (max-width:1040px){.menu-movil{max-height:calc(100vh - 65px);max-height:calc(100dvh - 65px);overflow-y:auto;overscroll-behavior:contain}}
+/* Mientras exista el aviso amarillo de vista previa (encima del menú al cargar), se descuenta también su alto
+   (31 px en una línea, 50 en dos, 69 en tres): si no, al abrir el menú arriba de todo sus últimos enlaces quedan bajo el borde. */
+@media (max-width:1040px){.previa-aviso ~ nav .menu-movil{max-height:calc(100vh - 65px - 32px);max-height:calc(100dvh - 65px - 32px)}}
+@media (max-width:699px){.previa-aviso ~ nav .menu-movil{max-height:calc(100vh - 65px - 51px);max-height:calc(100dvh - 65px - 51px)}}
+@media (max-width:359px){.previa-aviso ~ nav .menu-movil{max-height:calc(100vh - 65px - 70px);max-height:calc(100dvh - 65px - 70px)}}
+/* Tanda 3, punto 14: en escritorio la etiqueta de la tarjeta va a la izquierda, lejos del botón flotante del asistente */
+@media (min-width:561px){.hero-kidz-tag{right:auto;left:-8px}}
+/* Tanda 3, punto 18: que los renglones vecinos no recorten la zona tocable de estos enlaces */
+.panel p a,.pasos-mandato a{position:relative;z-index:1}
+/* Tanda 3, punto 19: letra mínima de 14 px también en la línea de datos de las páginas de texto */
+.doc .meta{font-size:.875rem}
+/* D12. «Para negocios como el tuyo»: grilla de 2x2 en el celular, con fotos más bajas */
+.voces-nota{font-size:1.2rem}
+@media (max-width:700px){
+  .voces-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}
+  .voz{border-radius:14px}
+  .voz-medio{aspect-ratio:1/1}
+  .voz-medio img{object-position:50% 30%}
+  .voz-medio + figcaption{padding:12px 12px 14px;margin-top:0}
+  .voz figcaption b{font-size:.95rem}
+  .voz figcaption span{font-size:.875rem;line-height:1.4}
+}
+/* A1 --casos-gratis recuadro: lo que queda del bloque de la petición */
+.casos-gratis{padding:40px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.casos-gratis .defensa{margin:0}
+@media (max-width:560px){.casos-gratis{padding:28px 0}.casos-gratis .defensa{font-size:1rem}}
+
+/* ===== Encabezado en dos filas (pedido de Claudio, 22-11-2026) =====
+   Fila 1 (.cab-marca): la marca grande y centrada. Fila 2 (.cab-barra): menú con «Servicios» desplegable a la
+   izquierda; «El equipo» (contorno) y «Regístrate» (relleno) a la derecha. En el celular el menú va en «☰ Menú».
+   Al bajar, la fila de la marca se va con la página y la fila 2 queda fija arriba (top negativo = alto de la fila 1).
+   Selectores con «nav .cab-…» para ganarles a las reglas antiguas de «nav .wrap», «nav .logo» y «nav .btn». */
+:root{--cab-marca-h:108px}
+@media (max-width:899px){:root{--cab-marca-h:92px}}
+nav{top:calc(-1 * var(--cab-marca-h));background:#000}
+nav .cab-marca{height:var(--cab-marca-h);border-bottom:1px solid var(--line)}
+nav .cab-marca .wrap{height:100%;min-height:0;display:flex;align-items:center;justify-content:center;padding-top:0;padding-bottom:0;flex-wrap:nowrap}
+nav .cab-marca .logo{order:0;flex:none;justify-content:center;gap:16px;min-height:0;padding:0;color:#F4F4F0}
+nav .cab-marca .logo svg{width:56px;height:56px;flex:none}
+nav .cab-marca .logo>span{position:static;width:auto;height:auto;overflow:visible;clip:auto;display:flex;flex-direction:column;align-items:flex-start;gap:8px;font:400 clamp(34px,5vw,50px)/1 var(--display);letter-spacing:.01em;white-space:nowrap}
+nav .cab-marca .logo .by{display:block;font:700 13px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--arrow);opacity:1}
+@media (max-width:899px){
+  nav .cab-marca .logo{gap:12px}
+  nav .cab-marca .logo svg{width:44px;height:44px}
+  nav .cab-marca .logo>span{font-size:clamp(30px,9vw,40px);gap:6px}
+  nav .cab-marca .logo .by{font-size:11px;letter-spacing:.14em}
+}
+nav .cab-barra .wrap{height:68px;min-height:0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:0;padding-bottom:0;flex-wrap:nowrap}
+nav .cab-menu{display:flex;align-items:center;gap:6px;margin:0;padding:0;list-style:none}
+nav .cab-menu>li{position:relative}
+nav .cab-menu>li>a,nav .cab-desp-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:10px;border:0;background:transparent;color:#F4F4F0;font:700 16px/1 var(--sans);text-decoration:none;cursor:pointer;white-space:nowrap}
+nav .cab-menu>li>a:hover,nav .cab-desp-btn:hover,nav .cab-desp-btn[aria-expanded="true"]{color:var(--arrow)}
+nav .cab-desp-btn span{font-size:12px;transition:transform .15s ease}
+nav .cab-desp-btn[aria-expanded="true"] span{transform:rotate(180deg)}
+nav .cab-desp-lista{position:absolute;top:calc(100% + 8px);left:0;z-index:30;width:min(640px,calc(100vw - 32px));margin:0;padding:14px;background:#0A0A0A;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.55);display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+nav .cab-desp-lista[hidden]{display:none}
+nav .cab-desp-lista ul{margin:0;padding:0;list-style:none}
+nav .cab-grupo-t{margin:6px 12px 4px;font:800 .875rem/1.2 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--arrow)}
+nav .cab-grupo-t small{display:block;margin-top:3px;font:600 .8rem/1.2 var(--sans);letter-spacing:0;text-transform:none;color:#B4B4AC}
+nav .cab-suelto{grid-column:1/-1;border-top:1px solid var(--line);padding-top:8px!important;margin-top:4px!important}
+nav .cab-desp-lista a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;color:#F4F4F0;font:600 16px/1.2 var(--sans);text-decoration:none}
+nav .cab-desp-lista a:hover,nav .cab-desp-lista a:focus-visible{background:rgba(168,255,26,.12);color:var(--arrow)}
+nav .cab-barra .nav-acciones{display:flex;align-items:center;gap:10px;margin-left:auto;flex:none}
+nav .cab-barra .nav-acciones .btn-equipo,nav .cab-barra .nav-acciones .btn-registro{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;min-height:48px;padding:0 20px;font:800 16px/1 var(--sans);border-radius:999px;white-space:nowrap;order:0;flex:none;margin:0;letter-spacing:0;box-shadow:none}
+nav .cab-barra .nav-acciones .btn-equipo{background:transparent;color:var(--arrow);border:2px solid var(--arrow)}
+nav .cab-barra .nav-acciones .btn-equipo:hover{background:rgba(168,255,26,.1)}
+nav .cab-barra .nav-acciones .btn-equipo svg{width:20px;height:20px;flex:none}
+nav .cab-barra .nav-acciones .btn-registro{background:var(--arrow);color:#000;border:2px solid var(--arrow)}
+nav .cab-barra .nav-acciones .btn-menu{display:none}
+@media (max-width:899px){
+  nav .cab-menu{display:none}
+  nav .cab-barra .wrap{height:64px;gap:8px}
+  nav .cab-barra .nav-acciones{width:100%;justify-content:space-between;gap:8px}
+  nav .cab-barra .nav-acciones .btn-menu{display:inline-flex;order:0;height:44px;min-height:44px;padding:0 14px;font-size:15px;margin:0}
+  nav .cab-barra .nav-acciones .btn-equipo,nav .cab-barra .nav-acciones .btn-registro{height:44px;min-height:44px;padding:0 14px;font-size:15px}
+  nav .cab-barra .nav-acciones .btn-equipo{margin-left:auto}
+}
+@media (max-width:400px){
+  nav .cab-barra .nav-acciones .btn-equipo svg{display:none}
+  nav .cab-barra .nav-acciones .btn-menu,nav .cab-barra .nav-acciones .btn-equipo,nav .cab-barra .nav-acciones .btn-registro{padding:0 11px;font-size:14px}
+}
+/* menú del celular: títulos de grupo */
+.menu-movil-t{margin:14px 6px 2px;font:700 .875rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--arrow)}
+/* acordeón de grupos (SII, Tesorería, Juzgado de Policía Local, Autopistas) */
+.menu-grupo{border-bottom:1px solid var(--line)}
+.menu-grupo summary{display:flex;align-items:center;gap:8px;min-height:58px;padding:0 6px;font:700 1.2rem var(--sans);color:var(--ink);cursor:pointer;list-style:none}
+.menu-grupo summary::-webkit-details-marker{display:none}
+.menu-grupo summary small{font:600 .875rem var(--sans);color:var(--ink-2)}
+.menu-grupo summary::after{content:"▾";margin-left:auto;color:var(--arrow);transition:transform .15s ease}
+.menu-grupo[open] summary::after{transform:rotate(180deg)}
+.menu-grupo a{padding-left:22px!important;font-size:1.05rem!important}
+.menu-grupo a:last-child{border-bottom:0}
+@media (max-width:899px){.menu-movil{max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px);overflow-y:auto;overscroll-behavior:contain}}
+/* los saltos dentro de la página quedan bajo la fila fija (ya no bajo el encabezado alto antiguo) */
+html{scroll-padding-top:84px}
+#v-acceso .panel,#v-acceso,#f-acceso{scroll-margin-top:90px}
+
+/* ===== Sección «El equipo» de la portada (id="equipo") ===== */
+.equipo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:36px 0 0;padding:0;list-style:none}
+@media (max-width:900px){.equipo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.equipo-grid{grid-template-columns:1fr;gap:12px}}
+.persona{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.persona>div{min-width:0}
+.persona-ini,.persona-foto{flex:none;width:72px;height:72px;border-radius:50%}
+.persona-ini{display:grid;place-items:center;background:#000;color:var(--arrow);font:400 1.5rem/1 var(--display);letter-spacing:.02em}
+.persona-foto{object-fit:cover;border:3px solid #000}
+.persona-nombre{font:800 1.1rem/1.25 var(--sans);text-transform:none;letter-spacing:0;color:#111}
+.persona-cargo{margin-top:4px;font:700 .95rem/1.3 var(--sans);color:#3D5C00}
+.persona-estudios{margin-top:4px;font-size:.95rem;line-height:1.4;color:#4A4A45}
+
+/* ===== Casos de éxito del mes (app/testimonios.py: casos_del_mes y casos_por_mes) ===== */
+.casos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin:32px 0 0;padding:0;list-style:none}
+.caso-exito{background:#000;border:2px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.caso-cab{display:flex;align-items:center;gap:14px}
+.caso-cab>div{min-width:0}
+.caso-ini,.caso-foto{flex:none;width:64px;height:64px;border-radius:50%}
+.caso-ini{display:grid;place-items:center;background:var(--arrow);color:#000;font:400 1.35rem/1 var(--display)}
+.caso-foto{object-fit:cover;border:2px solid var(--arrow)}
+.caso-nombre{font:800 1.1rem/1.25 var(--sans);text-transform:none;letter-spacing:0;color:var(--ink)}
+.caso-negocio{margin-top:4px;font-size:.95rem;line-height:1.4;color:var(--ink-2)}
+.caso-dl{margin:0;display:grid;gap:4px}
+.caso-dl dt{font:700 .875rem/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--arrow);margin-top:6px}
+.caso-dl dd{margin:0;color:var(--ink)}
+.caso-cita{margin:0;padding-left:12px;border-left:3px solid var(--arrow);font-style:italic;color:var(--ink-2)}
+.casos-mes{margin-top:40px;font-size:clamp(1.4rem,3vw,2rem)}
+.casos-mes:first-child{margin-top:0}
+/* Modo maqueta (CASOS_MAQUETA=1, nunca en producción): mismas medidas que un caso real, en gris y con «EJEMPLO» */
+.caso-exito{position:relative}
+.caso-maqueta{border-style:dashed;border-color:#5A5A55}
+.caso-maqueta .caso-nombre,.caso-maqueta .caso-dl dd{color:#9A9A92}
+.casos .voces-nota{margin-top:18px}
+.caso-etiqueta{align-self:flex-start;background:#D9D9D2;color:#000;font:800 .875rem/1 var(--sans);letter-spacing:.12em;padding:6px 10px;border-radius:999px}
+.caso-silueta{background:#3A3A36;color:#8A8A84}
+.caso-silueta svg{width:40px;height:40px}
+
+/* ===== Página de la petición «No más abusos» (/firma). Recuperado el 24-11-2026 del CSS de la versión 2:
+   la versión 3 lo había borrado al cerrar la petición el 21-11. Solo clases que no existían en este archivo. ===== */
+.src{font-size:.78rem;color:var(--ink-2);margin-top:14px}
+.gratis{display:inline-block;background:var(--lime);color:#14201B;font-weight:800;border-radius:8px;padding:.35rem .7rem;margin-top:18px}
+.counter-card{background:var(--arrow);color:#000;border-radius:16px 16px 0 0;padding:28px 26px 34px}
+.counter-card .eyebrow{color:#000}
+.counter-card a{color:#000!important;text-decoration:underline}
+.manifesto{display:grid;grid-template-columns:1fr 1.2fr;gap:56px}
+@media (max-width:900px){
+  .manifesto{grid-template-columns:1fr}
+}
+.manifesto blockquote{margin:0;font:600 clamp(1.4rem,2.6vw,1.9rem)/1.3 var(--display);border-left:4px solid var(--arrow);padding-left:22px}
+.rights{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:8px}
+@media (max-width:620px){
+  .rights{grid-template-columns:1fr}
+}
+.right{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.right b{display:block;font:400 1rem/1.3 var(--display);margin-bottom:6px}
+.right small{display:block;margin-top:10px;font-size:.78rem;color:var(--arrow);font-weight:700;letter-spacing:.03em}
+.right p{font-size:.95rem;color:var(--ink-2)}
+.pueblo-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;margin-top:28px;align-items:start}
+@media (max-width:900px){
+  .pueblo-grid{grid-template-columns:1fr}
+}
+.const{display:grid;gap:14px}
+.const figure{margin:0;background:#000;color:#F4F4F0;border:2px solid var(--arrow);border-radius:var(--r);padding:22px 24px}
+.const blockquote{margin:0;font:400 1.2rem/1.35 var(--display)}
+.const figcaption{margin-top:10px;font-size:.8rem;font-weight:700;letter-spacing:.05em;color:var(--lime)}
+.firma-sec{background:#000;color:#F4F4F0;border-top:8px solid var(--arrow);border-bottom:8px solid var(--arrow)}
+.firma-form{border:3px solid var(--arrow)}
+.firma-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:start}
+@media (max-width:900px){
+  .firma-grid{grid-template-columns:1fr}
+}
+.peticion{margin:0;padding-left:22px;display:grid;gap:12px;color:#E4EDE7}
+.peticion small{color:var(--lime);font-weight:600}
+.firma-form{background:var(--white);color:var(--ink);border-radius:22px;padding:28px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.hero-firma .counter-card{border-radius:16px}
+.hero-grid>*,.kidz-grid>*,.firma-grid>*,.calc>*,.radar-grid>*,.duo>*{min-width:0}
+.recomendado{display: inline-block; font-style: normal; font-weight: 800; font-size: .8rem; color: #000; background: var(--arrow); border-radius: 999px; padding: 2px 10px; margin-right: 6px;}
+.invita-revision{margin-top: 22px; border-top: 1px solid var(--line); padding-top: 18px;}
+.invita-revision p{color: var(--ink-2); margin: 6px 0 12px;}
+.eyebrow, .src, .right small, .const figcaption, .err, .case .law, .calc-out .note, .fine, .plan .sub,
+.recomendado, .avatar, .hero-kidz-tag, .hero-kidz-globo, .leccion .dice b,
+.trust-row, .timeline span, .doc .price-card .detail{font-size:.875rem;}
+.counter-card .cc-meta{font:400 clamp(1.5rem,4.5vw,2.1rem)/1.15 var(--display); margin:12px 0 14px;}
+.counter-card .firma-tambien{display:inline-flex; align-items:center; min-height:44px; font-weight:700;}
+/* Enlace de confirmación vencido o ya usado (25-11-2026): el aviso va arriba de los campos, que quedan a la vista
+   para volver a firmar (static/js/sitio.js, estado «invalida») */
+.firma-aviso{background:#0E1A04;border:2px solid var(--arrow);color:#fff;border-radius:12px;padding:12px 14px;margin:0 0 16px;font:400 1rem/1.45 var(--sans)}
+.firma-aviso p{margin:0}
+.firma-aviso .firma-aviso-titulo{font-weight:800;margin:6px 0 2px}
+
+/* ---------- Mi IVA: código por SMS antes de guardar la clave del SII (24-11-2026) ----------
+   Para el paso nuevo de la tarjeta «O escribe tu clave del SII aquí» (templates/mi-iva.html: formularios f-sms,
+   f-scodigo y f-sii): mismo aspecto del ingreso con código al correo, con letra grande. Cada regla parte con
+   «.miva .sii-opcion .sms-…» para ganarle por especificidad a «.sii-opcion p» y a «.miva .sii-opcion p», que le
+   quitan el margen y le cambian el tamaño y el color a los párrafos de la tarjeta. */
+.miva .sii-opcion .sms-paso { margin: 16px 0 0; }
+.miva .sii-opcion .sms-dato { font-size: 1.08rem; line-height: 1.5; color: #2A2A27; margin: 0 0 8px; }
+.miva .sii-opcion .sms-dato b { color: #111111; }
+.miva .sii-opcion .sms-prep b { box-shadow: inset 0 -.3em 0 var(--marca); }
+.miva .sii-opcion .sms-listo { font: 800 1.12rem/1.4 var(--sans); color: #1A7F37; margin: 0 0 4px; }
+.miva .sii-opcion .sms-nota { font-size: 1rem; line-height: 1.45; color: #5A5A55; margin: 12px 0 0; }
+.miva .sii-opcion .sms-enlaces { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 12px 0 0; }
+.miva .sii-opcion .sms-enlaces:empty { display: none; }
+.miva .sii-opcion .sms-enlaces a.link { display: inline-flex; align-items: center; }
+.miva .sii-opcion .sms-err { font-size: 1rem; line-height: 1.4; margin: 10px 0 0; }
+
+/* Elegir cómo conectarse con el SII (25-11-2026): mientras esa tarjeta está abierta, el panel usa todo el ancho y
+   las dos opciones (Mandatario Digital y clave del SII) van lado a lado. Antes la tarjeta medía unas cinco veces
+   el alto de la del IVA y dejaba un hueco grande debajo de ella. En pantallas angostas sigue en una columna.
+   Todo el bloque depende de que el navegador entienda :has. Sin :has (Firefox ESR 115, Safari 15.3 o anterior)
+   queda como antes: una opción debajo de la otra dentro de la columna derecha, y no dos columnas en media pantalla. */
+@supports selector(:has(*)) {
+  @media (min-width: 901px) {
+    .miva .miva-grid:has(#sii-elegir:not([hidden])) { grid-template-columns: 1fr; }
+    .miva #sii-elegir:not([hidden]) { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+    .miva #sii-elegir:not([hidden]) > h2,
+    .miva #sii-elegir:not([hidden]) > #b-cancelar-sii { grid-column: 1 / -1; justify-self: start; }
+    .miva #sii-elegir:not([hidden]) > .sii-opcion { margin: 0; }
+  }
+}

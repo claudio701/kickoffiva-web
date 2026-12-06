@@ -1,0 +1,159 @@
+{% extends "doc.html" %}
+{% block titulo %}Levantamiento de anotación en el SII con garantía de 10 días hábiles — KickoffIVA{% endblock %}
+{% block descripcion %}¿Te anotaron en el SII y no puedes emitir facturas? KickoffIVA gestiona el levantamiento de tu anotación en la carpeta tributaria y, si no se completa dentro de los 10 días hábiles siguientes a la entrega completa de tus antecedentes, te devolvemos el 50% de lo que pagaste. Desde $500.000 CLP, IVA incluido.{% endblock %}
+{% block canonica %}https://www.kickoffiva.cl/servicios/levantamiento-anotaciones/{% endblock %}
+{% block head_extra %}
+<link rel="stylesheet" href="/static/css/servicios.css?v={{ version }}">
+<script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "name": "Levantamiento de anotación en el SII",
+      "description": "Servicio de levantamiento de anotaciones en la carpeta tributaria del SII para pymes chilenas, con devolución del 50% de lo pagado si el levantamiento no se completa dentro de los 10 días hábiles siguientes a la entrega completa de los antecedentes.",
+      "provider": {
+        "@type": "Organization",
+        "name": "KickoffIVA — Consultora Kickoff",
+        "url": "https://www.kickoffiva.cl/",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Santa Beatriz 111, of. 607-608",
+          "addressLocality": "Providencia",
+          "addressRegion": "Región Metropolitana",
+          "addressCountry": "CL"
+        }
+      },
+      "areaServed": { "@type": "Country", "name": "Chile" },
+      "offers": {
+        "@type": "Offer",
+        "url": "https://www.kickoffiva.cl/servicios/levantamiento-anotaciones/",
+        "priceCurrency": "CLP",
+        "price": "500000",
+        "priceSpecification": {"@type": "PriceSpecification", "minPrice": 500000, "priceCurrency": "CLP", "valueAddedTaxIncluded": true},
+        "description": "Precio desde $500.000 CLP, pago único, IVA incluido. El valor final depende del alcance definido con cada cliente."
+      }
+    }
+    </script>
+<script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Qué es una anotación en la carpeta tributaria del SII?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Es una observación que el SII registra en tu carpeta tributaria cuando detecta inconsistencias o incumplimientos: declaraciones fuera de plazo, diferencias entre lo declarado y lo informado por terceros, domicilios no verificados o documentos rechazados. Mientras la anotación esté vigente, el SII puede bloquearte la emisión de facturas electrónicas, las devoluciones de IVA y otros trámites."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuánto demora levantar una anotación en el SII?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Con KickoffIVA, el levantamiento tiene garantía de 10 días hábiles contados desde que entregas todos los antecedentes. Si no lo logramos dentro de ese plazo, te devolvemos el 50% de lo que pagaste. El plazo final puede variar según el tipo de anotación y los tiempos de respuesta del SII, pero la garantía se mantiene."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué pasa si no se logra levantar la anotación?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Si el levantamiento no se completa dentro de los 10 días hábiles siguientes a la entrega completa de tus antecedentes, te devolvemos el 50% de lo que pagaste (cláusula 3 de los términos). Además, te entregamos un diagnóstico claro de lo que falta y las alternativas que quedan, para que nunca quedes en la incertidumbre de en qué quedó tu caso."
+          }
+        }
+      ]
+    }
+    </script>
+{% endblock %}
+{% block doc %}
+<div class="pt-servicio">
+<h1>¿Te anotaron en el SII y no puedes emitir facturas? Gestionamos el levantamiento de tu anotación, con garantía de 10 días hábiles</h1>
+  <p class="meta">KickoffIVA · Levantamiento de anotaciones · Desde $500.000 CLP IVA incluido</p>
+
+  <p>Si llegaste hasta acá es probable que hayas entrado a tu carpeta tributaria y encontrado una anotación del SII, o peor: que al intentar emitir una factura electrónica el sistema te lo bloqueó. Respira: las anotaciones se pueden levantar, y mientras antes actúes, menos te cuesta. KickoffIVA se encarga de todo el proceso ante el SII con una garantía concreta: <strong>si el levantamiento no se completa dentro de los 10 días hábiles siguientes a la entrega completa de tus antecedentes, te devolvemos el 50% de lo que pagaste</strong>.</p>
+
+  <h2>¿Qué es una anotación y qué te está bloqueando?</h2>
+  <p>Una anotación es una observación que el SII deja en tu carpeta tributaria cuando detecta algo irregular: F29 declarados fuera de plazo, diferencias entre lo que declaraste y lo que terceros informaron de ti, un domicilio que no pudo verificar, o documentos tributarios con problemas. No es una multa todavía, pero es el primer aviso.</p>
+  <p>Mientras la anotación siga vigente, el SII puede bloquearte:</p>
+  <ul>
+    <li><strong>La emisión de facturas electrónicas (DTE):</strong> sin factura no hay venta formal, y sin venta formal tu negocio se paraliza.</li>
+    <li><strong>Las devoluciones de IVA y de impuestos:</strong> si el SII te debe plata, esa plata queda congelada hasta que regularices.</li>
+    <li><strong>Créditos y trámites bancarios:</strong> bancos y proveedores revisan tu comportamiento tributario; una anotación activa es una mala señal para pedir financiamiento o abrir líneas de crédito.</li>
+  </ul>
+
+  <h2>El costo de no hacer nada: intereses y multas que corren por día</h2>
+  <p>Desde la <strong>Ley 21.713</strong>, el SII tiene más herramientas de fiscalización y los intereses y reajustes sobre deudas tributarias corren por día. Una anotación que hoy solo te bloquea la emisión de facturas, mañana puede transformarse en una multa, un cobro con intereses acumulados o incluso en una fiscalización más profunda sobre períodos anteriores.</p>
+  <p>Cada semana que pasa con la anotación activa es una semana sin facturar formalmente, con devoluciones congeladas y con el reloj de los intereses corriendo. Levantarla a tiempo es siempre más barato que esperar.</p>
+
+  <h2>La solución: levantamiento de anotación gestionado por especialistas</h2>
+  <p>Nuestro equipo revisa tu carpeta tributaria, identifica la causa exacta de la anotación y ejecuta el procedimiento correcto ante el SII para levantarla. El servicio incluye:</p>
+  <ul>
+    <li>Diagnóstico completo de tu carpeta tributaria y de la anotación específica.</li>
+    <li>Definición de la estrategia de regularización según el tipo de anotación.</li>
+    <li>Presentación y seguimiento de los antecedentes ante el SII.</li>
+    <li>Comunicación directa contigo por WhatsApp durante todo el proceso.</li>
+    <li>Confirmación formal del levantamiento y revisión de que tu carpeta quedó limpia.</li>
+  </ul>
+
+  <h2>Cómo funciona el proceso</h2>
+  <div class="step">
+    <p class="num">Paso 1</p>
+    <h3>Escríbenos por WhatsApp</h3>
+    <p>Cuéntanos tu caso. Te pedimos tu RUT y revisamos qué anotación tienes y qué la está causando.</p>
+  </div>
+  <div class="step">
+    <p class="num">Paso 2</p>
+    <h3>Diagnóstico y cotización cerrada</h3>
+    <p>Te entregamos un diagnóstico claro y un precio cerrado según el alcance de tu caso (desde $500.000 CLP, IVA incluido). Sin sorpresas después.</p>
+  </div>
+  <div class="step">
+    <p class="num">Paso 3</p>
+    <h3>Gestionamos el levantamiento ante el SII</h3>
+    <p>Preparamos y presentamos los antecedentes, y hacemos seguimiento diario. Aquí empieza a correr la garantía de 10 días hábiles.</p>
+  </div>
+  <div class="step">
+    <p class="num">Paso 4</p>
+    <h3>Carpeta limpia y a facturar</h3>
+    <p>Te confirmamos el levantamiento, verificamos que tu carpeta tributaria quedó sin observaciones y recuperas la emisión de facturas y tus devoluciones.</p>
+  </div>
+
+  <h2>Garantía estrella: 10 días hábiles o te devolvemos el 50%</h2>
+  <div class="guarantee">
+    <p><strong>Si el levantamiento no se completa dentro de los 10 días hábiles siguientes a la entrega completa de tus antecedentes, te devolvemos el 50% de lo que pagaste.</strong> Sin letra chica: el plazo corre desde que recibimos toda la información necesaria, y si faltan antecedentes te lo avisamos de inmediato para que no pierdas tiempo.</p>
+  </div>
+
+  <h2>Precio</h2>
+  <div class="price-card">
+    <p class="amount">Desde $500.000 CLP</p>
+    <p class="note">Pago único · IVA incluido · El valor final depende del alcance de tu caso y se define antes de partir, por escrito.</p>
+    <a class="cta" href="https://wa.me/56990014371?text=Hola%2C%20tengo%20una%20anotaci%C3%B3n%20en%20el%20SII%20y%20quiero%20cotizar%20el%20levantamiento%20con%20garant%C3%ADa%20de%2010%20d%C3%ADas%20h%C3%A1biles.">Cotizar por WhatsApp</a>
+  </div>
+
+  <h2>Preguntas frecuentes</h2>
+  <div class="faq-item">
+    <h3>¿Qué es una anotación en la carpeta tributaria del SII?</h3>
+    <p>Es una observación que el SII registra en tu carpeta tributaria cuando detecta inconsistencias o incumplimientos: declaraciones fuera de plazo, diferencias entre lo declarado y lo informado por terceros, domicilios no verificados o documentos rechazados. Mientras la anotación esté vigente, el SII puede bloquearte la emisión de facturas electrónicas, las devoluciones de IVA y otros trámites.</p>
+  </div>
+  <div class="faq-item">
+    <h3>¿Cuánto demora levantar una anotación en el SII?</h3>
+    <p>Con KickoffIVA, el levantamiento tiene garantía de 10 días hábiles contados desde que entregas todos los antecedentes. Si no lo logramos dentro de ese plazo, te devolvemos el 50% de lo que pagaste. El plazo final puede variar según el tipo de anotación y los tiempos de respuesta del SII, pero la garantía se mantiene.</p>
+  </div>
+  <div class="faq-item">
+    <h3>¿Qué pasa si no se logra levantar la anotación?</h3>
+    <p>Si el levantamiento no se completa dentro de los 10 días hábiles siguientes a la entrega completa de tus antecedentes, te devolvemos el 50% de lo que pagaste (cláusula 3 de los <a href="/terminos/">términos</a>). Además, te entregamos un diagnóstico claro de lo que falta y las alternativas que quedan, para que nunca quedes en la incertidumbre de en qué quedó tu caso.</p>
+  </div>
+
+  <h2>Cotiza tu caso ahora</h2>
+  <p>Cada día con la anotación activa es un día sin facturar y con intereses corriendo. Escríbenos por WhatsApp y te respondemos con el diagnóstico inicial.</p>
+  <a class="cta" href="https://wa.me/56990014371?text=Hola%2C%20tengo%20una%20anotaci%C3%B3n%20en%20el%20SII%20y%20quiero%20cotizar%20el%20levantamiento%20con%20garant%C3%ADa%20de%2010%20d%C3%ADas%20h%C3%A1biles.">Cotizar por WhatsApp</a>
+
+  <h2>Otros servicios</h2>
+  <ul class="servicios-grid">
+    <li><a href="/servicios/rebaja-multas/">Rebaja de multas injustas o desproporcionadas</a> — $189.000 CLP</li>
+    <li><a href="/servicios/regularizacion-f29/">Regularización de F29 atrasados</a> — $129.000 CLP</li>
+    <li><a href="/servicios/convenio-tesoreria/">Convenio de pago con Tesorería</a> — $249.000 CLP</li>
+    <li><a href="/#precios">Plan a Todo Evento</a> — $500.000 CLP/mes: contabilidad completa, F29, remuneraciones y defensa tributaria, para mantener tu empresa al día.</li>
+  </ul>
+</div>
+{% endblock %}

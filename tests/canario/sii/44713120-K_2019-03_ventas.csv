@@ -1,0 +1,3 @@
+Nro;Tipo Doc;Tipo Venta;Rut cliente;Razon Social;Folio;Fecha Docto;Fecha Recepcion;Fecha Acuse Recibo;Fecha Reclamo;Monto Exento;Monto Neto;Monto IVA;Monto total
+1;33;Del Giro;45662475-8;ZQXALFACLIENTE Uno Ltda;32207961462;05/03/2019;05/03/2019;;;0;2981679563;566519117;3548198680
+2;33;Del Giro;41237436-3;ZQXALFACOMPRADOR Dos SpA;59801049319;17/03/2019;17/03/2019;;;0;2685126943;510174119;3195301062

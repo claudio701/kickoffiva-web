@@ -1,0 +1,16 @@
+# Lo que `gcloud builds submit` NO sube a Cloud Build (además de lo que excluye .dockerignore al construir).
+# Sin este archivo se subirían .env (llaves de desarrollo), la base local y la sesión de wrangler.
+.gcloudignore
+.git
+.gitignore
+.venv/
+.env
+.env.*
+*.db
+__pycache__/
+.pytest_cache/
+.wrangler/
+deploy/cloudflare-estatico/
+*.zip
+
+deploy/cloudflare-estatico/.dev.vars

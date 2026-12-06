@@ -1,0 +1,64 @@
+# Variables de Cloud Run (no secretas). Producción usa el proyecto kickoffiva-prod; para otro proyecto, reemplazar
+# kickoffiva-prod por su ID (en la versión 3 lo hace el encargo con su propia plantilla).
+# Los secretos (LLAVE_DATOS, LLAVE_HMAC, RESEND_API_KEY, PROXY_SECRETO y, si corresponde, ANTHROPIC_API_KEY) NO van
+# aquí: se pasan con --set-secrets desde Secret Manager, siempre con número de versión y nunca «latest»
+# (deploy/GOOGLE-CLOUD.md, sección 2.4).
+# PROXY_SECRETO (32 caracteres o más) es el secreto que el Worker de Cloudflare manda en X-Kio-Proxy. Con
+# IP_CLIENTE_CABECERA o con PROXIES_CONFIABLES de 2 o más, la web no arranca sin él; los trabajos no lo usan.
+ENTORNO: produccion
+SITIO: https://www.kickoffiva.cl
+ORIGENES: https://www.kickoffiva.cl,https://kickoffiva.cl
+# Producción no tiene balanceador: delante de Cloud Run está el Worker de Cloudflare «kickoffiva-nuevo», que pone
+# la IP real del visitante en X-Kio-IP y el secreto en X-Kio-Proxy. La web toma la IP de IP_CLIENTE_CABECERA.
+# PROXIES_CONFIABLES solo se usa si X-Kio-IP falta o no es una IP: entonces toma el penúltimo valor de
+# X-Forwarded-For (sin comprobar que con el Worker delante ese valor sea el del visitante). Con "2" la web exige
+# PROXY_SECRETO, igual que con IP_CLIENTE_CABECERA.
+PROXIES_CONFIABLES: "2"
+# Con balanceador + Cloud Armor (anexo B de deploy/GOOGLE-CLOUD.md, no montado) sería: cf-connecting-ip
+IP_CLIENTE_CABECERA: x-kio-ip
+LLAVES_MODO: kms
+KMS_LLAVE: projects/kickoffiva-prod/locations/southamerica-west1/keyRings/kickoffiva/cryptoKeys/datos
+KMS_LLAVE_SII: projects/kickoffiva-prod/locations/southamerica-west1/keyRings/kickoffiva/cryptoKeys/claves-sii
+CLOUD_SQL_INSTANCIA: kickoffiva-prod:southamerica-west1:kickoffiva-sql
+CLOUD_SQL_USUARIO: kickoffiva-app@kickoffiva-prod.iam
+CLOUD_SQL_BASE: kickoffiva
+CLOUD_SQL_IP_PRIVADA: "1"
+# Remitente de los correos del servicio: avisos de prescripción al cliente y a los abogados, cartas al acreedor y el
+# enlace para confirmar una firma de la petición «No más abusos». Decisión del dueño del 21-11-2026. Reemplaza a
+# REMITENTE_FIRMAS («Campaña No más abusos»): si esa variable antigua todavía nombra la petición, el código no la usa.
+# La petición sigue abierta y es voluntaria (desde el 24-11-2026): las firmas se guardan cifradas y el número de
+# firmas nunca se publica. La dirección debe ser del dominio verificado en Resend (kickoffiva.cl).
+REMITENTE_AVISOS: KickoffIVA <avisos@kickoffiva.cl>
+KICKOFF_WHATSAPP_HUMANO: "56990014371"
+KIKO_PROVEEDOR: vertex                 # Claude en Vertex AI, cobrado en la cuenta de Google (Model Garden habilitado)
+ANTHROPIC_GOOGLE_CLOUD_PROJECT: kickoffiva-prod
+ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID: wrkspc_01Ww5iLJVYMimnPinootX8ns
+VERTEX_PROYECTO: kickoffiva-prod
+KIKO_MODELO: claude-sonnet-5-5         # Sonnet atiende el chat; Opus solo entrena y revisa (docs/ENTRENAR-KIDZALITO.md). Decisión del 26-11-2026
+KIKO_ESFUERZO: medium
+KIKO_FERIADOS: 2026-12-08,2026-12-25
+GA4_ID: ""
+
+# «Entra con tu celular» (código por WhatsApp) como ingreso principal de Mi IVA. Queda en "0" hasta que Meta
+# apruebe la plantilla de autenticación; mientras tanto se entra con correo y contraseña. Después: "1".
+ACCESO_CELULAR: "0"
+
+# «Entra con tu correo»: código de 6 números por correo (Resend), sin contraseña. No depende de Meta. Con "1" es el
+# ingreso principal de Mi IVA mientras ACCESO_CELULAR esté en "0"; quien quiera sigue entrando con su contraseña.
+ACCESO_CORREO: "1"
+REMITENTE_ACCESO: KickoffIVA <acceso@kickoffiva.cl>
+
+# «El cliente no sube nada»: grupos de carga manual encendidos. Quedan apagados (403 con su mensaje) la subida del
+# libro de compras y ventas (rcv), la del certificado de Tesorería (certificado) y los asientos a mano (asientos).
+# Vacío ("") apaga además lo que el cliente escribe en Sueldos (grupo remuneraciones: toda ruta que no es de
+# lectura) y en Prescripción (grupo prescripcion: calcular, guardar el diagnóstico, responder y marcar presentada);
+# las lecturas y descargas de lo ya guardado siguen funcionando.
+CARGAS_CLIENTE: prescripcion,remuneraciones
+# Enviar nombres de proveedores a la IA que ordena los gastos. "0" hasta que el dueño lo apruebe.
+CLASIFICADOR_IA: "0"
+# Filtro de mantención: "1" solo mientras se cifran los datos existentes (/api/ y /webhook/ responden 503).
+MANTENIMIENTO: "0"
+# Verificación por SMS antes de guardar la clave del SII (app/miva/verificacion_sms.py). "ninguno" deja la tarjeta de
+# la clave «En preparación» y no se guarda ninguna clave. whatsapp solo cuando Meta apruebe la plantilla, igual que
+# ACCESO_CELULAR, y con KMS_LLAVE_SII_RSA creada. Decisión del 22-11-2026.
+SMS_CANAL: ninguno

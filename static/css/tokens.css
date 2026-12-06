@@ -1,0 +1,40 @@
+/* KickoffIVA · tokens de Hallmark (marca leída de los archivos del proyecto: .hallmark/brand-spec.md).
+   Negro #0A0A0A, verde lima #A8FF1A y hueso #F4F4F0, Archivo Black + Inter. Los neutros derivan del negro y del hueso. */
+:root {
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --text-poster: clamp(3rem, 8.2vw, 7.75rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --color-error: oklch(62% 0.19 27); --color-success: oklch(78% 0.17 150);
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+
+  /* papel oscuro (el negro de la marca) */
+  --color-paper: #0A0A0A; --color-paper-2: oklch(18% 0.005 128); --color-paper-3: oklch(23% 0.006 128);
+  --color-ink: #F4F4F0; --color-ink-2: oklch(82% 0.008 107); --color-muted: oklch(70% 0.01 107);
+  --color-rule: oklch(30% 0.006 128); --color-rule-strong: oklch(52% 0.008 128);
+  /* la señal: el lima de la marca, y la tinta que va encima */
+  --color-accent: #A8FF1A; --color-accent-2: #C4FF66; --color-accent-ink: oklch(17% 0.03 128); --color-focus: oklch(90% 0.2 128);
+  --color-field: var(--color-accent); --color-field-ink: var(--color-accent-ink);
+  --color-accent-ink-2: oklch(24% 0.03 128); --color-accent-3: oklch(88% 0.2 128); --color-field-rule: oklch(45% 0.1 128);
+  /* un panel de tinta dentro de una franja clara: sus grises y su línea */
+  --color-panel-rule: oklch(32% 0.006 128); --color-panel-muted: oklch(72% 0.01 107); --color-panel-ink-2: oklch(82% 0.008 107);
+  /* el papel claro (hueso), para las franjas .claro */
+  --color-bone: #F4F4F0; --color-bone-2: oklch(93% 0.007 107); --color-bone-3: oklch(89% 0.008 107);
+  --color-bone-ink: #0A0A0A; --color-bone-ink-2: oklch(32% 0.006 128); --color-bone-muted: oklch(46% 0.01 107); --color-bone-rule: oklch(82% 0.008 107);
+
+  --font-display: "Archivo Black", "Arial Black", Impact, sans-serif; --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; --font-outlier: var(--font-body);
+  --display-weight: 400;
+  --radius-card: 12px; --radius-inner: 8px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
+  --tracking-display: -0.01em;
+}
+/* una franja clara: los mismos nombres, los valores del hueso (la sección del curso lleva su clase exacta «educa» por las pruebas) */
+.claro, #educacion-financiera {
+  --color-paper: var(--color-bone); --color-paper-2: var(--color-bone-2); --color-paper-3: var(--color-bone-3);
+  --color-ink: var(--color-bone-ink); --color-ink-2: var(--color-bone-ink-2); --color-muted: var(--color-bone-muted);
+  --color-rule: var(--color-bone-rule); --color-rule-strong: oklch(62% 0.008 128);
+  --color-focus: oklch(55% 0.17 128);
+}

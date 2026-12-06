@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block titulo %}Casos de éxito por mes | KickoffIVA{% endblock %}
+{% block descripcion %}Casos reales de negocios que se pusieron al día con el SII junto al equipo de KickoffIVA, publicados con autorización de cada persona.{% endblock %}
+{% block canonica %}{{ sitio }}/casos{% endblock %}
+{% block head_extra %}{% if not meses %}<meta name="robots" content="noindex">{% endif %}{% endblock %}
+{% block contenido %}
+<header class="hero hero-firma">
+  <div class="wrap">
+    <p class="eyebrow">Casos de éxito</p>
+    <h1 style="margin-top:16px">Negocios que ya están al día.</h1>
+    <p class="lead">Cada mes publicamos algunos casos de clientes que se pusieron al día con el SII junto a nuestro equipo.</p>
+  </div>
+</header>
+<section class="voces casos">
+  <div class="wrap">
+    {% if meses %}
+    {% for mes, casos in meses %}
+    <h2 class="casos-mes" id="mes-{{ mes }}">{{ casos[0].mes_texto | capitalize }}</h2>
+    {% include "_casos_lista.html" %}
+    {% endfor %}
+    <p class="voces-nota" style="margin-top:28px">Casos reales publicados con autorización de cada persona. Los resultados dependen de cada caso.</p>
+    {% else %}
+    <p class="lead">Todavía no hay casos publicados.</p>
+    <p style="margin-top:20px"><a class="btn btn-primary" href="/#diagnostico">Revisa tu caso gratis →</a></p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block titulo %}Página no encontrada | KickoffIVA{% endblock %}
+{% block descripcion %}Esta página no existe.{% endblock %}
+{% block head_extra %}<meta name="robots" content="noindex">{% endblock %}
+{% block enlace_canonico %}{% endblock %}{# sin índice: sin dirección canónica #}
+{% block contenido %}
+<section class="confirmar">
+  <p class="eyebrow">Error 404</p>
+  <h1 style="margin-top:14px">Esta página no existe.</h1>
+  <p>Por esto tampoco te vamos a multar.</p>
+  <a class="btn btn-primary" href="/">Volver al inicio</a>
+</section>
+{% endblock %}

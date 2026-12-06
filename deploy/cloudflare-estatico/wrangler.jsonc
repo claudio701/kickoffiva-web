@@ -1,0 +1,34 @@
+{
+  // KickoffIVA en Cloudflare (puente hasta Google Cloud): páginas estáticas + Worker con la revisión gratis sobre
+  // la base D1 «kickoffiva». La petición «No más abusos» es voluntaria y está abierta: con ORIGEN_GCP las firmas pasan
+  // a la aplicación; sin ORIGEN_GCP (sitio puente) el Worker avisa con un 503 que esa copia no puede recibirlas.
+  // Se arma con armar.py y armar_previa.py (en ese orden) y se publica con:
+  //   npx wrangler@4 deploy
+  // Secretos (wrangler secret put): LLAVE_DATOS, LLAVE_INDICE, RESEND_API_KEY. Copia de las llaves: kickoffiva-gcp/.env
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "kickoffiva-nuevo",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-04",
+  "observability": { "enabled": true },
+  // www.kickoffiva.cl va al sitio nuevo. Para volver al sitio antiguo (proyecto Pages «kickoffiva-web»,
+  // que sigue intacto con api.kickoffiva.cl): borrar esta ruta y publicar de nuevo.
+  "routes": [{ "pattern": "www.kickoffiva.cl/*", "zone_name": "kickoffiva.cl" }],
+  "assets": {
+    "directory": "dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    // Con ORIGEN_GCP, el Worker atiende TODO y lo pasa al sistema completo en Google Cloud.
+    // Para volver al sitio puente de Cloudflare: borrar ORIGEN_GCP, poner aquí ["/api/*"] y publicar.
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "kickoffiva", "database_id": "REEMPLAZAR-ID-BASE-D1" }
+  ],
+  "vars": {
+    // Remitente de los avisos (decisión del dueño, 21-11-2026). Reemplaza a «Campaña No más abusos <firmas@…>».
+    "REMITENTE": "KickoffIVA <avisos@kickoffiva.cl>",
+    "AVISOS_A": "REEMPLAZAR-CORREO-AVISOS",
+    "ORIGEN_GCP": "https://REEMPLAZAR-URL-CLOUD-RUN.a.run.app"
+  }
+}

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block titulo %}KickoffIVA{% endblock %}</title>
+<meta name="description" content="{% block descripcion %}{% endblock %}">
+{% block enlace_canonico %}<link rel="canonical" href="{% block canonica %}{{ sitio }}/{% endblock %}">{% endblock %}
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CL">
+<meta property="og:site_name" content="KickoffIVA">
+<meta property="og:title" content="{% block og_titulo %}{{ self.titulo() }}{% endblock %}">
+<meta property="og:description" content="{% block og_descripcion %}{{ self.descripcion() }}{% endblock %}">
+<meta property="og:url" content="{{ self.canonica() }}">
+<meta property="og:image" content="{{ sitio }}/static/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="KickoffIVA: Tu IVA listo el día 28. Y un equipo que te defiende del SII.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{ sitio }}/static/img/compartir.jpg">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/svg+xml" href="/static/icons/logo.svg">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="KickoffIVA">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/landing.css?v={{ version }}">
+{% block head_extra %}{% endblock %}
+</head>
+<body{% if ga4_id %} data-ga4="{{ ga4_id }}"{% endif %}>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<nav aria-label="Principal">
+  {# Fila 1: la marca, grande y centrada #}
+  <div class="cab-marca">
+    <div class="wrap">
+      <a class="logo" href="/" title="KickoffIVA, un producto de Consultora Kickoff">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="8" fill="none" stroke="#A8FF1A" stroke-width="2"/><path d="M3 29 L16 16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M16 16 l-1 5 M16 16 l-5 1" stroke="#A8FF1A" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <span>KickoffIVA<small class="by">by Consultora Kickoff</small></span>
+      </a>
+    </div>
+  </div>
+  {# Fila 2: el menú a la izquierda y los dos botones a la derecha #}
+  <div class="cab-barra">
+    <div class="wrap">
+      <ul class="cab-menu">
+        <li class="cab-desp">
+          <button class="cab-desp-btn" type="button" aria-expanded="false" aria-controls="menu-servicios" data-desplegable>Servicios <span aria-hidden="true">▾</span></button>
+          {# Servicios ordenados por institución (pedido del dueño, 22-11-2026). Mismos enlaces que el menú del celular.
+             03-12-2026 (decisión del dueño): en la primera versión solo queda el grupo SII; Tesorería, Juzgado de Policía
+             Local, Autopistas (prescripción) y «Sueldos y remuneraciones» salen del menú. #}
+          <div class="cab-desp-lista" id="menu-servicios" hidden>
+            <div class="cab-grupo">
+              <p class="cab-grupo-t" id="g-sii">SII <small>Servicio de Impuestos Internos</small></p>
+              <ul aria-labelledby="g-sii">
+                <li><a href="/mi-iva">Mi IVA</a></li>
+                <li><a href="/servicios/regularizacion-f29/">Ponte al día con el SII</a></li>
+                <li><a href="/#diagnostico">Multas y anotaciones</a></li>
+              </ul>
+            </div>
+            <ul class="cab-suelto">
+              {# la petición es voluntaria (24-11-2026): enlace discreto aquí y en el pie, nunca en el titular #}
+              <li><a href="/firma">Petición «No más abusos»</a></li>
+            </ul>
+          </div>
+        </li>
+        <li><a href="/#precios">Precios</a></li>
+        <li><a href="/curso">Curso para niños</a></li>
+        <li><a href="/mi-iva">Ingresar</a></li>
+      </ul>
+      <div class="nav-acciones">
+        <button class="btn-menu" type="button" aria-expanded="false" aria-controls="menu-movil" data-menu>☰ Menú</button>
+        <a class="btn btn-equipo" href="/#equipo"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 19c.6-3.3 3-5 6-5s5.4 1.7 6 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="17" cy="9" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 14c2.4.2 4 1.7 4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>El equipo</a>
+        <a class="btn btn-primary btn-registro" href="/mi-iva#registro">Regístrate</a>
+      </div>
+    </div>
+  </div>
+  <div class="menu-movil" id="menu-movil" hidden>
+    <a href="#" data-instalar hidden>📲 Instalar la app en mi teléfono</a>
+    <p class="menu-movil-t">Servicios</p>
+    {# acordeón nativo: cada grupo se abre con toque, Enter o Espacio, y el lector de pantalla anuncia si está abierto #}
+    <details class="menu-grupo">
+      <summary>SII <small>Servicio de Impuestos Internos</small></summary>
+      <a href="/mi-iva">Mi IVA</a>
+      <a href="/servicios/regularizacion-f29/">Ponte al día con el SII</a>
+      <a href="/#diagnostico">Multas y anotaciones</a>
+    </details>
+    <p class="menu-movil-t">KickoffIVA</p>
+    <a href="/#precios">Precios</a>
+    <a href="/curso">Curso para niños</a>
+    <a href="/mi-iva">Ingresar</a>
+    <a href="/firma">Petición «No más abusos»</a>
+  </div>
+</nav>
+
+<div class="instalar-barra" id="instalar-barra" hidden>
+  <img src="/static/icons/icono-192.png" alt="" width="44" height="44" loading="lazy">
+  <p><b>KickoffIVA en tu celular</b> Como una app, gratis.</p>
+  <button class="btn btn-primary" type="button" data-instalar>Instalar</button>
+  <button class="instalar-cerrar" type="button" aria-label="No por ahora" data-instalar-cerrar>✕</button>
+</div>
+<div class="instalar-ios" id="instalar-ios" hidden role="dialog" aria-labelledby="ios-t">
+  <div class="instalar-ios-caja">
+    <h2 id="ios-t">Instálala en tu iPhone</h2>
+    <ol>
+      <li>Toca el botón <b>Compartir</b> <span aria-hidden="true">⬆️</span> abajo en Safari.</li>
+      <li>Elige <b>«Agregar a inicio»</b>.</li>
+      <li>Toca <b>«Agregar»</b>. ¡Listo! KickoffIVA queda en tu pantalla.</li>
+    </ol>
+    <button class="btn btn-primary" type="button" data-instalar-cerrar style="width:100%;justify-content:center">Entendido</button>
+  </div>
+</div>
+
+<main id="contenido">
+{% block contenido %}{% endblock %}
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b style="color:#fff">KickoffIVA</b> · un producto de <a href="https://kickoff.cl/" rel="noopener">Consultora Kickoff</a><br>Consultora Kickoff SpA · RUT 78.433.573-9 · Santa Beatriz 111, of. 607-608, Providencia, Santiago</div>
+    <div>
+      <a href="/servicios/levantamiento-anotaciones/">Levantamiento de anotaciones</a> ·
+      <a href="/servicios/rebaja-multas/">Rebaja de multas</a> ·
+      <a href="/servicios/regularizacion-f29/">Regularización F29</a> ·
+      <a href="/servicios/convenio-tesoreria/">Convenio Tesorería</a> ·
+      <a href="/revision-gratis">Revisión gratis</a><br>
+      <a href="/firma">Petición «No más abusos»</a> · <a href="/terminos/">Términos</a> · <a href="/privacidad/">Privacidad</a>
+      {% if ga4_id %} · <a href="#" data-cookies-abrir>Cookies</a>{% endif %}
+    </div>
+  </div>
+</footer>
+
+
+{% if ga4_id %}
+<div class="cookies" id="cookies" hidden role="dialog" aria-labelledby="cookies-t">
+  <p id="cookies-t"><b style="color:#fff">¿Nos dejas medir las visitas?</b> Usamos Google Analytics solo si aceptas, para saber qué partes del sitio sirven. Sin publicidad. <a href="/privacidad/" style="color:var(--arrow)">Privacidad</a></p>
+  <div class="acciones">
+    <button class="btn btn-primary" type="button" data-cookies="si">Aceptar</button>
+    <button class="btn btn-ghost" type="button" data-cookies="no">Rechazar</button>
+  </div>
+</div>
+{% endif %}
+
+<script src="/static/js/sitio.js?v={{ version }}" defer></script>
+{% block chat %}<script src="/static/js/kiko-widget.js?v={{ version }}" data-api="" data-color="#A8FF1A" data-fondo="#0A0A0A" defer></script>{% endblock %}
+{% block scripts %}{% endblock %}
+</body>
+</html>

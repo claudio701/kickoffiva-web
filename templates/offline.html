@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block titulo %}Sin conexión | KickoffIVA{% endblock %}
+{% block descripcion %}No hay conexión a internet.{% endblock %}
+{% block head_extra %}<meta name="robots" content="noindex">{% endblock %}
+{% block enlace_canonico %}{% endblock %}{# sin índice: sin dirección canónica #}
+{% block contenido %}
+<section class="confirmar">
+  <img src="/static/icons/logo.svg" alt="" width="96" height="96">
+  <h1 style="margin-top:18px">Sin señal</h1>
+  <p>El asistente de KickoffIVA no puede responder sin internet. Revisa tu conexión y vuelve a intentar.</p>
+  <a class="btn btn-primary" href="/">Intentar de nuevo</a>
+</section>
+{% endblock %}

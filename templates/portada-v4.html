@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KickoffIVA: tu IVA el día 28 y acompañamiento ante el SII</title>
+<meta name="description" content="Tu IVA calculado el día 28, antes que la propuesta del SII. Si te llega una multa, una anotación o una citación, la revisa un equipo de contadores, tributaristas y abogados. Precios publicados con IVA incluido.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0c1925">
+<link rel="icon" type="image/svg+xml" href="/static/icons/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/portada-v4.css?v={{ version }}">
+</head>
+{# Portada con el diseño de la propuesta v4 (29-11-2026, aprobado por el dueño para revisar en el sitio de prueba).
+   Vista previa: /portada-v4, fuera del sitemap y con noindex. Los textos son los mismos de inicio.html (A1-A3 según
+   la conexión con el SII); el diagnóstico y la calculadora usan sitio.js sin cambios, con los mismos id. Kidzalito
+   sale solo en la sección del curso (decisiones del 22 y 25-11-2026). -#}
+{% set sii_conectable = conexion_sii_lista() -%}
+<body{% if ga4_id %} data-ga4="{{ ga4_id }}"{% endif %}>
+<a class="v4-skip" href="#contenido">Saltar al contenido</a>
+<div class="v4-top">Vista previa del diseño nuevo · solo para revisión</div>
+<header class="v4-dark" id="inicio">
+  <div class="v4-shell v4-head">
+    <a class="v4-brand" href="/" title="KickoffIVA, un producto de Consultora Kickoff">kickoff<b>IVA</b></a>
+    <nav class="v4-nav" aria-label="Principal">
+      <a href="#diagnostico">Diagnóstico</a><a href="#calculadora">Calculadora</a><a href="#precios">Precios</a><a href="#como-funciona">Cómo funciona</a><a href="#equipo">El equipo</a>
+    </nav>
+    <details class="v4-menu"><summary>Menú</summary>
+      <nav aria-label="Menú del celular">
+        <a href="#diagnostico">Diagnóstico</a><a href="#calculadora">Calculadora</a><a href="#precios">Precios</a><a href="#como-funciona">Cómo funciona</a><a href="#equipo">El equipo</a><a href="/curso">Curso para niños</a><a href="/mi-iva">Ingresar</a>
+      </nav>
+    </details>
+    <div class="v4-head-acc"><a class="v4-login" href="/mi-iva">Ingresar</a><a class="v4-btn" href="/mi-iva#registro">Regístrate</a></div>
+  </div>
+  <div class="v4-shell v4-hero">
+    <div class="v4-hero-txt">
+      <p class="v4-eyebrow">Contabilidad y asesoría tributaria para pymes</p>
+      <h1>Tu IVA listo el día 28. <em>Y un equipo que te ayuda a estar al día.</em></h1>
+      <p class="v4-lead"><b>Sabes cuánto pagas antes de que llegue la propuesta del SII.</b> Y si te llega una multa, una anotación o una citación, la revisan nuestros contadores, tributaristas y abogados, con precios cerrados y publicados.</p>
+      <div class="v4-ctas">
+        <a class="v4-btn" href="#diagnostico">Revisa tu caso gratis</a>
+        <a class="v4-link" href="/mi-iva#registro">{% if sii_conectable %}O crea tu cuenta y mira tu IVA del mes{% else %}O crea tu cuenta: la conexión con el SII todavía está en preparación{% endif %}</a>
+      </div>
+      <p class="v4-precio">Servicios puntuales desde <b>$129.000</b>. Plan mensual <b>$500.000</b>, IVA incluido y sin permanencia.</p>
+      <div class="v4-trust"><span>Gratis, sin registro y sin correo</span><span>Respuesta en 24 h hábiles</span><span>+8 años y +5.000 empresas asesoradas</span></div>
+    </div>
+    <figure class="v4-panel" aria-label="Ejemplo de Mi IVA: débito, crédito e IVA a pagar del mes, y el calendario del mes">
+      <div class="v4-panel-head">MI IVA <span>Ejemplo</span></div>
+      <div class="v4-panel-body">
+        <p class="v4-panel-lbl">Cierre KickoffIVA</p>
+        <p class="v4-panel-t">Tu IVA del mes, calculado.</p>
+        <div class="v4-iva"><div><span>Débito fiscal (ventas)</span><b>$1.240.000</b></div><div><span>Crédito fiscal (compras)</span><b>−$670.000</b></div><div class="tot"><span>IVA a pagar</span><b>$570.000</b></div></div>
+        <ul class="v4-cal" role="list"><li class="hoy"><b>28</b>Cierre KickoffIVA: tu IVA ya calculado</li><li><b>~5</b>Propuesta del SII: tú ya lo sabías</li><li><b>12 y 20</b>Declaración y pago, con la caja lista</li></ul>
+        <figcaption class="v4-demo">Montos de ejemplo</figcaption>
+      </div>
+    </figure>
+  </div>
+</header>
+
+<main id="contenido">
+<section class="v4-caminos v4-shell" aria-labelledby="caminos-t">
+  <h2 id="caminos-t" class="v4-oculto">¿Qué necesitas hoy?</h2>
+  <a href="#diagnostico"><b>Me llegó algo del SII</b><span>Multa, anotación o citación. Te decimos qué hacer y cuánto cuesta, gratis.</span><i aria-hidden="true">↗</i></a>
+  <a href="#calculadora"><b>Me atrasé con mi F29</b><span>Mueve los datos y mira cuánto te cuesta el atraso.</span><i aria-hidden="true">↗</i></a>
+  {# decisión del dueño 03-12-2026: la tarjeta de las guías (Tesorería, PREVIRED, multas, autopistas) salió del código #}
+  <a href="/mi-iva#registro"><b>Quiero saber mi IVA</b><span>{% if sii_conectable %}Crea tu cuenta gratis y ve tu IVA del mes.{% else %}Crea tu cuenta gratis. La conexión con el SII todavía está en preparación.{% endif %}</span><i aria-hidden="true">↗</i></a>
+</section>
+
+<section id="como-funciona" class="v4-sec" aria-labelledby="como-t">
+  <div class="v4-wrap">
+    <div class="v4-cabeza"><div><p class="v4-kicker">Cómo funciona</p><h2 id="como-t">El sistema calcula. El equipo te acompaña.</h2></div></div>
+    <ol class="v4-pasos">
+      <li><span class="v4-n">1</span><h3>Conectas tu SII una vez</h3><p>{% if sii_conectable %}Ingresas tú tu clave del SII dentro de tu cuenta, cifrada; nunca se la pasas a nadie de Kickoff. El sistema lee tus facturas, compras y notas de crédito todos los días.{% else %}Ingresas tú tu clave del SII dentro de tu cuenta, cifrada; nunca se la pasas a nadie de Kickoff. La conexión con el SII todavía está en preparación. <a href="https://wa.me/{{ wa_humano }}?text={{ 'Hola, quiero conectar mi empresa con el SII. ¿Me ayudan?' | urlencode }}" rel="noopener" target="_blank">Escríbenos</a> y te avisamos apenas puedas conectar tu empresa.{% endif %}</p></li>
+      <li><span class="v4-n">2</span><h3>El día 28 tienes tu IVA</h3><p>Antes que la propuesta del SII. Ordenas la caja con tiempo, no con sustos.</p></li>
+      <li><span class="v4-n">3</span><h3>Si algo se tuerce, entra el equipo</h3><p>Multa, anotación o fiscalización: el caso lo toma un tributarista o abogado de Kickoff, con nombre y apellido.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="diagnostico" class="v4-sec v4-diag" aria-labelledby="diag-t">
+  <div class="v4-wrap v4-diag-grid">
+    <div class="v4-diag-txt">
+      <p class="v4-kicker">Diagnóstico gratis · 2 minutos</p>
+      <h2 id="diag-t">¿Qué problema tienes con el SII?</h2>
+      <p class="v4-sub">Marca todo lo que aplique. Te decimos qué derecho tienes, qué hacemos nosotros y cuánto cuesta. Sin registro y sin correo.</p>
+    </div>
+    <div class="v4-card">
+      <fieldset class="symptoms">
+        <legend>Mi situación</legend>
+        <label class="sym"><input type="checkbox" value="anotacion"><span>Tengo una anotación en el SII</span></label>
+        <label class="sym"><input type="checkbox" value="multa"><span>Me cursaron una multa que encuentro injusta</span></label>
+        <label class="sym"><input type="checkbox" value="f29"><span>Tengo F29 sin declarar o atrasados</span></label>
+        <label class="sym"><input type="checkbox" value="tesoreria"><span>Tengo deuda con Tesorería</span></label>
+        <label class="sym"><input type="checkbox" value="devolucion"><span>Me retienen una devolución</span></label>
+        <label class="sym"><input type="checkbox" value="fiscalizacion"><span>Me llegó una citación o notificación del SII</span></label>
+        <label class="sym"><input type="checkbox" value="facturas"><span>No puedo emitir facturas o me restringieron el timbraje</span></label>
+      </fieldset>
+      <div class="result" id="resultado" aria-live="polite">
+        <div class="empty"><div>
+          <p class="empty-t">Marca lo que te pasa y te mostramos:</p>
+          <ol class="empty-pasos"><li>Qué derecho tienes.</li><li>Qué hacemos nosotros.</li><li>Cuánto cuesta.</li></ol>
+          <p class="empty-nota">Tranquilo: por esto no te vamos a multar.</p>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="calculadora" class="v4-sec v4-calc-sec" aria-labelledby="calc-t">
+  <div class="v4-wrap">
+    <div class="v4-cabeza"><div><p class="v4-kicker">Calculadora con la ley en la mano</p><h2 id="calc-t">¿Cuánto te está costando el atraso?</h2></div><p>Usa las reglas del artículo 97 del Código Tributario. Mueve los datos y mira tu número.</p></div>
+    <div class="v4-calc">
+      <div class="v4-card">
+        <div class="field">
+          <span class="v4-campo-t">Tu situación</span>
+          <div class="seg" role="group" aria-label="Situación del F29">
+            <button type="button" data-modo="no_pague" aria-pressed="true">Declaré, pero no pagué</button>
+            <button type="button" data-modo="no_declare" aria-pressed="false">No declaré</button>
+          </div>
+        </div>
+        <div class="field"><label for="iva">IVA a pagar del mes <output id="o-iva" for="iva"></output></label><input type="range" id="iva" min="50000" max="5000000" step="10000" value="570000"></div>
+        <div class="field"><label for="meses">Meses de atraso <output id="o-meses" for="meses"></output></label><input type="range" id="meses" min="1" max="24" step="1" value="2"></div>
+        <div class="field"><label for="tasa">Interés anual referencial <output id="o-tasa" for="tasa"></output></label><input type="range" id="tasa" min="0" max="25" step="0.1" value="7.7">
+          <p class="fine">Tasa publicada por el SII para julio a diciembre de 2026: 7,70% anual (art. 53 del Código Tributario). <a href="https://www.sii.cl/valores_y_fechas/otros_valores/tasa_interes_penal_diario.html" target="_blank" rel="noreferrer">Ver tasas vigentes</a>. Si el atraso abarca otros semestres, esta cifra es solo referencial: el SII aplica la tasa de cada período.</p></div>
+      </div>
+      <div class="calc-out" aria-live="polite">
+        <p class="v4-kicker">Total por atraso (sin el impuesto)</p>
+        <div class="big" id="total">$0</div>
+        <dl>
+          <dt id="l-multa">Multa</dt><dd id="multa"></dd>
+          <dt>Interés estimado</dt><dd id="interes"></dd>
+          <dt hidden>Total por atraso (sin el impuesto)</dt><dd id="recargo" hidden></dd>
+        </dl>
+        <a class="v4-btn v4-btn-full" id="calc-wa" href="https://wa.me/{{ wa_humano }}" rel="noopener">Quiero que revisen mi caso</a>
+        <p class="note" id="regla"></p>
+        <p class="note">Estimación referencial: no incluye reajuste IPC ni condonaciones, y no constituye asesoría tributaria. El monto real lo calculamos con tus datos del SII.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="precios" class="v4-sec" aria-labelledby="precios-t">
+  <div class="v4-wrap">
+    <div class="v4-cabeza"><div><p class="v4-kicker">Claro desde el principio</p><h2 id="precios-t">Precios cerrados, con IVA incluido.</h2></div><p>¿Tienes un solo problema? Elige un servicio puntual. ¿Quieres olvidarte del SII todo el año? Plan a Todo Evento.</p></div>
+    <div class="v4-precios">
+      <article class="v4-card">
+        <p class="v4-mini">Cuando lo necesitas</p>
+        <h3>Servicios puntuales</h3>
+        <ul class="v4-tarifas" role="list">
+          <li><a href="/servicios/levantamiento-anotaciones/">Levantamiento de anotación</a><b>desde $500.000</b></li>
+          <li><a href="/servicios/rebaja-multas/">Rebaja de multa</a><b>$189.000</b></li>
+          <li><a href="/servicios/regularizacion-f29/">Regularización de F29</a><b>$129.000</b></li>
+          <li><a href="/servicios/convenio-tesoreria/">Convenio con Tesorería</a><b>$249.000</b></li>
+        </ul>
+        <p class="fine">Un problema, un precio cerrado. Sin horas cobradas. <a href="#diagnostico">¿Cuál necesito? Haz el diagnóstico</a></p>
+      </article>
+      <article class="v4-plan">
+        <p class="v4-mini">Acompañamiento mensual</p>
+        <h3>Plan a Todo Evento</h3>
+        <p class="v4-plan-precio">$500.000 <span>al mes</span></p>
+        <p class="fine">IVA incluido, sin permanencia. Para empresas con ventas hasta 1.000 UF al mes y hasta 5 trabajadores.</p>
+        <ul role="list">
+          <li>Contabilidad completa y F29 declarado y pagado en fecha</li>
+          <li>Remuneraciones de hasta 5 trabajadores</li>
+          <li>Te acompañamos ante el SII en multas, anotaciones y fiscalizaciones</li>
+          <li>Reclamos ante el SII y Tribunales Tributarios</li>
+          <li>Respuesta en 24 h hábiles</li>
+        </ul>
+        <a class="v4-btn" href="https://wa.me/{{ wa_humano }}?text={{ 'Hola, quiero el Plan a Todo Evento.' | urlencode }}" rel="noopener">Quiero el plan</a>
+      </article>
+    </div>
+    <div class="v4-garantia">
+      <div><h3>Garantía de levantamiento</h3><p>Si el levantamiento no se completa dentro de los 10 días hábiles siguientes a la entrega completa de tus antecedentes, te devolvemos el 50% de lo que pagaste. Está en la <a href="/terminos/">cláusula 3 de los términos</a> y en tu contrato.</p></div>
+      <div class="v4-garantia-cifras"><div><b>10 días hábiles</b><span>desde que entregas todos tus antecedentes</span></div><div><b>50% de lo pagado</b><span>te devolvemos si no se cumple</span></div></div>
+    </div>
+    <p class="fine">Precios con IVA incluido y respuesta en 24 h hábiles. El alcance de cada servicio está en los <a href="/terminos/">términos del servicio</a>.</p>
+  </div>
+</section>
+
+<section class="v4-clave" aria-labelledby="clave-t">
+  <div class="v4-wrap v4-clave-grid">
+    <h2 id="clave-t">Tu clave del SII nunca te la pediremos por chat.</h2>
+    <ul role="list">
+      <li>Toda tu información se guarda cifrada, no solo la clave.</li>
+      <li>Tu clave del SII la ingresas tú en tu cuenta de Mi IVA; nunca se la pasas a nadie de Kickoff.</li>
+      <li>Al escribirla en Mi IVA, se cifra en tu propio computador o celular antes de enviarse. Nadie del equipo Kickoff la ve. Se usa de forma automática solo para entrar al SII y traer tus compras y ventas (más detalle en la <a href="/privacidad/">Política de privacidad</a>).</li>
+      <li>Si guardas tu clave, en tu Mi SII puedes revisar cuándo se usó: los ingresos del sistema para traer tus compras y ventas pueden aparecer ahí, y somos nosotros.</li>
+      <li>Nadie de KickoffIVA te pedirá tu clave por chat, correo, teléfono ni WhatsApp. Si alguien lo hace en nuestro nombre, no la entregues y avísanos.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="equipo" class="v4-sec" aria-labelledby="equipo-t">
+  <div class="v4-wrap v4-equipo">
+    <div>
+      <p class="v4-kicker">Personas a tu lado</p>
+      <h2 id="equipo-t">Personas con nombre, no un algoritmo.</h2>
+      <p class="v4-sub">KickoffIVA es el sistema de Consultora Kickoff, que lleva más de 8 años con la contabilidad, lo tributario y lo legal de más de 5.000 empresas chilenas. Responde bien porque atrás hay gente.</p>
+      <p class="v4-press">Como se vio en Diario Financiero y El Mercurio.</p>
+    </div>
+    {% if equipo %}
+    <ul class="v4-roster" role="list">
+      {% for p in equipo %}
+      <li>{% if p.foto %}<img src="{{ p.foto }}" alt="{{ p.nombre }}" width="56" height="56" loading="lazy">{% else %}<span class="v4-ini" aria-hidden="true">{{ p.iniciales }}</span>{% endif %}<div><b>{{ p.nombre }}</b><small>{{ p.cargo }}{% if p.estudios %} · {{ p.estudios }}{% endif %}</small></div></li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </div>
+</section>
+
+<section id="preguntas" class="v4-sec" aria-labelledby="faq-t">
+  <div class="v4-wrap v4-faq">
+    <div><p class="v4-kicker">Preguntas frecuentes</p><h2 id="faq-t">Lo que pregunta toda pyme antes de partir</h2></div>
+    <div class="v4-faq-lista">
+      {% for p in faq %}<details><summary>{{ p.pregunta }}</summary><p>{{ p.respuesta | replace("la Política de privacidad", 'la <a href="/privacidad/">Política de privacidad</a>' | safe) }}</p></details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="v4-gratis" aria-label="Casos gratis para personas sin recursos">
+  <div class="v4-wrap"><p>¿No tienes recursos y necesitas ponerte al día con el SII? Te acompañamos: cada mes tomamos 5 casos gratis de personas sin recursos. <a href="https://wa.me/56990014371?text=Hola%2C%20quiero%20postular%20a%20uno%20de%20los%205%20casos%20gratis%20del%20mes." rel="noopener" target="_blank">Postula por WhatsApp</a></p></div>
+</section>
+
+{# Kidzalito: solo aquí, en su sección del curso, sin temas de impuestos (decisiones del 22 y 25-11-2026). Se mueve con
+   portada.js (data-vivo) mientras está a la vista. #}
+<section id="educacion-financiera" class="v4-sec" aria-labelledby="educa-t">
+  <div class="v4-wrap v4-kid">
+    <div class="v4-kid-txt">
+      <p class="v4-kicker">El lado simple de las cuentas</p>
+      <h2 id="educa-t">Un curso gratis para aprender en familia.</h2>
+      <p class="v4-sub">Educación financiera para niños: de dónde sale la plata, cómo ahorrar con una meta y cómo anotar lo que entra y lo que sale. Son 8 lecciones cortas, con juegos para la casa y fichas para imprimir.</p>
+      <ul class="v4-chips" role="list"><li>8 lecciones</li><li>Gratis</li><li>Para niños y sus papás</li></ul>
+      <a class="v4-btn" href="/curso">Ver el curso gratis</a>
+    </div>
+    <figure class="v4-kid-fig" data-vivo>
+      <p class="v4-kid-globo">¡La educación financiera parte desde niño!</p>
+      <img src="/static/img/kiko-grande.jpg" alt="Kidzalito, el personaje del curso: un niño en caricatura con polera negra" width="540" height="675" loading="lazy">
+      <figcaption>Kidzalito, gestor de los cursos para niños</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="v4-final" aria-labelledby="final-t">
+  <div class="v4-wrap v4-final-in">
+    <div>
+      <p class="v4-kicker">Empecemos por lo importante</p>
+      <h2 id="final-t">Ponte al día con el SII, con un equipo a tu lado.</h2>
+      <p>Cuéntanos qué te está pasando. Te decimos en qué está tu empresa, qué derecho tienes y cuánto cuesta ordenarla, sin compromiso. {% if kiko_ia_activa() %}Si prefieres, el asistente de KickoffIVA te responde aquí mismo, en el chat; si tu caso lo necesita, te conectamos con el equipo por WhatsApp.{% else %}Si prefieres, escríbele al asistente y te conectamos con el equipo por WhatsApp.{% endif %}</p>
+    </div>
+    <div class="v4-final-acc"><a class="v4-btn v4-btn-dark" href="#diagnostico">Revisa tu caso gratis</a><button class="v4-link-dark" type="button" data-abrir-asistente>Escríbele al asistente</button></div>
+  </div>
+</section>
+</main>
+
+<footer class="v4-pie">
+  <div class="v4-wrap v4-pie-in">
+    <div><a class="v4-brand" href="/">kickoff<b>IVA</b></a><p>Un producto de <a href="https://kickoff.cl/" rel="noopener">Consultora Kickoff</a><br>Consultora Kickoff SpA · RUT 78.433.573-9 · Santa Beatriz 111, of. 607-608, Providencia, Santiago</p></div>
+    <nav aria-label="Pie de página">
+      <a href="/servicios/levantamiento-anotaciones/">Levantamiento de anotaciones</a><a href="/servicios/rebaja-multas/">Rebaja de multas</a><a href="/servicios/regularizacion-f29/">Regularización F29</a><a href="/servicios/convenio-tesoreria/">Convenio Tesorería</a><a href="/revision-gratis">Revisión gratis</a><a href="/terminos/">Términos</a><a href="/privacidad/">Privacidad</a>{% if ga4_id %}<a href="#" data-cookies-abrir>Cookies</a>{% endif %}
+    </nav>
+  </div>
+</footer>
+
+{% if ga4_id %}
+<div class="cookies" id="cookies" hidden role="dialog" aria-labelledby="cookies-t">
+  <p id="cookies-t"><b>¿Nos dejas medir las visitas?</b> Usamos Google Analytics solo si aceptas, para saber qué partes del sitio sirven. Sin publicidad. <a href="/privacidad/">Privacidad</a></p>
+  <div class="acciones"><button class="v4-btn" type="button" data-cookies="si">Aceptar</button><button class="v4-link-dark" type="button" data-cookies="no">Rechazar</button></div>
+</div>
+{% endif %}
+<script src="/static/js/sitio.js?v={{ version }}" defer></script>
+<script src="/static/js/kiko-widget.js?v={{ version }}" data-api="" data-color="#D0F55C" data-fondo="#0C1925" defer></script>
+<script src="/static/js/portada.js?v={{ version }}" defer></script>
+</body>
+</html>

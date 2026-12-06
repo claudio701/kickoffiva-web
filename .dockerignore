@@ -1,0 +1,12 @@
+.venv
+.env
+.env.*
+*.db
+__pycache__
+.pytest_cache
+.wrangler
+.git
+tests
+docs
+deploy
+*.zip

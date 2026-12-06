@@ -1,0 +1,382 @@
+{% extends "base.html" %}
+{% block titulo %}Pide tu revisión gratis de tu situación con el SII | KickoffIVA{% endblock %}
+{# «antes de contratar» y no «antes de firmar»: tests/test_sitio.py rechaza la palabra «firmar» en la portada (regla de la petición) #}
+{% block descripcion %}{% if conexion_sii_lista() %}Pide tu revisión gratis con tus compras y ventas del SII. Calculadora de multa por F29 gratis, sin registro. Precio publicado antes de contratar, si lo hay.{% else %}Pide tu revisión gratis al equipo de Kickoff. Calculadora de multa por F29 gratis, sin registro. Precio publicado antes de contratar, si el servicio lo tiene.{% endif %}{% endblock %}
+{# Portada rediseñada con Hallmark (03-12-2026, copia de trabajo): static/css/portada.css se carga solo aquí, después de
+   landing.css, y trae tokens.css y base.css. El menú, el pie y el chat siguen saliendo de base.html y landing.css.
+   Texto final montado el 03-12-2026 (narrativa, SEO y cumplimiento): la portada ya no promete el IVA el día 28 ni
+   plazos de respuesta; Mi IVA se presenta en preparación. #}
+{% block head_extra %}
+<link rel="stylesheet" href="/static/css/portada.css?v={{ version }}">
+<script type="application/ld+json">{{ ld_organizacion | tojson }}</script>
+{# textos aprobados por el dueño el 03-12-2026: la pregunta del IVA el día 28 no se muestra; lo que lee Google es lo que se ve #}
+{% set ns = namespace(faq=[]) %}{% for q in ld_faq.mainEntity %}{% if not q.name.startswith("¿Cómo calculan mi IVA el día 28") %}{% set ns.faq = ns.faq + [q] %}{% endif %}{% endfor %}
+<script type="application/ld+json">{{ dict(ld_faq, mainEntity=ns.faq) | tojson }}</script>
+{% endblock %}
+{% block contenido %}
+{# ¿Se puede conectar hoy una empresa con el SII? (regla común, app/miva/verificacion_sms.py). Se lee una vez por
+   visita; el texto final de la portada (03-12-2026) presenta Mi IVA en preparación sin depender de esta regla, pero
+   la variable se conserva para las plantillas y pruebas que la esperan. -#}
+{% set sii_conectable = conexion_sii_lista() -%}
+{# 03-12-2026 (texto final de cumplimiento, flujo con clave): mientras la conexión esté en preparación la revisión se pide
+   en /revision-gratis; con la conexión lista, creando la cuenta en Mi IVA. Sin Mandatario Digital (decisión del dueño). -#}
+{% set destino_revision = '/mi-iva#registro' if sii_conectable else '/revision-gratis' -%}
+<header class="hero hero-portada">
+  <div class="container kp-hero">
+    <div class="kp-hero__texto" style="--i:0">
+      <h1>Ordena tu problema con el SII.</h1>
+      <p class="lead">{% if sii_conectable %}Crea tu cuenta, ingresa tú tu clave del SII y pide tu revisión gratis. Evaluamos cada caso.{% else %}Pide tu revisión gratis. Evaluamos cada caso y, si lo tomamos, te escribimos por correo.{% endif %} <em>Y un equipo que te ayuda a estar al día.</em></p>
+    </div>
+    {# Los tres caminos de siempre («¿Qué necesitas hoy?», decisión del dueño del 30-11-2026): la acción de la primera pantalla. #}
+    <ul class="kp-caminos" role="list" aria-label="¿Qué necesitas hoy?" style="--i:1">
+      <li><a class="camino principal" href="{{ destino_revision }}"><b>Me llegó algo del SII</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><span>Pide tu revisión gratis (con registro).</span></a></li>
+      <li><a class="camino principal" href="#calculadora"><b>Me atrasé con mi F29</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><span>Calcula tu multa de forma referencial, gratis y sin registro.</span></a></li>
+      <li><a class="camino principal" href="#como-funciona"><b>{% if sii_conectable %}Mi IVA trae tus compras y ventas del SII{% else %}Mi IVA aún no está disponible{% endif %}</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><span>{% if sii_conectable %}Mira cómo funciona.{% else %}Mira cómo será.{% endif %}</span></a></li>
+    </ul>
+    <div class="kp-hero__accion" style="--i:2">
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="{{ destino_revision }}">Quiero mi revisión gratis</a>
+        <a class="btn btn-ghost" href="https://wa.me/{{ wa_humano }}" rel="noopener">Escribir por WhatsApp</a>
+      </div>
+      <p class="fine">{% if sii_conectable %}Te llega un código y, con otro código, ingresas tú tu clave del SII dentro de tu cuenta. Nadie del equipo la ve. El sistema la usa solo para traer tus compras y ventas del SII.{% else %}Por ahora no necesitas ingresar tu clave del SII: dejas tus datos y, si tomamos tu caso, te escribimos por correo.{% endif %}</p>
+    </div>
+    <ul class="trust-row" role="list" style="--i:3"><li>Consultora Kickoff SpA, Providencia</li><li>Servicios con precio publicado antes de contratar</li><li>Calculadora gratis, sin registro</li></ul>
+  </div>
+</header>
+
+<section id="diagnostico" class="radar claro" aria-labelledby="diag-t">
+  <div class="container kp-diag">
+    <div class="kp-diag__in">
+      <h2 id="diag-t">Marca tu situación y ve tu camino</h2>
+      <p class="lead">Orientación en pantalla, gratis y sin registro. Para la revisión con tus datos en el SII, te registras.</p>
+      <fieldset class="symptoms">
+        <legend>Mi situación</legend>
+        <label class="sym"><input type="checkbox" value="anotacion"><span>Anotación en el SII</span></label>
+        <label class="sym"><input type="checkbox" value="multa"><span>Multa que creo injusta</span></label>
+        <label class="sym"><input type="checkbox" value="f29"><span>F29 sin declarar o atrasados</span></label>
+        {# tests/test_sitio.py exige la frase «Tengo deuda con Tesorería» en la portada; el panel de resultado dice «Deuda con Tesorería» #}
+        <label class="sym"><input type="checkbox" value="tesoreria"><span>Tengo deuda con Tesorería</span></label>
+        <label class="sym"><input type="checkbox" value="devolucion"><span>Devolución retenida</span></label>
+        <label class="sym"><input type="checkbox" value="fiscalizacion"><span>Citación o notificación del SII</span></label>
+        <label class="sym"><input type="checkbox" value="facturas"><span>No puedo emitir facturas (timbraje restringido)</span></label>
+      </fieldset>
+    </div>
+    <div class="kp-diag__out">
+      <div class="result kp-resultado" id="resultado" aria-live="polite">
+        <div class="empty"><div>
+          <p class="empty-t">Marca lo que te pasa y te mostramos:</p>
+          <ol class="empty-pasos"><li>El servicio y su precio, si lo tiene publicado.</li><li>Cómo seguir si tu caso necesita cotización.</li><li>Qué dice la ley sobre tu situación.</li></ol>
+          <p class="empty-nota">Después, regístrate para pedir tu revisión gratis. Es una orientación inicial, no una asesoría.</p>
+        </div></div>
+      </div>
+      <p class="fine">El botón de WhatsApp abre el chat con tu selección. Tú decides si lo envías.</p>
+    </div>
+  </div>
+</section>
+
+<section id="como-funciona" class="pt-pasos kp-l" aria-labelledby="como-t">
+  <div class="container kp-sistema">
+    {# El mes como calendario, tal como será con Mi IVA (en preparación): el 28 es el cierre de KickoffIVA; cerca del 5 llega la propuesta del SII; el 12 y el 20 se declara y paga. #}
+    <figure class="pt-cal" aria-label="Así será el mes con Mi IVA, en preparación: el día 28, cierre KickoffIVA con tu IVA calculado; cerca del día 5, propuesta del SII; los días 12 y 20, declaración y pago">
+      <p class="pt-cal__mes">Así será el mes con Mi IVA (en preparación)</p>
+      <ol class="pt-cal__dias" aria-hidden="true">
+        <li class="hoy">28</li><li>29</li><li>30</li><li>1</li><li>2</li><li>3</li><li>4</li><li class="sii">5</li><li>6</li><li>7</li><li>8</li><li>9</li><li>10</li><li>11</li><li class="sii">12</li><li>13</li><li>14</li><li>15</li><li>16</li><li>17</li><li>18</li><li>19</li><li class="sii">20</li>
+      </ol>
+      <ul class="pt-cal__claves" role="list">
+        <li><b class="pt-k pt-k--hoy">28</b><span>Cierre KickoffIVA: tu IVA calculado</span></li>
+        <li><b class="pt-k">~5</b><span>Propuesta del SII</span></li>
+        <li><b class="pt-k">12 y 20</b><span>Declaración y pago</span></li>
+      </ul>
+    </figure>
+    <div>
+      <h2 id="como-t">Así te ayudamos, paso a paso</h2>
+      <ol class="pt-steps">
+        <li class="pt-step"><h3>Marcas tu situación</h3><p>En pantalla, sin registro, o vas directo a registrarte.</p></li>
+        {% if sii_conectable %}
+        <li class="pt-step"><h3>Creas tu cuenta</h3><p>Con tu correo o celular, y te llega un código.</p></li>
+        <li class="pt-step"><h3>Ingresas tú tu clave del SII</h3><p>Con otro código (SMS o WhatsApp), dentro de tu cuenta. Se cifra en tu computador o celular antes de enviarse y nadie del equipo la ve.</p></li>
+        <li class="pt-step"><h3>El sistema trae tus compras y ventas</h3><p>Si tomamos tu caso, una persona del equipo las revisa y te orienta. Si necesitas un trámite con precio publicado, lo ves antes de contratar; si no tiene precio publicado, te lo cotizamos.</p></li>
+        {% else %}
+        <li class="pt-step"><h3>Dejas tus datos</h3><p>En la revisión gratis.</p></li>
+        <li class="pt-step"><h3>Si tomamos tu caso, te escribimos</h3><p>Por correo, con el nombre y RUT del profesional a cargo.</p></li>
+        <li class="pt-step"><h3>Una persona del equipo te orienta</h3><p>Si necesitas un trámite con precio publicado, lo ves antes de contratar; si no tiene precio publicado, te lo cotizamos.</p></li>
+        {% endif %}
+      </ol>
+      <p class="kp-kiko">Kiko, el asistente con IA del sitio, te orienta: no es una persona ni reemplaza la revisión de tu caso. Si nos escribes por WhatsApp, te responde una persona del equipo.</p>
+      <p class="lead">El sistema calcula. El equipo te acompaña.</p>
+      <div class="kp-miva">
+        {% if sii_conectable %}
+        <p>Mi IVA trae tus compras y ventas del SII a tu cuenta.</p>
+        <a class="btn btn-ghost" href="/mi-iva">Ver cómo funciona Mi IVA</a>
+        {% else %}
+        <p>Mi IVA está en preparación. Hoy no está conectado al SII y no calcula tu IVA. Aún no tenemos fecha de lanzamiento.</p>
+        <a class="btn btn-ghost" href="/mi-iva">Ver cómo será Mi IVA (aún no disponible)</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="calculadora" class="claro" aria-labelledby="calc-t">
+  <div class="container">
+    <div class="kp-cabeza">
+      <h2 id="calc-t">Calcula tu multa por F29 atrasado</h2>
+      <p class="lead">Gratis y referencial. Multa e interés por F29 atrasado, según los artículos 97 N° 2 y N° 11 y 53 del Código Tributario, con la tasa del SII para julio a diciembre de 2026 (7,70% anual).</p>
+    </div>
+    <div class="calc">
+      <div class="pt-calc__in">
+        <div class="field">
+          <span class="pt-campo-t">Tu situación</span>
+          <div class="seg" role="group" aria-label="Situación del F29">
+            <button type="button" data-modo="no_pague" aria-pressed="true">Declaré, pero no pagué</button>
+            <button type="button" data-modo="no_declare" aria-pressed="false">No declaré</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="iva">IVA a pagar del mes <output id="o-iva" for="iva"></output></label>
+          <input type="range" id="iva" min="50000" max="5000000" step="10000" value="570000">
+        </div>
+        <div class="field">
+          <label for="meses">Meses de atraso <output id="o-meses" for="meses"></output></label>
+          <input type="range" id="meses" min="1" max="24" step="1" value="2">
+        </div>
+        <div class="field">
+          <label for="tasa">Interés anual referencial <output id="o-tasa" for="tasa"></output></label>
+          <input type="range" id="tasa" min="0" max="25" step="0.1" value="7.7">
+          <p class="fine">Tasa publicada por el SII para julio a diciembre de 2026: 7,70% anual (art. 53 del Código Tributario). <a href="https://www.sii.cl/valores_y_fechas/otros_valores/tasa_interes_penal_diario.html" target="_blank" rel="noreferrer">Ver tasas vigentes</a>. Si el atraso abarca otros semestres, esta cifra es solo referencial: el SII aplica la tasa de cada período.</p>
+        </div>
+      </div>
+      <div class="calc-out" aria-live="polite">
+        <p class="eyebrow">Total por atraso (sin el impuesto)</p>
+        <div class="big" id="total">$0</div>
+        <dl>
+          <dt id="l-multa">Multa</dt><dd id="multa"></dd>
+          <dt>Interés estimado</dt><dd id="interes"></dd>
+          <dt hidden>Total por atraso (sin el impuesto)</dt><dd id="recargo" hidden></dd>
+        </dl>
+        <a class="btn btn-primary" id="calc-wa" href="https://wa.me/{{ wa_humano }}" rel="noopener">Que revisen mi caso por WhatsApp</a>
+        <p class="note" id="regla"></p>
+        <p class="note">Estimación referencial: no incluye reajuste IPC ni condonaciones, y no constituye asesoría tributaria. El monto real depende de tus datos y se calcula al revisar tu caso.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pt-clave kp" aria-labelledby="clave-t">
+  <div class="container kp-clave">
+    <h2 id="clave-t">Tu clave del SII, con cuidado</h2>
+    <ul class="pt-clave__hechos" role="list">
+      {% if sii_conectable %}
+      <li>La ingresas tú, dentro de tu cuenta, después de un código por SMS o WhatsApp. Nunca se la pasas a nadie del equipo, ni por chat, WhatsApp ni correo. Es voluntario: sin ella puedes cotizar por WhatsApp.</li>
+      <li>Se cifra en tu computador o celular antes de enviarse y se guarda cifrada en nuestro sistema. Nadie del equipo la ve.</li>
+      <li>Con tu autorización, el sistema la usa solo para entrar a tu cuenta del SII y traer tus compras y ventas. En «Mi SII» ves cuándo se usó, y la borras cuando quieras.</li>
+      <li>Usamos tu clave solo para traer tus compras y ventas del SII y revisar tu caso. Más en la <a href="/privacidad/">política de privacidad</a>.</li>
+      {% else %}
+      <li>Hoy no hay dónde ingresarla: la conexión con el SII está en preparación y no tiene fecha. Nadie de Kickoff te la pedirá por chat, WhatsApp ni correo; no la compartas por esos medios.</li>
+      {% endif %}
+    </ul>
+  </div>
+</section>
+
+<section id="precios" class="claro" aria-labelledby="precios-t">
+  <div class="container">
+    <div class="kp-cabeza">
+      <h2 id="precios-t">Precios publicados, con IVA incluido</h2>
+      <p class="lead">Cuatro servicios con precio publicado y un plan mensual. La revisión es gratis si tomamos tu caso. Si después necesitas un trámite con precio publicado, lo ves antes de contratar y se contrata aparte. Si no tiene precio publicado, te lo cotizamos.</p>
+    </div>
+
+    <div class="pt-grupo">
+      <div class="pt-titulo">
+        <h3>Servicios puntuales</h3>
+        <p>Un problema, un precio publicado.</p>
+      </div>
+      <a class="btn btn-ghost" href="{{ destino_revision }}">Quiero mi revisión gratis</a>
+    </div>
+    <ul class="pt-tarifas" role="list">
+      <li class="pt-tarifa">
+        <h4><a href="/servicios/regularizacion-f29/">Regularización de F29</a></h4>
+        <p class="pt-tarifa__incluye">Preparamos y declaramos los F29 pendientes con los antecedentes que nos entregues.</p>
+        <p class="pt-tarifa__monto"><b class="pt-precio">$129.000</b></p>
+      </li>
+      <li class="pt-tarifa">
+        <h4><a href="/servicios/rebaja-multas/">Rebaja de multa</a></h4>
+        <p class="pt-tarifa__incluye">Preparamos y presentamos la solicitud de rebaja o condonación. La decisión es del SII.</p>
+        <p class="pt-tarifa__monto"><b class="pt-precio">$189.000</b></p>
+      </li>
+      <li class="pt-tarifa">
+        <h4><a href="/servicios/convenio-tesoreria/">Convenio con Tesorería</a></h4>
+        <p class="pt-tarifa__incluye">Solicitamos y tramitamos el convenio de pago por ti. Tesorería define cuotas y condiciones.</p>
+        <p class="pt-tarifa__monto"><b class="pt-precio">$249.000</b></p>
+      </li>
+      <li class="pt-tarifa">
+        <h4><a href="/servicios/levantamiento-anotaciones/">Levantamiento de anotación</a></h4>
+        <p class="pt-tarifa__incluye">Garantía: si no se completa en 10 días hábiles desde tu entrega completa de antecedentes, devolvemos el 50% de lo pagado.</p>
+        <p class="pt-tarifa__monto">desde <b class="pt-precio">$500.000</b></p>
+      </li>
+    </ul>
+
+    <div class="pt-plan kp-lima">
+      <div class="pt-plan__que">
+        <h3>Plan a Todo Evento</h3>
+        <p>Para empresas con ventas hasta 1.000 UF al mes y hasta 5 trabajadores. IVA incluido, sin permanencia.</p>
+      </div>
+      <ul class="pt-plan__incluye">
+        <li>Contabilidad completa</li>
+        <li>F29 declarado y pagado en fecha, con los antecedentes entregados a tiempo</li>
+        <li>Remuneraciones de hasta 5 trabajadores</li>
+        <li>Acompañamiento ante el SII en multas, anotaciones y fiscalizaciones</li>
+        <li>Reclamos ante el SII y Tribunales Tributarios</li>
+      </ul>
+      <div class="pt-plan__monto">
+        <p><b class="pt-precio">$500.000</b>al mes</p>
+        <a class="btn btn-primary" href="https://wa.me/{{ wa_humano }}?text={{ 'Hola, quiero preguntar por el Plan a Todo Evento.' | urlencode }}" rel="noopener">Preguntar por el plan en WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="pt-garantia">
+      <div class="pt-garantia__texto">
+        <h3>Garantía del levantamiento</h3>
+        <p>Si el levantamiento no se completa dentro de 10 días hábiles desde la entrega completa de tus antecedentes, devolvemos el 50% de lo pagado. Condiciones en la <a href="/terminos/">cláusula 3 de los términos</a>.</p>
+      </div>
+      <div class="garantia-cifras">
+        <div><b>10 días hábiles</b><span>desde que entregas todos tus antecedentes</span></div>
+        <div><b>50% de lo pagado</b><span>te devolvemos si no se completa</span></div>
+      </div>
+    </div>
+
+    <p class="fine">Precios con IVA incluido. El alcance de cada servicio está en los <a href="/terminos/">términos del servicio</a>.</p>
+  </div>
+</section>
+
+{% if casos %}
+<section class="voces casos kp" id="clientes" aria-labelledby="casos-t">
+  <div class="container">
+    <h2 id="casos-t">Negocios que ya están al día.</h2>
+    <p class="lead">Casos de éxito de {{ casos[0].mes_texto | lower }}. Cada mes publicamos algunos casos de clientes que se pusieron al día con el SII junto a nuestro equipo.</p>
+    {% include "_casos_lista.html" %}
+    {% if casos[0].maqueta %}
+    <p class="voces-nota">Vista de ejemplo (modo maqueta, nunca en producción): estas tarjetas no son clientes.</p>
+    {% else %}
+    <p class="voces-nota">Casos reales publicados con autorización de cada persona. Los resultados dependen de cada caso.</p>
+    <p class="pt-mas"><a class="hero-enlace" href="/casos">Ver los casos de meses anteriores</a></p>
+    {% endif %}
+  </div>
+</section>
+{% elif testimonios %}
+<section class="voces kp" id="clientes" aria-labelledby="voces-t">
+  <div class="container">
+    <h2 id="voces-t">Ellos ya tienen quien los acompañe ante el SII.</h2>
+    <p class="lead">Clientes de verdad: dueños de negocios como el tuyo. Esto dicen después de trabajar con nosotros.</p>
+    <div class="voces-grid">
+      {% for t in testimonios %}
+      <figure class="voz">
+        <div class="voz-medio">
+          {% if t.video %}
+          <video controls preload="none" playsinline{% if t.foto %} poster="/static/testimonios/{{ t.foto }}"{% endif %} aria-label="Video de {{ t.nombre }}"><source src="/static/testimonios/{{ t.video }}" type="{{ t.tipo_video }}"></video>
+          {% elif t.foto %}
+          <img src="/static/testimonios/{{ t.foto }}" alt="{{ t.nombre }}{% if t.negocio %}, {{ t.negocio }}{% endif %}" loading="lazy">
+          {% else %}
+          <span class="voz-inicial" aria-hidden="true">{{ t.inicial }}</span>
+          {% endif %}
+        </div>
+        <blockquote>«{{ t.frase }}»</blockquote>
+        <figcaption><b>{{ t.nombre }}</b>{% if t.negocio %}<span>{{ t.negocio }}</span>{% endif %}</figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% elif referenciales %}
+<section class="voces kp" id="clientes" aria-labelledby="voces-t">
+  <div class="container">
+    <h2 id="voces-t">Todavía no publicamos testimonios</h2>
+    <p class="lead">Almacenes, panaderías, talleres y peluquerías: los rubros a los que atendemos.</p>
+    <p class="voces-nota">Fotos de referencia: no son clientes de Kickoff</p>
+    <div class="voces-grid">
+      {% for r in referenciales %}
+      <figure class="voz">
+        <div class="voz-medio"><img src="/static/testimonios/{{ r.foto }}" alt="{{ r.alt }}" width="600" height="750" loading="lazy"></div>
+        <figcaption><b>{{ r.rubro }}</b><span>{{ r.texto }}</span></figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section id="preguntas" class="claro" aria-labelledby="faq-t">
+  <div class="container kp-faq">
+    <h2 id="faq-t">Preguntas frecuentes antes de escribirnos</h2>
+    <div class="pt-faq__lista">
+      {# La pregunta del IVA el día 28 no se muestra mientras Mi IVA esté en preparación (texto final, 03-12-2026) #}
+      {% for p in faq %}{% if not p.pregunta.startswith("¿Cómo calculan mi IVA el día 28") %}<details><summary>{{ p.pregunta }}</summary><p>{{ p.respuesta | replace("la Política de privacidad", 'la <a href="/privacidad/">Política de privacidad</a>' | safe) }}</p></details>
+      {% endif %}{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="equipo" class="equipo kp-l" aria-labelledby="equipo-t">
+  <div class="container">
+    <div class="kp-cabeza">
+      <h2 id="equipo-t">Conoce al equipo de Kickoff</h2>
+      <p class="lead">Consultora Kickoff SpA, en Providencia: contadores, tributaristas y abogados.</p>
+    </div>
+    {% if equipo %}
+    <ul class="pt-roster" role="list">
+      {% for p in equipo %}
+      <li class="persona">
+        <div class="pt-quien">
+          {% if p.foto %}<img class="persona-foto" src="{{ p.foto }}" alt="{{ p.nombre }}" width="160" height="160" loading="lazy">
+          {% else %}<span class="persona-ini" aria-hidden="true">{{ p.iniciales }}</span>{% endif %}
+          <h3 class="persona-nombre">{{ p.nombre }}</h3>
+        </div>
+        <p class="persona-cargo">{{ p.cargo }}</p>
+        {% if p.estudios %}<p class="persona-estudios">{{ p.estudios }}</p>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+    <p class="lead">Kiko, nuestro asistente con IA, orienta; por WhatsApp te responde una persona del equipo.</p>
+  </div>
+</section>
+
+{# Kidzalito es el gestor de los cursos para niños (decisión del dueño, 25-11-2026): aparece aquí, en su propia
+   sección, y en /curso. Nunca en el titular ni junto a temas de impuestos. #}
+<section id="educacion-financiera" class="educa" aria-labelledby="educa-t">
+  <div class="container kp-kidz">
+    <figure class="pt-kidz__figura" data-vivo>
+      <div class="pt-kidz__foto"><img src="/static/img/kiko-grande.jpg" alt="Kidzalito, el personaje del curso: un niño en caricatura con polera negra" width="540" height="675" loading="lazy"></div>
+      <p class="pt-kidz__globo">¡La educación financiera parte desde niño!</p>
+      <figcaption class="pt-kidz__rol">Kidzalito, gestor de los cursos para niños</figcaption>
+    </figure>
+    <div class="pt-kidz__texto">
+      <h2 id="educa-t">Curso gratis de dinero para niños</h2>
+      <p class="lead">Kidzalito es un curso gratis de educación financiera para niños.</p>
+      <ul class="pt-kidz__datos" role="list">
+        <li>Gratis</li>
+        <li>Para niños y sus papás</li>
+      </ul>
+      <a class="btn btn-primary" href="/curso">Ver el curso</a>
+    </div>
+  </div>
+</section>
+
+<section class="final kp-lima kp" id="cierre">
+  <div class="container kp-final">
+    <h2>Cuéntanos qué te pasó</h2>
+    <div class="kp-final__pie">
+      <p>Pide tu revisión gratis registrándote, o escríbenos al WhatsApp +56 9 9001 4371 y te respondemos por ahí. No somos el SII ni actuamos en su nombre: no fiscalizamos ni multamos. Usamos los datos que nos envías solo para atender tu caso. Más en la <a href="/privacidad/">política de privacidad</a>.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="{{ destino_revision }}">Quiero mi revisión gratis</a>
+        <a class="btn btn-ghost" href="https://wa.me/{{ wa_humano }}" rel="noopener">Escribir por WhatsApp</a>
+      </div>
+    </div>
+    {# los 5 casos gratis del mes: cierran la página junto al llamado final #}
+    <div class="casos-gratis" aria-label="Casos gratis para personas sin recursos">
+      <h3>Hasta 5 casos gratis al mes</h3>
+      <p class="defensa defensa-oscura">Para personas sin recursos para pagar el servicio: cada mes tomamos 5 casos gratis. Postula por WhatsApp; evaluamos cada postulación y postular no asegura un cupo. <a class="caso-gratis" href="https://wa.me/56990014371?text=Hola%2C%20quiero%20postular%20a%20uno%20de%20los%205%20casos%20gratis%20del%20mes." rel="noopener" target="_blank">Postular por WhatsApp</a></p>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="/static/js/portada.js?v={{ version }}" defer></script>{% endblock %}

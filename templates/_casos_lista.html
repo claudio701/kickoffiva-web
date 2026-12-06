@@ -1,0 +1,23 @@
+{# Tarjetas de casos de éxito (app/testimonios.py). Recibe «casos»: casos reales con consentimiento o, solo en modo
+   maqueta fuera de producción, tarjetas de EJEMPLO (c.maqueta) sin nombres ni fotos de nadie. #}
+<ul class="casos-grid" role="list">
+  {% for c in casos %}
+  <li class="caso-exito{% if c.maqueta %} caso-maqueta{% endif %}">
+    {% if c.maqueta %}<span class="caso-etiqueta">EJEMPLO</span>{% endif %}
+    <div class="caso-cab">
+      {% if c.maqueta %}<span class="caso-ini caso-silueta" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="9" r="4" fill="currentColor"/><path d="M4 21c.8-4.2 4-6.5 8-6.5s7.2 2.3 8 6.5z" fill="currentColor"/></svg></span>
+      {% elif c.foto %}<img class="caso-foto" src="/static/testimonios/{{ c.foto }}" alt="{{ c.nombre }}" width="96" height="96" loading="lazy">
+      {% else %}<span class="caso-ini" aria-hidden="true">{{ c.iniciales }}</span>{% endif %}
+      <div>
+        <h3 class="caso-nombre">{{ c.nombre }}</h3>
+        <p class="caso-negocio">{{ c.negocio }} · {{ c.rubro }} · {{ c.comuna }}</p>
+      </div>
+    </div>
+    <dl class="caso-dl">
+      <dt>Problema:</dt><dd>{{ c.problema }}</dd>
+      <dt>Cómo quedó:</dt><dd>{{ c.resultado }}</dd>
+    </dl>
+    {% if c.cita %}<blockquote class="caso-cita">«{{ c.cita }}»</blockquote>{% endif %}
+  </li>
+  {% endfor %}
+</ul>

@@ -1,0 +1,18 @@
+# Construcción de la imagen en Cloud Build con una cuenta de servicio propia (deploy/GOOGLE-CLOUD.md, paso 4.3).
+#   gcloud builds submit --region=$REGION --config=deploy/cloudbuild.yaml \
+#     --service-account=projects/$PROYECTO/serviceAccounts/$SA_BUILD --substitutions=_IMAGEN=$IMAGEN,_TAG=vN .
+# _TAG no tiene valor por omisión, a propósito: una etiqueta olvidada no debe reescribir una imagen ya publicada
+# (antes era v1, que existe en producción). Elegir siempre una etiqueta que no exista.
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args: ["build", "--pull", "-t", "${_IMAGEN}:${_TAG}", "."]
+  # Prueba de humo: la imagen importa la app en modo desarrollo (sin tocar la base ni KMS). Desde el cifrado total la
+  # app abre la base y prueba sus llaves al importar (app/main.py): recibe llaves de prueba al azar, que no salen de
+  # este paso. Sin ellas la importación termina con «Falta una llave de cifrado» y la construcción falla.
+  - name: "${_IMAGEN}:${_TAG}"
+    entrypoint: python
+    env: ["ENTORNO=desarrollo", "DATABASE_URL=sqlite:////tmp/humo.db"]
+    args: ["-c", "import os, base64; os.environ['LLAVE_DATOS'] = base64.b64encode(os.urandom(32)).decode(); os.environ['LLAVE_HMAC'] = base64.b64encode(os.urandom(32)).decode(); import app.main, reportlab, docx, google.cloud.kms, google.cloud.sql.connector; print('imagen OK')"]
+images: ["${_IMAGEN}:${_TAG}"]
+options:
+  logging: CLOUD_LOGGING_ONLY   # obligatorio con cuenta de servicio propia

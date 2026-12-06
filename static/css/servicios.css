@@ -1,0 +1,124 @@
+/* Hallmark · shape: Long Document (un problema, un precio cerrado, un WhatsApp) · genre: modern-minimal · theme: brand · redesign: full · job: entender el problema y cotizar por WhatsApp con un precio cerrado
+ * paper: #0A0A0A · accent: #A8FF1A · display: Archivo Black · body: Inter · signature: el precio, grande, en una placa lima
+ * axes: oscuro/display-heavy/chromatic-lime (la misma marca y paleta de la portada) · posture: full palette · contrast: pass · v1.0.0 */
+/* Hallmark · pre-emit critique: P4 H3 E4 S4 R4 V3 · weakest: V, las cuatro páginas comparten una sola hoja y una sola composición; lo que cambia de una a otra es el texto, no la forma */
+/* Hallmark · port: redesign de 2026-11-26 sobre las 4 páginas de /servicios/ (levantamiento-anotaciones, rebaja-multas, regularizacion-f29, convenio-tesoreria). Esta hoja carga solo en esas 4 páginas, después de landing.css, y cada regla va bajo .pt-servicio dentro de #contenido. El menú, el pie, el chat y el resto del sitio siguen con landing.css */
+/* Hallmark · brand: KickoffIVA · tokens propios de esta hoja, tomados de landing.css (--paper, --ink, --arrow, --display, --sans); la paleta publicada no se tocó */
+/* Hallmark · content: el texto de las 4 páginas, intacto. Único cambio de contenido: se quitó la flecha «→» pegada al texto en 3 enlaces (piso, gate 63 — no dispensable); el texto del botón queda igual y la hoja repone la flecha como un signo separado, con espacio propio */
+/* Hallmark · kept: todos los enlaces, los application/ld+json, todos los precios y el RUT de convenio-tesoreria.html tal cual estaban (ese RUT no coincide con el publicado — ya señalado al dueño desde el rediseño de la portada; no se decide aquí) */
+/* Hallmark · fix piso: .meta pasa de mayúsculas con tracking a una línea normal, sin mayúsculas forzadas (gate 54/67, eyebrow); el botón .cta gana foco visible, que no tenía (gate 6) */
+
+:root {
+  --ps-panel: #141414; --ps-panel-2: #1C1C1C; --ps-linea: #2C2C2C; --ps-linea-2: #3A3A36;
+  --ps-tinta: #0A0A0A; --ps-hueso: #F4F4F0;
+}
+#contenido .pt-servicio {
+  --ps-lima: var(--arrow);
+  --ps-radio: 16px; --ps-radio-chico: 10px;
+  --ps-salida: cubic-bezier(.16, 1, .3, 1);
+}
+
+/* ---------- ritmo general: la columna la pone .doc, aquí solo el espaciado entre bloques ---------- */
+#contenido .pt-servicio > h2 { margin-top: 3.25rem; padding-top: 2rem; border-top: 1px solid var(--ps-linea); text-wrap: balance; }
+#contenido .pt-servicio > h2:first-of-type { margin-top: 2.5rem; }
+#contenido .pt-servicio > ul, #contenido .pt-servicio > ol:not(.steps) { margin-top: 1rem; }
+#contenido .pt-servicio > p { color: var(--ink-2); }
+#contenido .pt-servicio > p strong, #contenido .pt-servicio li strong { color: var(--ink); }
+
+/* ---------- cabeza: el h1 ya viene en caja de oración (.doc h1); aquí el filete y la línea .meta ---------- */
+#contenido .pt-servicio > h1 { padding-bottom: 1rem; border-bottom: 3px solid var(--ps-lima); }
+#contenido .pt-servicio > .meta {
+  margin-top: 1rem; margin-bottom: 0;
+  font: 600 .95rem/1.4 var(--sans); letter-spacing: 0; text-transform: none; color: var(--ink-2);
+}
+#contenido .pt-servicio > .meta::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: .55em; border-radius: 50%; background: var(--ps-lima); vertical-align: middle; }
+/* la primera oración después de .meta hace de bajada, un poco más grande */
+#contenido .pt-servicio > .meta + p { margin-top: 1.25rem; font-size: 1.15rem; line-height: 1.55; color: var(--ink); max-width: 56ch; }
+
+/* ---------- listas de argumento ---------- */
+#contenido .pt-servicio li { margin-bottom: .55rem; line-height: 1.55; }
+#contenido .pt-servicio > ul:not(.servicios-grid):not(.services) > li::marker,
+#contenido .pt-servicio > ol:not(.steps) > li::marker { color: var(--ps-lima); font-weight: 700; }
+
+/* ---------- cómo funciona: tanto <ol class="steps"> (3 páginas) como los <div class="step"> (una página) ---------- */
+#contenido .pt-servicio ol.steps {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 1.5rem;
+  list-style: none; margin: 1.5rem 0 0; padding: 0;
+}
+#contenido .pt-servicio ol.steps > li {
+  margin: 0; padding: 1.1rem 1.2rem 1.25rem; background: var(--ps-panel); border: 1px solid var(--ps-linea); border-radius: var(--ps-radio-chico);
+}
+#contenido .pt-servicio ol.steps > li > strong:first-child {
+  display: block; margin-bottom: .4rem; font: 400 1.05rem/1.3 var(--display); color: var(--ps-lima); letter-spacing: -.005em;
+}
+#contenido .pt-servicio .step {
+  padding: 1.1rem 0 1.25rem; border-top: 1px solid var(--ps-linea);
+}
+#contenido .pt-servicio .step:first-of-type { border-top: none; padding-top: 1.5rem; }
+#contenido .pt-servicio .step .num {
+  margin: 0 0 .3rem; font: 400 1.2rem/1 var(--display); letter-spacing: .01em; color: var(--ps-lima); text-transform: none;
+}
+#contenido .pt-servicio .step h3 { margin-bottom: .35rem; }
+#contenido .pt-servicio .step p { color: var(--ink-2); }
+@media (max-width: 640px) { #contenido .pt-servicio ol.steps { grid-template-columns: 1fr; } }
+
+/* ---------- garantía: el único callout que no es el precio ---------- */
+#contenido .pt-servicio .guarantee {
+  margin-top: 1.25rem; padding: 1.25rem 1.4rem; background: var(--ps-panel); border: 2px solid var(--ps-lima); border-radius: var(--ps-radio-chico);
+}
+#contenido .pt-servicio .guarantee p { margin: 0; color: var(--ink); }
+
+/* ---------- la firma: el precio, en su propia placa ---------- */
+#contenido .pt-servicio .price-card {
+  margin: 2rem 0; padding: 2rem 1.75rem; background: var(--ps-tinta); color: var(--ink); border: 1px solid var(--ps-linea-2); border-radius: var(--ps-radio);
+  background-image: linear-gradient(180deg, color-mix(in srgb, var(--ps-lima) 7%, transparent), transparent 55%);
+}
+#contenido .pt-servicio .price-card .amount, #contenido .pt-servicio .price-card .price {
+  margin: 0; font: 400 clamp(2.2rem, 3.4vw + 1rem, 3.4rem)/1 var(--display); letter-spacing: -.01em;
+  color: var(--ps-lima); font-variant-numeric: tabular-nums;
+}
+#contenido .pt-servicio .price-card .detail, #contenido .pt-servicio .price-card .price-note, #contenido .pt-servicio .price-card .note {
+  margin: .6rem 0 0; font-size: 1rem; line-height: 1.5; color: var(--ink-2); max-width: 44ch;
+}
+#contenido .pt-servicio .cta {
+  display: inline-flex; align-items: center; gap: .6rem;
+}
+#contenido .pt-servicio .price-card .cta { margin-top: 1.4rem; }
+#contenido .pt-servicio .cta::after {
+  content: '→'; font-weight: 700; transition: transform .18s var(--ps-salida);
+}
+#contenido .pt-servicio .cta:hover::after { transform: translateX(3px); }
+#contenido .pt-servicio .cta:active::after { transform: translateX(1px); }
+#contenido .pt-servicio .cta:focus-visible { outline: 3px solid var(--ps-lima); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  #contenido .pt-servicio .cta::after,
+  #contenido .pt-servicio .servicios-grid > li a, #contenido .pt-servicio .services > li a, #contenido .pt-servicio > h2:last-of-type + ul > li a {
+    transition: none;
+  }
+}
+
+/* ---------- preguntas frecuentes: tarjeta por par, venga el marcado que venga ---------- */
+#contenido .pt-servicio .faq-item {
+  margin-top: 1rem; padding: 1.1rem 1.3rem; background: var(--ps-panel-2); border: 1px solid var(--ps-linea); border-radius: var(--ps-radio-chico);
+}
+#contenido .pt-servicio .faq-item h3, #contenido .pt-servicio .faq-item > p:first-child, #contenido .pt-servicio .faq-q {
+  margin: 0 0 .5rem; font: 700 1.05rem/1.35 var(--sans); color: var(--ink);
+}
+#contenido .pt-servicio .faq-item p:not(:first-child) { margin: 0; color: var(--ink-2); }
+
+/* ---------- otros servicios: el puente de vuelta al resto del sitio ---------- */
+#contenido .pt-servicio .servicios-grid, #contenido .pt-servicio .services, #contenido .pt-servicio > h2:last-of-type + ul {
+  list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; gap: .65rem;
+}
+#contenido .pt-servicio .servicios-grid > li, #contenido .pt-servicio .services > li, #contenido .pt-servicio > h2:last-of-type + ul > li {
+  padding: .9rem 1.1rem; background: var(--ps-panel); border: 1px solid var(--ps-linea); border-radius: var(--ps-radio-chico); color: var(--ink-2);
+}
+#contenido .pt-servicio .servicios-grid > li a, #contenido .pt-servicio .services > li a, #contenido .pt-servicio > h2:last-of-type + ul > li a {
+  color: var(--ink); font-weight: 700; text-decoration-line: underline; text-decoration-thickness: 2px; text-decoration-color: var(--ps-linea-2); text-underline-offset: .2em;
+  transition: text-decoration-color .18s var(--ps-salida);
+}
+#contenido .pt-servicio .servicios-grid > li a:hover, #contenido .pt-servicio .services > li a:hover, #contenido .pt-servicio > h2:last-of-type + ul > li a:hover { text-decoration-color: var(--ps-lima); }
+#contenido .pt-servicio a:focus-visible { outline: 3px solid var(--ps-lima); outline-offset: 2px; }
+
+/* el párrafo final («Un producto de Consultora Kickoff»), si está */
+#contenido .pt-servicio > p:last-child:not(.meta) { font-size: .9rem; color: var(--ink-2); }
