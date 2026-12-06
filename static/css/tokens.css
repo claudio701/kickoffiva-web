@@ -34,6 +34,14 @@
   --radius-card: 20px; --radius-inner: 12px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
   --tracking-display: -0.01em;
 }
+/* celular y tableta vertical (06-12-2026): los espacios verticales se comprimen para que al desplazarse
+   no aparezcan pantallas de negro vacío; en escritorio el aire grande se mantiene */
+@media (max-width: 60rem) {
+  :root {
+    --space-2xl: 48px; --space-3xl: 64px; --space-4xl: 88px;
+    --section-gap-s: 72px; --section-gap: 88px; --section-gap-l: 104px;
+  }
+}
 /* diseño C (12-2026): las franjas que eran hueso quedan en el mismo negro; el ritmo lo dan las tarjetas.
    Las clases «claro», «radar claro» y «educa» se conservan en el HTML por las pruebas del proyecto. */
 .claro {
